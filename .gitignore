@@ -1,0 +1,24 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+kemasan/_bangun/
+Rilis/
+
+# Local app state, outputs & webview cache
+data/
+hasil/
+
+# Reference materials & confidential microdata (NEVER commit!)
+Bahan Publikasi Daerah 2026/
+Publikasi Podes 2025/
+*.dbf
+*.sav
+*.spv
+*.zip
+BPS1902-*.pdf
+~$*
+*.tmp
+.DS_Store
+Thumbs.db

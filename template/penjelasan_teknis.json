@@ -1,0 +1,1426 @@
+{
+  "umum": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Pendataan Potensi Desa (Podes) telah dilaksanakan sejak tahun 1980. Podes dilaksanakan dua tahun sebelum pelaksanaan sensus yang dilakukan oleh Badan Pusat Statistik (BPS). Mulai tahun 2019, pada tahun yang tidak ada Pendataan Podes, dilakukan updating Podes (Pemutakhiran Data Perkembangan Desa)."
+      },
+      {
+        "level": "item",
+        "teks": "Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}) dilaksanakan dengan tujuan sebagai berikut: (1) sebagai sarana untuk Updating Master File Desa (MFD); (2) menyediakan data tentang keberadaan dan perkembangan potensi yang dimiliki desa/kelurahan yang meliputi, sosial, ekonomi, sarana, dan prasarana wilayah; (3) menyediakan data bagi keperluan klasifikasi tipologi desa; (4) menyediakan data bagi keperluan penyusunan Indeks Kesulitan Geografis sebagai salah satu alokasi dana desa, (5) sebagai sumber data pemutakhiran peta wilayah kerja statistik; (6) menyediakan data pokok bagi penyusunan statistik wilayah kecil (small area statistics); (7) menyediakan data bagi penyusunan berbagai analisis seperti identifikasi dan penentuan desa tertinggal, variabel konteks dalam PMT, identifikasi desa rawan bencana, dan identifikasi desa yang mempunyai kesulitan geografis; (8) menyediakan data bagi penghitungan indikator-indikator pembangunan/kemajuan desa."
+      },
+      {
+        "level": "item",
+        "teks": "Podes {tahun} dilaksanakan di seluruh wilayah administrasi pemerintahan setingkat desa meliputi desa, kelurahan, nagari, Unit Permukiman Transmigrasi (UPT), dan Satuan Permukiman Transmigrasi (SPT) yang masih dibina oleh kementerian terkait di seluruh Indonesia."
+      },
+      {
+        "level": "item",
+        "teks": "Suatu wilayah administrasi pemerintahan ditetapkan sebagai target lokasi pendataan jika wilayah tersebut telah dinyatakan sebagai wilayah yang definitif dan operasional dengan kriteria sebagai berikut: (1) memiliki batas wilayah yang jelas, (2) memiliki penduduk yang menetap di wilayahnya, dan (3) memiliki pemerintahan yang sah dan berdaulat."
+      },
+      {
+        "level": "item",
+        "teks": "Instrumen Podes {tahun} yang digunakan sebanyak dua jenis kuesioner, yaitu: PODES{tahun}-DESA dan PODES{tahun}-2T. Sementara itu, referensi waktu bagi setiap data merujuk pada periode pencacahan yaitu April - Mei {tahun}, kecuali bagi beberapa data tertentu yang dinyatakan memiliki referensi waktu yang berbeda misalnya satu atau tiga tahun sebelum periode pencacahan."
+      },
+      {
+        "level": "item",
+        "teks": "Pengumpulan data Podes {tahun} dilakukan melalui wawancara langsung oleh petugas terlatih dengan narasumber yang relevan di wilayah pencacahan serta penelusuran dokumen terkait. Petugas wawancara adalah aparatur ataupun mitra kerja BPS kabupaten/kota yang telah dinyatakan lulus pelatihan pendataan Podes {tahun}. Sementara itu, narasumber yang dipilih adalah beberapa orang yang memiliki pengetahuan, kewenangan, dan tanggung jawab terhadap wilayah target pencacahan. Kemajuan pendataan dilaporkan dan dipantau secara langsung melalui web dashboard."
+      },
+      {
+        "level": "item",
+        "teks": "Pengolahan data Podes {tahun} secara umum sudah dilakukan secara otomatis melalui penggunaan CAPI dalam pencacahan, sehingga input data dapat dilakukan secara bersamaan dengan proses wawancara. Selain berfungsi sebagai media input data, CAPI juga merupakan media pertama yang digunakan untuk melakukan evaluasi data dengan rule validasi yang telah terpasang dalam aplikasi. Dalam rangka menjamin kualitas data, pelaksanaan Podes {tahun} menggunakan dashboard Podes yang dilengkapi dengan menu query tools dan tabulasi untuk mengevaluasi data hasil Podes {tahun}. Selain itu, penjaminan kualitas data juga dilakukan melalui pemeriksaan data secara bertingkat di tingkat kabupaten, provinsi, sampai dengan tingkat BPS Pusat."
+      },
+      {
+        "level": "item",
+        "teks": "Diseminasi hasil pendataan Podes {tahun} disusun ke dalam beberapa jenis publikasi yang utama yaitu: Statistik Potensi Desa Indonesia {tahun}, Statistik Potensi Desa Provinsi {tahun}, dan Statistik Indonesia {tahun}. Publikasi Statistik Potensi Desa Indonesia {tahun} dibuat dalam dua cakupan data yaitu publikasi nasional (dirinci menurut provinsi) dan publikasi provinsi (dirinci menurut kabupaten/kota)."
+      },
+      {
+        "level": "item",
+        "teks": "Cakupan desa/kelurahan yang berhasil dicacah di {kabupaten} menurut kecamatan disajikan pada Lampiran 1."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Village Potential Census (Podes) has been implemented since 1980. Podes is carried out two years before the census conducted by BPS-Statistics Indonesia. Starting in 2019, in years when there is no Village Potential Census, Podes updating (Village Development Data Update) is carried out."
+      },
+      {
+        "level": "item",
+        "teks": "The Village Development Data Update {tahun} (Village Potential {tahun}) is carried out to achieve the following objectives: (1) to serve as data source to update the BPS “Master File Desa’ (Village Master File); (2) to provide the data on the existence and development of the potential of villages/subdistricts include social, economy, and facilities and infrastructures aspect; (3) to provide the data for village classification typology; (4) to provide data for the preparation of the Geographical Difficulty Index, which is used as one of the bases for village fund allocation; (5) to serve as a data source for updating statistical area map; (6) to provide main data for compilation of small area statistics; (7) to provide data for compilation of various analyses such as identification and determining disadvantaged village, context variables in the PMT, identification of disaster prone village, and identification of the village with geographical difficulties; (8) to provide the data used for calculating the village development/progress index."
+      },
+      {
+        "level": "item",
+        "teks": "Podes {tahun} is implemented in all administrative region equivalent to village, including villages, sub-districts, nagari, Transmigration Settlement Units (UPT), and Entity of Transmigration Settlement (SPT) that are still under the guidance of the relevant ministries throughout Indonesia."
+      },
+      {
+        "level": "item",
+        "teks": "An administrative area is designated as a target location for data collection if it has been declared as a definitive and operational area, based on the following criteria: (1) having jurisdiction with clear boundaries, (2) has a population residing permanently in its territory, and (3) has a legitimate and sovereign government."
+      },
+      {
+        "level": "item",
+        "teks": "The instruments of Podes {tahun} consist of two types of questionnaires, namely: PODES{tahun}-DESA and PODES{tahun}-2T. Meanwhile, the time reference for each data refers to the enumeration period, which is April - May {tahun}, except for certain data that are specified to have different reference periods, such as one or three years prior to the enumeration period."
+      },
+      {
+        "level": "item",
+        "teks": "Data collection of Podes {tahun} carried out through direct interviews by trained enumerators with relevant respondents in the enumeration area and review of relevant documents. The enumerators are BPS regency/city employees or partners that have passed Podes enumeration training. Meanwhile, the selected respondents are several people who have the knowledge, authority, and responsibility towards the target area of enumeration. The progress of data collection is reported and monitored directly through and are presented in real time on the dashboard web."
+      },
+      {
+        "level": "item",
+        "teks": "The processing of Podes {tahun} data has generally been carried out automatically through the use of CAPI in the enumeration so that data input can be carried out simultaneously with the interview process. In addition to functioning as a data input media, CAPI is also the first media used for evaluating data through validation rules installed in the application. To ensure data quality, the implementation of Podes {tahun} utilizes the Podes Dashboard, which is equipped with query tools and tabulation features to evaluate the Podes {tahun} results. In addition, data quality assurance is also carried out through data checks at various levels at the regency, provincial, up to the BPS RI level."
+      },
+      {
+        "level": "item",
+        "teks": "The dissemination of Podes {tahun} is prepared into some main publications namely: Village Potential Statistics of Indonesia {tahun}, Village Potential Statistics of Province {tahun}, and Statistical Yearbook of Indonesia {tahun}. The book of Village Potential Statistics of Indonesia {tahun} is drafted in two data scopes, namely the national publication (disaggregated by province) and the provincial publication (disaggregated by district/municipality)."
+      },
+      {
+        "level": "item",
+        "teks": "The coverage of successfully enumerated villages/subdistricts in {kabupaten_en} by district is presented in Appendix 1."
+      }
+    ]
+  },
+  "bab1": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Desa adalah desa dan desa adat atau yang disebut dengan nama lain, selanjutnya disebut Desa adalah kesatuan masyarakat hukum yang memiliki batas wilayah yang berwenang untuk mengatur dan mengurus urusan pemerintahan, kepentingan masyarakat setempat berdasarkan prakarsa masyarakat, hak asal usul, dan/atau hak tradisional yang diakui dan dihormati dalam sistem Pemerintahan Negara Kesatuan Republik Indonesia (Undang-Undang Nomor 6 Tahun 2014 tentang Desa)."
+      },
+      {
+        "level": "item",
+        "teks": "Kelurahan adalah pembagian wilayah administrasi di Indonesia di bawah kecamatan. Kelurahan dipimpin oleh seorang kepala kelurahan yang disebut lurah selaku perangkat kecamatan dan bertanggungjawab kepada camat. Lurah diangkat oleh bupati/walikota atas usul sekretaris daerah dari pegawai negeri sipil yang memenuhi persyaratan sesuai dengan ketentuan peraturan perundang-undangan (Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintah Daerah)"
+      },
+      {
+        "level": "item",
+        "teks": "Unit Permukiman Transmigrasi (UPT) adalah satuan permukiman transmigrasi yang berfungsi sebagai tempat tinggal dan tempat usaha transmigran yang sejak awal direncanakan untuk membentuk suatu desa atau bergabung dengan desa setempat. Organisasi UPT merupakan kelembagaan yang bersifat sementara dibentuk sekurang-kurangnya 2 bulan sebelum transmigran ditempatkan dan paling lama 5 tahun (Peraturan Menteri Tenaga Kerja dan Transmigrasi No. PER.22/MEN/IX/2007)."
+      },
+      {
+        "level": "item",
+        "teks": "Satuan Permukiman Transmigrasi (SPT) adalah satuan permukiman potensial yang ditetapkan sebagai permukiman transmigrasi untuk mendukung pusat pertumbuhan ekonomi pada wilayah yang sudah ada atau sedang berkembang sesuai dengan rencana tata ruang wilayah (Keputusan Menteri Tenaga Kerja dan Transmigrasi Republik Indonesia Nomor 246 Tahun 2003 tentang Prosedur dan Kriteria Penyiapan Lokasi Permukiman Transmigasi)."
+      },
+      {
+        "level": "item",
+        "teks": "Nagari adalah kesatuan masyarakat hukum adat yang memiliki batas-batas wilayah tertentu, dan berwenang untuk mengatur dan mengurus kepentingan masyarakat setempat berdasarkan filosofi adat Minangkabau (Adat Basandi Syarak, Syarak Basandi Kitabullah) dan atau berdasarkan asal-usul dan adat-istiadat setempat dalam wilayah Provinsi Sumatera Barat (Peraturan Daerah provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Catatan: nagari dapat dilihat datanya pada publikasi nasional dan publikasi Provinsi Sumatera Barat."
+      },
+      {
+        "level": "item",
+        "teks": "Hutan adalah suatu kesatuan ekosistem berupa hamparan lahan berisi sumber daya alam hayati yang didominasi pepohonan dalam persekutuan alam lingkungannya yang satu dengan lainnya tidak dapat dipisahkan (Undang-Undang Nomor 41 Tahun 1999)."
+      },
+      {
+        "level": "item",
+        "teks": "Lokasi desa terhadap kawasan hutan/hutan, dibedakan menjadi:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Di dalam kawasan hutan adalah desa/kelurahan yang seluruh wilayahnya terletak di tengah/ dikelilingi hutan."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Di tepi/sekitar kawasan hutan adalah desa/kelurahan yang wilayahnya berbatasan langsung dengan hutan, atau sebagian wilayah desa tersebut berada di dalam hutan."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Di luar kawasan hutan adalah desa/kelurahan yang seluruh wilayahnya tidak berbatasan langsung dengan hutan."
+      },
+      {
+        "level": "item",
+        "teks": "Desa tepi laut adalah desa yang sebagian atau seluruh wilayahnya bersinggungan langsung dengan laut, baik berupa pantai maupun tebing karang."
+      },
+      {
+        "level": "item",
+        "teks": "Sumber penghasilan utama sebagian besar penduduk adalah lapangan usaha sebagian besar penduduk desa/kelurahan memperoleh penghasilan/pendapatan. Sumber penghasilan penduduk dibedakan kedalam tiga kategori kegiatan ekonomi antara lain:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Pertanian, mencakup semua kegiatan ekonomi/lapangan usaha, yang meliputi sektor pertanian, kehutanan dan perikanan."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Industri, meliputi pertambangan dan penggalian, manufaktur, konstruksi dan utilitas publik (listrik, gas dan air), sesuai dengan kategori B sampai F ISIC 4, yang meliputi sektor Pertambangan dan penggalian, Industri Pengolahan, Pengadaan Listrik dan Gas, Pengadaan air, pengelolaan sampah, limbah dan daur ulang, dan Konstruksi."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Jasa, meliputi perdagangan grosir dan eceran, restoran dan hotel, transportasi, penyimpanan dan komunikasi, keuangan, asuransi, real estat dan layanan bisnis, dan layanan masyarakat, sosial dan pribadi."
+      },
+      {
+        "level": "item",
+        "teks": "Jenis komoditi/sub sektor pertanian antara lain meliputi:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Tanaman pangan dikelompokkan berdasarkan umur, yaitu tanaman semusim dan tanaman tahunan."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Tanaman hortikultura lebih sering mengarah pada produk-produk yang bisa dikonsumsi atau tanaman kebun, seperti buah-buahan. sayuran, dan tanaman hias."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Perkebunan dikelompokkan berdasarkan umur, yaitu tanaman semusim dan tanaman tahunan."
+      },
+      {
+        "level": "sub",
+        "teks": "d. Kehutanan mencakup penebangan pohon untuk diambil kayunya serta pengambilan dan pemungutan hasil hutan selain kayu yang tumbuh liar."
+      },
+      {
+        "level": "sub",
+        "teks": "e. Perikanan mencakup penangkapan dan budidaya ikan, jenis crustacea (seperti udang, kepiting) moluska, dan biota air lainnya di laut, air payau dan air tawar. Tidak termasuk pemancingan untuk rekreasi."
+      },
+      {
+        "level": "sub",
+        "teks": "f. Peternakan mencakup budidaya dan pembibitan hewan ternak, unggas, serangga, binatang melata/reptil, cacing, hewan peliharaan."
+      },
+      {
+        "level": "sub",
+        "teks": "g. Jasa penunjang pertanian dan pasca panen mencakup kegiatan penunjang dalam memproduksi hasil pertanian dan kegiatan sejenis untuk pertanian yang tidak dilakukan untuk keperluan produksi atas dasar balas jasa (fee) atau kontrak, termasuk jasa pemanenan dan pasca panen, serta menyiapkan hasil pertanian untuk dijual ke pasar."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Village is village and custom village or that is called by other terms, hereinafter referred to as the village is the unity of the legal community who have territorial boundaries that are authorized to regulate and manage government affairs, the interest of local communities based on community initiatives, the origin and local customs that are acknowledged and respected within the unitary System of Government Republic of Indonesia (Law No. 6 Year 2014 about Village)."
+      },
+      {
+        "level": "item",
+        "teks": "Subdistrict is division of administrative areas in Indonesia under the district. Subdistrict is led by a head of subdistrict (Lurah) as an apparatus of district and responsible to the district head. The Lurah inaugurated by regent/mayor head as suggestion by region secretary from civil servants who qualified according regulation (Law No. 23 Year 2014 about Local Governmental)."
+      },
+      {
+        "level": "item",
+        "teks": "Transmigration settlement unit (UPT) is entity of transmigration settlement that serves as a residence and place of business for migrants that is planned to form a village or join the local village. Organizational of transmigration settlement unit is a temporary institution established for at least 2 months before the migrants are placed and maximum of 5 years (Regulation of the Minister of Manpower and Transmigration No. PER.22/MEN/IX/2007)."
+      },
+      {
+        "level": "item",
+        "teks": "Entity of transmigration settlement (SPT) is potential settlement unit that designed as transmigration settlements to support the economic growth centers in the region that already exist or are being developed accordance with the spatial plans (Decision of the Ministry of Manpower and Transmigration of the Republic of Indonesia No. 246 Year 2003 concerning Procedures and Criteria for Preparation of Settlement Location Transmigasi)."
+      },
+      {
+        "level": "item",
+        "teks": "Nagari is customary law community units that have certain territorial boundaries, and are authorized to regulate and manage the interests of its own local community based on the Minangkabau traditional philosophy (Adat Basandi Syarak, Syarak Basandi Kitabullah) or based on local origins and customs in the West Sumatra Province (Peraturan Daerah provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Note: the data of nagari is found in the national publications and the publication of Province of Sumatra Barat."
+      },
+      {
+        "level": "item",
+        "teks": "Forest is the unit of ecosystem in the form of lands comprising biological resources that are dominated by trees in their natural environment that can not be separated (Law No. 41 Year 1999)."
+      },
+      {
+        "level": "item",
+        "teks": "Village location of the forest area, divided into:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Inside the forest area is the village/subdistrict whose all territory is located in the middle or surrounded by forests."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Around the forest area is the village/subdistrict whose territory is adjacent to forest areas or parts of villages located in forest."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Outside the forest area is the village/subdistrict whose territory is not directly adjacent to the forest."
+      },
+      {
+        "level": "item",
+        "teks": "Coastal village is a village which some areas are intersect/directly adjacent to the sea, either gently sloping/flat beach or cliffs/reef."
+      },
+      {
+        "level": "item",
+        "teks": "Main income source of the majority of population is field of business where most residents earn revenue/income, main income population are divided into three categories of economic activities, including:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Agriculture, includes all economic activities/business fields, which include the agricultural, forestry and fisheries sectors."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Industry, includes mining and quarrying, manufacturing, construction, and public utilities (electricity, gas, and water), according to categories B to F ISIC 4, which includes the Mining and Quarrying, Manufacturing, Electricity and Gas Supply, Water Supply, Waste Management, Waste and Recycling, and Construction sectors."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Services, include wholesale and retail trade, restaurants and hotels, transportation, storage and communications, finance, insurance, real estate and business services, and community, social and personal services."
+      },
+      {
+        "level": "item",
+        "teks": "The type of commodity/agriculture subsector,"
+      },
+      {
+        "level": "sub",
+        "teks": "a. Food crops are grouped based on age, namely annual crops and perennial crops."
+      },
+      {
+        "level": "sub",
+        "teks": "b. Horticultural crops more often refer to edible products or garden crops, such as fruits, vegetables, and ornamental plants."
+      },
+      {
+        "level": "sub",
+        "teks": "c. Plantations are grouped based on age, namely annual plants and perennial plants."
+      },
+      {
+        "level": "sub",
+        "teks": "d. Forestry includes the felling of trees for their wood as well as the collection and harvesting of forest products other than wild wood."
+      },
+      {
+        "level": "sub",
+        "teks": "e. Fisheries include the capture and cultivation of fish, crustaceans (such as shrimp and crabs), mollusks, and other aquatic life in marine, brackish, and freshwater environments. Recreational fishing is excluded."
+      },
+      {
+        "level": "sub",
+        "teks": "f. Animal husbandry includes the cultivation and breeding of livestock, poultry, insects, reptiles, worms, pets."
+      },
+      {
+        "level": "sub",
+        "teks": "g. Agricultural and post-harvest support services include supporting activities in producing agricultural products and similar activities for agriculture that are not carried out for production purposes on a fee or contract basis, including harvesting and post-harvest services, and preparing agricultural products for sale to the market."
+      }
+    ]
+  },
+  "bab2": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Keluarga pengguna listrik PLN (Perusahaan Listrik Negara) adalah keluarga pengguna/pelanggan listrik yang disalurkan oleh PLN dengan atau tanpa meteran resmi dari PLN."
+      },
+      {
+        "level": "item",
+        "teks": "Keluarga pengguna listrik non-PLN adalah keluarga pengguna/pelanggan listrik selain PLN, misalnya diesel/ generator, listrik diusahakan oleh pemerintah daerah, swasta, atau listrik swadaya masyarakat."
+      },
+      {
+        "level": "item",
+        "teks": "Keluarga bukan pengguna listrik adalah keluarga yang tidak menggunakan listrik sebagai sumber energi untuk penerangan rumah."
+      },
+      {
+        "level": "item",
+        "teks": "Jalan utama desa adalah jalan yang dianggap oleh sebagian besar penduduk desa/kelurahan setempat sebagai jalan yang paling penting atau paling sering digunakan untuk arus transportasi dari/menuju kantor camat terdekat."
+      },
+      {
+        "level": "item",
+        "teks": "Sumber penerangan jalan utama desa adalah jenis penerangan dan sumber pembiayaan penerangan yang ada di jalan utama desa. Dikelompokkan menjadi: listrik diusahakan oleh pemerintah, listrik non-pemerintah, dan non-listrik."
+      },
+      {
+        "level": "item",
+        "teks": "Bahan bakar adalah jenis bahan yang digunakan untuk memasak oleh mayoritas keluarga di desa/kelurahan."
+      },
+      {
+        "level": "item",
+        "teks": "Pencemaran lingkungan hidup (polusi) adalah masuk atau dimasukkannya makhluk hidup, zat, energi, dan atau komponen lain ke dalam lingkungan hidup oleh kegiatan manusia sehingga melampaui baku mutu lingkungan hidup yang telah ditetapkan."
+      },
+      {
+        "level": "item",
+        "teks": "Pelestarian fungsi lingkungan hidup adalah upaya memelihara kelangsungan daya dukung dan daya tampung lingkungan hidup melalui serangkaian kegiatan yang sistematis dan terpadu, seperti perencanaan, pemanfaatan, pengendalian, pemeliharaan, pengawasan, dan penegakan hukum (Undang-Undang Nomor 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup)"
+      },
+      {
+        "level": "item",
+        "teks": "Mitigasi perubahan iklim adalah usaha pengendalian untuk mengurangi risiko akibat perubahan iklim melalui kegiatan yang dapat menurunkan emisi atau meningkatkan penyerapan gas rumah kaca (GRK) dan penyimpanan/penguatan cadangan karbon dari berbagai sumber emisi (Perpres Nomor 98 Tahun 2021)."
+      },
+      {
+        "level": "item",
+        "teks": "Adaptasi perubahan iklim adalah upaya yang dilakukan untuk meningkatkan kemampuan dalam menyesuaikan diri terhadap perubahan iklim, termasuk keragaman iklim dan kejadian ekstrim sehingga potensi kerusakan akibat perubahan iklim berkurang, peluang yang ditimbulkan oleh perubahan iklim dapat dimanfaatkan, dan konsekuensi yang timbul akibat perubahan iklim dapat diatasi (Perpres Nomor 98 Tahun 2021)."
+      },
+      {
+        "level": "item",
+        "teks": "Mangrove adalah vegetasi pantai yang memiliki morfologi khas dengan sistem perakaran yang mampu beradaptasi pada daerah pasang surut dengan substrat lumpur atau lumpur berpasir. (Peraturan Pemerintah (PP) Nomor 27 Tahun {tahun})."
+      },
+      {
+        "level": "item",
+        "teks": "Reboisasi adalah upaya penanaman jenis pohon pada kawasan hutan, untuk mengembalikan fungsi hutan (Peraturan Pemerintah (PP) Nomor 26 Tahun 2020)."
+      },
+      {
+        "level": "item",
+        "teks": "Pengolahan/Daur Ulang Sampah/Limbah adalah kegiatan yang sistematis, menyeluruh, dan berkesinambungan yang meliputi pengurangan dan penanganan sampah (Undang-Undang Nomor 18 Tahun 2008 tentang Pengelolaan Sampah)."
+      },
+      {
+        "level": "item",
+        "teks": "Pupuk organik adalah pupuk yang sebagian atau seluruhnya berasal dari tanaman dan/atau hewan yang telah melalui proses rekayasa, dapat berbentuk padat atau cair yang digunakan mensuplai bahan organik untuk memperbaiki sifat fisik, kimia dan biologi tanah (Peraturan Menteri Pertanian Nomor 2 Tahun 2006)."
+      },
+      {
+        "level": "item",
+        "teks": "Lubang resapan biopori adalah lubang yang dibuat secara tegak lurus (vertikal) ke dalam tanah, dengan diameter 10 – 25 cm dan kedalaman sekitar 100 cm atau tidak melebihi kedalaman muka air tanah (Peraturan Menteri Lingkungan Hidup Nomor 12 Tahun 2009)."
+      },
+      {
+        "level": "item",
+        "teks": "Energi baru adalah energi yang berasal dari sumber energi baru. Sumber energi terbarukan adalah sumber energi yang dihasilkan dari sumber daya energi yang berkelanjutan jika dikelola dengan baik, antara lain panas bumi, angin, bioenergi, sinar matahari, aliran dan terjunan air, serta gerakan dan perbedaan suhu lapisan laut. (Undang-Undang Nomor 30 Tahun 2007 tentang Energi)."
+      },
+      {
+        "level": "item",
+        "teks": "Pola tanam adalah usaha penanaman pada sebidang lahan dengan mengatur susunan tata letak dan urutan tanaman selama periode waktu tertentu termasuk masa pengolahan tanah dan masa tidak ditanami selama periode tertentu (Badan Pengkajian Teknologi Pertanian, 2017)."
+      },
+      {
+        "level": "item",
+        "teks": "Penampungan Air Hujan (PAH) adalah bangunan tempat menampung air hujan untuk memenuhi kebutuhan air minum pada sepanjang musim, baik secara individual atau komunal (Bappenas - Departemen PU, 2008)."
+      },
+      {
+        "level": "item",
+        "teks": "Terasering atau sengkedan adalah metode konservasi dengan membuat teras-teras yang dilakukan untuk mengurangi panjang lereng, menahan air sehingga mengurangi kecepatan dan jumlah aliran permukaan, serta memperbesar peluang penyerapan air oleh tanah (Balai Penelitian Tanah, Kementerian Pertanian)."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Family of PLN (state electricity company) electric consumer is user family/customer of electricity supplied by state electricity company with or without official meter."
+      },
+      {
+        "level": "item",
+        "teks": "Family of electric consumer of non-state electricity company (non-PLN) is user family/customer of electricity supplied besides by national electricity company, eg diesel/generator, power cultivated by the local government, private, and electricity based on community."
+      },
+      {
+        "level": "item",
+        "teks": "Non-electricity consuming family is family that do not use electricity as a source of energy for home lighting."
+      },
+      {
+        "level": "item",
+        "teks": "The main village road is a road that is considered by most of the local village/subdistrict residents as the most important or most frequently used road for transportation from/to the nearest subdistrict office."
+      },
+      {
+        "level": "item",
+        "teks": "The source of lighting for the main village road is the type of lighting and funding sources for lighting on the village's main roads. They are grouped into: government-provided electricity, non-government-provided electricity, and non-electricity."
+      },
+      {
+        "level": "item",
+        "teks": "Fuel is the type of material that is used for cooking by the majority of families in village/ subdistrict."
+      },
+      {
+        "level": "item",
+        "teks": "Environmental pollution is the introduction or introduction of living things, substances, energy, and/or other components into the environment by human activities, thereby exceeding established environmental quality standards."
+      },
+      {
+        "level": "item",
+        "teks": "Environmental preservation is an effort to maintain the continuity of the environment's carrying capacity and carrying capacity through a series of systematic and integrated activities, such as planning, utilization, control, maintenance, supervision, and law enforcement (Law Number 32 of 2009 concerning Environmental Protection and Management)."
+      },
+      {
+        "level": "item",
+        "teks": "Climate change mitigation is a control effort to reduce the risks caused by climate change through activities that reduce emissions or increase the absorption of greenhouse gases (GHG) and the storage/strengthening of carbon stocks from various emission sources (Presidential Regulation Number 98 of 2021)."
+      },
+      {
+        "level": "item",
+        "teks": "Climate change adaptation is an effort undertaken to increase the ability to adapt to climate change, including climate variability and extreme events, so that potential damage from climate change is reduced, opportunities posed by climate change can be exploited, and consequences arising from climate change can be addressed (Presidential Regulation Number 98 of 2021)."
+      },
+      {
+        "level": "item",
+        "teks": "Mangroves are coastal vegetation with a distinctive morphology and root system that adapts to tidal areas with mud or sandy mud substrates (Government Regulation (PP) Number 27 of {tahun})."
+      },
+      {
+        "level": "item",
+        "teks": "Reforestation is the planting of tree species in forest areas to restore forest function (Government Regulation (PP) Number 26 of 2020)."
+      },
+      {
+        "level": "item",
+        "teks": "Waste Processing/Recycling is a systematic, comprehensive, and continuous activity that includes waste reduction and handling (Law Number 18 of 2008 concerning Waste Management)."
+      },
+      {
+        "level": "item",
+        "teks": "Organic fertilizer is a fertilizer derived partly or wholly from plants and/or animals that have undergone an engineering process. It can be in solid or liquid form and is used to supply organic matter to improve the physical, chemical, and biological properties of the soil (Minister of Agriculture Regulation Number 2 of 2006)."
+      },
+      {
+        "level": "item",
+        "teks": "Biopore infiltration holes are holes dug perpendicular (vertical) into the ground, with a diameter of 10 - 25 cm and a depth of approximately 100 cm, or not exceeding the groundwater level (Minister of Environment Regulation Number 12 of 2009)."
+      },
+      {
+        "level": "item",
+        "teks": "New energy is energy derived from new energy sources. Renewable energy sources are energy sources generated from sustainable energy resources if properly managed, including geothermal, wind, bioenergy, sunlight, water and waterfalls, as well as the movement and temperature differences of the ocean floor. (Law No. 30/2007 concerning Energy)"
+      },
+      {
+        "level": "item",
+        "teks": "Crop patterns are planting practices on a plot of land by arranging the layout and sequence of crops over a specific period, including a period of tillage and a period of no planting (Agricultural Technology Assessment Agency, 2017)."
+      },
+      {
+        "level": "item",
+        "teks": "Rainwater reservoir (PAH) is a structure used to collect rainwater to meet drinking water needs throughout the season, either individually or communally (Bappenas - Department of Public Works, 2008)."
+      },
+      {
+        "level": "item",
+        "teks": "Terracing or swales is a conservation methods that involve creating terraces to reduce slope length, retain water, thereby reducing the speed and amount of surface runoff, and increasing the opportunity for water absorption by the soil (Indonesian Soil Research Institute, Ministry of Agriculture)."
+      }
+    ]
+  },
+  "bab3": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Lembaga pendidikan adalah lembaga yang menghasilkan siswa yang lulus dan diakui/disahkan oleh Kementerian Pendidikan Dasar dan Menengah serta Kementerian Pendidikan Tinggi, Sains dan Teknologi yang dibuktikan dengan sertifikat/ijazah."
+      },
+      {
+        "level": "item",
+        "teks": "Jenjang pendidikan formal terdiri atas pendidikan dasar, pendidikan menengah, dan pendidikan tinggi. Jenis pendidikan yang diajarkan mencakup pendidikan umum, kejuruan, akademik, profesi, vokasi, keagamaan, dan khusus."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan dasar berbentuk Sekolah Dasar (SD) dan Madrasah Ibtidaiyah (MI) atau bentuk lain yang sederajat serta Sekolah Menengah Pertama (SMP) dan Madrasah Tsanawiyah (MTs) atau bentuk lain yang sederajat."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan menengah berbentuk Sekolah Menengah Atas (SMA), Madrasah Aliyah (MA), Sekolah Menengah Kejuruan (SMK), dan Madrasah Aliyah Kejuruan (MAK), atau bentuk lain yang sederajat."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan tinggi merupakan jenjang pendidikan setelah pendidikan menengah yang mencakup program pendidikan diploma, sarjana, magister, spesialis, dan doktor yang diselenggarakan oleh perguruan tinggi. Perguruan tinggi dapat berbentuk akademi, politeknik, sekolah tinggi, institut, atau universitas."
+      },
+      {
+        "level": "item",
+        "teks": "Menurut Peraturan Pemerintah Republik Indonesia Nomor 28 Tahun 2024 tentang Peraturan Pelaksanaan Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan, fasilitas pelayanan kesehatan meliputi fasilitas pelayanan kesehatan tingkat pertama, fasilitas pelayanan kesehatan tingkat lanjut, dan fasilitas pelayanan kesehatan penunjang."
+      },
+      {
+        "level": "item",
+        "teks": "Rumah sakit adalah fasilitas pelayanan kesehatan tingkat lanjut yang menyelenggarakan pelayanan kesehatan perseorangan secara paripurna melalui pelayanan kesehatan promotif, preventif, kuratif, rehabilitatif, dan/atau paliatif dengan menyediakan pelayanan rawat inap, rawat jalan, dan gawat darurat (Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Klinik adalah fasilitas pelayanan kesehatan yang menyelenggarakan pelayanan kesehatan yang menyediakan pelayanan medik dasar dan/atau spesialistik secara komprehensif."
+      },
+      {
+        "level": "item",
+        "teks": "Balai kesehatan merupakan jenis fasilitas pelayanan kesehatan rujukan tingkat lanjutan yang menyelenggarakan pelayanan kesehatan masyarakat atau pelayanan penunjang kesehatan. Selain menyelenggarakan pelayanan kesehatan masyarakat, balai kesehatan dapat menyelenggarakan pelayanan kesehatan perorangan. Balai dapat diselenggarakan oleh Pemerintah Pusat, Pemerintah Daerah, atau masyarakat (Keputusan Menteri Kesehatan Republik Indonesia Nomor HK.01.07/MENKES/34/2018 tentang Balai sebagai Jenis Fasilitas Pelayanan Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas (Pusat Kesehatan Masyarakat) adalah fasilitas pelayanan kesehatan tingkat pertama yang menyelenggarakan dan mengoordinasikan pelayanan kesehatan promotif, preventif, kuratif, rehabilitatif, dan/atau paliatif dengan mengutamakan promotif dan preventif di wilayah kerjanya (Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas dengan rawat inap adalah puskesmas yang diberi tambahan sumber daya kesehatan untuk menyelenggarakan rawat inap pada pelayanan persalinan normal termasuk Pelayanan Obstetri Neonatal Emergency Dasar (PONED), dan pelayanan rawat inap lainnya. (Peraturan Menteri Kesehatan Republik Indonesia Nomor 19 Tahun 2024 tentang Pusat Kesehatan Masyarakat)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas tanpa rawat inap adalah puskesmas yang menyelenggarakan pelayanan rawat jalan, perawatan di rumah, pelayanan persalinan normal, dan pelayanan gawat darurat. (Peraturan Menteri Kesehatan Republik Indonesia Nomor 19 Tahun 2024 tentang Penyelenggaraan Pusat Kesehatan Masyarakat)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas pembantu (Pustu) merupakan salah satu bentuk unit pelayanan kesehatan di tingkat desa/kelurahan yang mengoordinasikan urusan kesehatan di desa/kelurahan, termasuk pemberian pelayanan kesehatan primer dan peningkatan partisipasi masyarakat pada tingkat desa/kelurahan. Pustu memberikan pelayanan berobat jalan. Pustu bertanggung jawab ke puskesmas induk di kecamatan."
+      },
+      {
+        "level": "item",
+        "teks": "Klinik pratama adalah klinik yang menyelenggarakan pelayanan medis dasar. (Peraturan Menteri Kesehatan Nomor 14 Tahun 2021 tentang Standar Kegiatan Usaha dan Produk pada Penyelenggaraan Perizinan Berusaha Berbasis Risiko Sektor Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Praktik mandiri dokter adalah sarana kesehatan/bangunan yang digunakan untuk tempat praktik dokter yang biasanya memberikan pelayanan berobat jalan, termasuk praktik dokter yang mempunyai fasilitas rawat inap dan apotek."
+      },
+      {
+        "level": "item",
+        "teks": "Praktik mandiri bidan adalah sarana kesehatan/bangunan yang digunakan untuk tempat praktik bidan yang biasanya memberikan pelayanan ibu hamil dan bayi."
+      },
+      {
+        "level": "item",
+        "teks": "Poskesdes (Pos Kesehatan Desa) adalah sarana kesehatan/bangunan yang dibentuk di desa/kelurahan dalam rangka mendekatkan/menyediakan pelayanan kesehatan dasar bagi masyarakat desa/kelurahan. Poskesdes merupakan Upaya Kesehatan Bersumber Daya Masyarakat (UKBM) sehingga masyarakat dapat berperan aktif dalam meningkatkan taraf kesehatan di lingkungannya dengan kewaspadaan dini terhadap berbagai risiko dan masalah kesehatan. Poskesdes dikelola oleh bidan dan dibantu beberapa kader."
+      },
+      {
+        "level": "item",
+        "teks": "Polindes (Pondok Bersalin Desa) adalah bangunan yang dibangun dengan sumbangan dana pemerintah dan partisipasi masyarakat desa untuk tempat pertolongan persalinan dan pemondokan ibu bersalin, sekaligus tempat tinggal bidan di desa. Di samping pertolongan persalinan juga dilakukan pelayanan kesehatan ibu dan anak (KIA), keluarga berencana (KB), dan pelayanan kesehatan lain sesuai kebutuhan masyarakat dan kompentensi teknis bidan tersebut."
+      },
+      {
+        "level": "item",
+        "teks": "Apotek adalah sarana pelayanan kefarmasian tempat dilakukan praktik kefarmasian oleh apoteker (Peraturan Menteri Kesehatan Nomor 26 Tahun 2018 tentang Apotek)."
+      },
+      {
+        "level": "item",
+        "teks": "Toko khusus obat/jamu adalah tempat tertentu yang digunakan untuk melakukan pekerjaan menyimpan, dan menjual obat/bahan khusus untuk obat/jamu. Toko obat/jamu melayani pembelian obat-obatan bebas terbatas dan juga obat bebas."
+      },
+      {
+        "level": "item",
+        "teks": "Posyandu adalah bagian dari lembaga kemasyarakatan desa/kemasyarakatan kelurahan sebagai wadah partisipasi masyarakat yang merupakan mitra pemerintah desa/kelurahan dalam perencanaan, pelaksanaan, dan pengawasan pembangunan serta meningkatkan pelayanan desa. Posyandu memiliki tugas membantu kepala desa/lurah melakukan pemberdayaan masyarakat, ikut serta dalam perencanaan dan pelaksanaan pembangunan, dan meningkatkan Pelayanan Kesehatan masyarakat di desa/kelurahan (Permenkes No 19 Tahun 2024)."
+      },
+      {
+        "level": "item",
+        "teks": "Posbindu (Pos Pembinaan Terpadu), yang saat ini dikenal Posbindu PTM (Posbindu Penyakit Tidak Menular) merupakan peran serta masyarakat dalam melakukan kegiatan deteksi dini dan pemantauan faktor risiko PTM utama yang dilaksanakan secara terpadu, rutin, dan periodik (Juknis Pelaksanaan Posbindu, Kemenkes, 2012)."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Educational institutions are institutions that produce students who graduate and are recognized/approved by the Ministry of Primary and Secondary Education and the Ministry of Higher Education, Science, and Technology, as evidenced by certificates/diplomas."
+      },
+      {
+        "level": "item",
+        "teks": "The formal education level consists of primary education, secondary education, and higher education. The kind of education taught consists of general education, vocational, academic, professional, religious, and special education."
+      },
+      {
+        "level": "item",
+        "teks": "The primary education consists of Elementary School and Islamic Elementary School or other equivalent forms and Junior High School and Madrasah Tsanawiyah (MTs), or other equivalent forms."
+      },
+      {
+        "level": "item",
+        "teks": "The secondary education consists of Senior High School (SMA), Madrasah Aliyah (MA), Vocational School (SMK), and Vocational Madrasah Aliyah (MAK), or other equivalent forms."
+      },
+      {
+        "level": "item",
+        "teks": "The higher education is the education level after secondary education that consists of diploma, bachelor, master, specialist, and doctoral degrees that are held by the higher education institution (college). The Higher Education Institutions can be academy, polytechnic, high school, institute, or university."
+      },
+      {
+        "level": "item",
+        "teks": "According to Government Regulation of the Republic of Indonesia Number 28 of 2024 concerning the Implementing Regulations of Law Number 17 of 2023 concerning Health, health care facilities include primary care facilities, advanced care facilities, and supporting care facilities."
+      },
+      {
+        "level": "item",
+        "teks": "A hospital is an advanced-level healthcare facility that provides comprehensive individual health services through promotive, preventive, curative, rehabilitative, and/or palliative healthcare services, including inpatient, outpatient, and emergency care (Law No. 17 of 2023 concerning Health)."
+      },
+      {
+        "level": "item",
+        "teks": "A clinic is a health care facility that provides comprehensive basic and/or specialist medical services."
+      },
+      {
+        "level": "item",
+        "teks": "A health center is a type of advanced referral health care facility that provides public health services or health support services. In addition to providing public health services, centers can also provide individual health services. A health centre can be operated by the Central Government, Regional Governments, or the community (Decree of the Minister of Health of the Republic of Indonesia No. HK.01.07/MENKES/34/2018 concerning Centers as a Type of Health Service Facility)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center is a primary-level healthcare facility that organizes and coordinates promotive, preventive, curative, rehabilitative, and/or palliative health services, prioritizing promotive and preventive services in its working area (Law No. 17 of 2023 concerning Health)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center with inpatient care is a community health center (puskesmas) that has been given additional health resources to provide inpatient care for normal delivery services, including basic emergency obstetric and neonatal care, and other inpatient services. (Regulation of the Minister of Health of the Republic of Indonesia Number 19 of 2024 concerning Community Health Centers)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center without inpatient care is community health centers (puskesmas) that provide outpatient services, home care, normal delivery services, and emergency services. (Regulation of the Minister of Health of the Republic of Indonesia Number 19 of 2024 concerning the Implementation of Community Health Centers)."
+      },
+      {
+        "level": "item",
+        "teks": "A auxiliary health centers (Pustu) is a health service unit at the village/sub-district level that coordinates health affairs in the village/sub-district, including the provision of primary health care and increasing community participation at the village/sub-district level. The Pustu provides outpatient services and is accountable to the main community health center in the sub-district."
+      },
+      {
+        "level": "item",
+        "teks": "A primary clinic is a clinic that provides basic medical services. (Minister of Health Regulation Number 14 of 2021 concerning Standards for Business Activities and Products in the Implementation of Risk-Based Business Licensing in the Health Sector)."
+      },
+      {
+        "level": "item",
+        "teks": "An independent physician's practice is a healthcare facility/building used as a physician's practice that typically provides outpatient services, including physician practices that have inpatient facilities and a pharmacy."
+      },
+      {
+        "level": "item",
+        "teks": "An independent midwife practice is a health facility/building used as a midwife's practice location which usually provides services to pregnant women and babies."
+      },
+      {
+        "level": "item",
+        "teks": "A village health post (Poskesdes) is health facilities/buildings established in villages/sub-districts to bring basic health services closer to the community. Poskesdes are a Community-Based Health Initiative (UKBM) that allows communities to play an active role in improving the health of their communities by providing early warning of various health risks and problems. Poskesdes are managed by midwives and assisted by several cadres."
+      },
+      {
+        "level": "item",
+        "teks": "A village maternity post (Polindes) is a building constructed with government funding and community participation to provide delivery assistance and accommodation for women in labor, as well as housing for village midwives. In addition to providing delivery assistance, it also provides maternal and child health (KIA) services, family planning (KB), and other health services according to community needs and the midwives' technical competence."
+      },
+      {
+        "level": "item",
+        "teks": "A Pharmacy is a pharmaceutical service facility where pharmacists practice pharmacy (Minister of Health Regulation Number 26 of 2018 concerning Pharmacies)."
+      },
+      {
+        "level": "item",
+        "teks": "A traditional drug store is a designated location dedicated to storing and selling specific drugs/ingredients for drugs/herbal medicine. Drug/herbal medicine stores offer non-prescription and limited over-the-counter (OTC) medicine."
+      },
+      {
+        "level": "item",
+        "teks": "A integrated health post (Posyandu) is part of a village/subdistrict community organization that serves as a forum for community participation and partners with the village/subdistrict government in planning, implementing, and monitoring development and improving village services. Posyandu's role is to assist the village/subdistrict head in empowering the community, participating in development planning and implementation, and improving public health services in the village/subdistrict (Minister of Health Regulation No. 19 of 2024)."
+      },
+      {
+        "level": "item",
+        "teks": "Integrated Guidance Post (Posbindu), currently known as Posbindu PTM (Integrated Non-Communicable Disease Post), is a community participation in carrying out early detection activities and monitoring of the main PTM risk factors which are carried out in an integrated, routine and periodic manner (Technical Guidelines for Implementing Posbindu, Ministry of Health, 2012)."
+      }
+    ]
+  },
+  "bab4": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Prasarana transportasi adalah sarana penunjang lalu lintas pemindahan orang dan/atau barang, yang terdiri atas jalan, jembatan, dermaga, pelabuhan, dan lain-lain yang digunakan oleh warga desa untuk mobilitas dari dan ke desa terdekat."
+      },
+      {
+        "level": "item",
+        "teks": "Angkutan umum adalah sarana angkutan pemindahan orang dan/atau barang dari suatu tempat ke tempat lain dengan menggunakan kendaraan bermotor yang disediakan untuk dipergunakan untuk umum dengan dipungut bayaran (Peraturan Pemerintah Republik Indonesia Nomor 41 Tahun 1993 tentang Angkutan Jalan)."
+      },
+      {
+        "level": "item",
+        "teks": "Trayek adalah lintasan kendaraan umum untuk pelayanan jasa angkutan orang atau orang dan barang, yang mempunyai titik asal dan tujuan perjalanan tetap, lintasan tetap, dan jadwal tetap maupun tidak berjadwal."
+      },
+      {
+        "level": "item",
+        "teks": "Ketersediaan angkutan online di desa adalah kemampuan warga desa/kelurahan untuk mengakses dan memesan layanan transportasi daring berbasis aplikasi (misalnya Gojek, Grab, Maxim, dan lainnya)."
+      },
+      {
+        "level": "item",
+        "teks": "Jenis permukaan jalan terluas adalah jenis permukaan jalan terluas yang ada di desa/kelurahan. Jenis permukaan jalan terdiri dari: aspal/beton, diperkeras (dengan kerikil atau batu), tanah, dan lainnya yaitu terbuat dari kayu/papan yang biasanya digunakan di daerah rawa, termasuk jalan setapak, jalan di hutan dan sejenisnya."
+      },
+      {
+        "level": "item",
+        "teks": "Base Transceiver Station (BTS) adalah alat yang berfungsi sebagai pengirim dan penerima (transceiver) sinyal komunikasi seluler. Biasanya BTS ditandai adanya menara/tower yang dilengkapi antena sebagai perangkat transceiver."
+      },
+      {
+        "level": "item",
+        "teks": "Sinyal telepon seluler adalah besaran elektromagnetik yang berubah dalam ruang dan waktu dengan membawa informasi yang memberikan konfirmasi bahwa layanan telepon seluler sudah tersedia."
+      },
+      {
+        "level": "item",
+        "teks": "Sinyal internet telepon seluler adalah jaringan sistem data paket internet dengan kecepatan transfer data tertentu. Paket data disini biasanya digunakan dalam melakukan akses internet. Protokol transfer data ini mengalami beberapa perubahan mulai dari yang kecepatannya rendah sampai tinggi yaitu 2,5G/E/GPRS, 3G/H/H+/EVDO, hingga 5G/4G/LTE."
+      },
+      {
+        "level": "item",
+        "teks": "Kantor pos adalah tempat pemberi pelayanan komunikasi tertulis dan atau surat elektronik, layanan paket, layanan logistik, layanan transaksi keuangan, dan layanan keagenan pos untuk kepentingan umum. Rumah pos berfungsi sama seperti kantor pos dan kantor pos pembantu, bedanya rumah pos biasanya terletak di daerah terpencil."
+      },
+      {
+        "level": "item",
+        "teks": "Pos keliling adalah pelayanan pos (menjual, mengirim, dan menerima benda pos) keliling dengan menggunakan mobil atau sarana angkutan yang berfungsi sama seperti kantor pos atau kantor pos pembantu."
+      },
+      {
+        "level": "item",
+        "teks": "Perusahaan jasa agen ekspedisi swasta adalah pelayanan pengiriman paket maupun dokumen yang dikelola oleh pihak swasta, misalnya Tiki, JNE, ESL, dll."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Transportation infrastructure is defined as supporting facilities for the movement of people and/or goods, including roads, bridges, docks, ports, and other facilities that are utilized by villagers to ensure mobility to and from the nearest villages."
+      },
+      {
+        "level": "item",
+        "teks": "Public transportation is a type of transportation for the movement of people and/or goods from one place to another using motor vehicles provided for public use on a fare-paying basis (Government Regulation of the Republic of Indonesia Number 41 of 1993 on Road Transportation)."
+      },
+      {
+        "level": "item",
+        "teks": "Route is the designated path used by public vehicles in passenger-and-goods transport services, characterized by fixed point of origin and destination, a fixed path, and either a fixed or non-fixed timetable."
+      },
+      {
+        "level": "item",
+        "teks": "The availability of online transportation in villages refers to the ability of villagers/subdistrict residents to access and order online transportation services based on applications (e.g. Gojek, Grab, Maxim, and others)."
+      },
+      {
+        "level": "item",
+        "teks": "Type of widest road surface is the widest road surface in the village/subdistrict. The types of road surface including: asphalt/concrete, pebble (with gravel or stone), land, and others : such as made of wood/board that is usually used in swamp areas, including walkways, forest roads, etc."
+      },
+      {
+        "level": "item",
+        "teks": "Cellular Phone Tower or Base Transceiver Station (BTS) is a tool that serves as the sender and receiver (transceiver) of cellular communication signals. Usually, BTS is marked with a tower equipped with antenna as transceiver devices."
+      },
+      {
+        "level": "item",
+        "teks": "Cellphone signal is electromagnetic quantities that change in space and time by bringing information that confirms when the cell phone services are available."
+      },
+      {
+        "level": "item",
+        "teks": "Cellphone internet signal is an internet package data system network with certain data transfer speeds. Data packages here are usually used to access the internet. This data transfer protocol has undergone several changes ranging from low to high speeds, namely 2,5G/E/GPRS, 3G/H/H+/EVDO, to 5G/4G/LTE."
+      },
+      {
+        "level": "item",
+        "teks": "Post office is a service provider place of written communication and or electronic mail, parcel service, logistics services, financial transaction services, postal and agency services to the public. Postal house has the same function as the post office and subsidiary of post office, the difference is that postal house usually located in remote areas."
+      },
+      {
+        "level": "item",
+        "teks": "Mobile postal service is a postal service (to sell, send, and receive postal stationery) by car or transportation facility that the functions are the same as the post office or subsidiary of post office."
+      },
+      {
+        "level": "item",
+        "teks": "Private expedition service company is packages and documents delivery service managed by privates, for example Tiki, JNE, ESL, etc."
+      }
+    ]
+  },
+  "bab5": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Minimarket/swalayan adalah sistem pelayanan mandiri, menjual berbagai jenis barang secara eceran, dan semua barang memiliki label harga, dengan luas bangunan kurang dari 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Supermarket, atau dengan sebutan lain adalah tempat perdagangan dengan sistem pelayanan mandiri, semua barang memiliki label harga, dan luas minimal 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Restoran adalah usaha jasa menyajikan makanan dan minuman untuk dikonsumsi di tempat usahanya, bertempat di sebagian atau seluruh bangunan permanen, dilengkapi dengan jasa pelayanan meliputi memasak dan menyajikan sesuai pesanan dan mempunyai ciri pembeli biasanya dikenakan pajak."
+      },
+      {
+        "level": "item",
+        "teks": "Rumah makan adalah jenis usaha yang menyediakan jasa pangan yang pengolahan makanannya dapat dilakukan diluar rumah makan, yang mempunyai ciri pembeli biasanya dikenakan pajak."
+      },
+      {
+        "level": "item",
+        "teks": "Hotel adalah jenis akomodasi yang mempergunakan sebagian atau keseluruhan bangunan untuk jasa pelayanan penginapan, penyedia makanan dan minuman serta jasa lainnya (seperti restoran, binatu, dll) bagi masyarakat umum yang dikelola secara komersial dengan izin usaha sebagai hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Penginapan (hostel/motel/losmen/wisma) adalah jenis akomodasi yang mempergunakan sebagian atau keseluruhan bangunan untuk jasa pelayanan penginapan bagi umum, biasanya tanpa fasilitas pelayanan makan minum yang dikelola secara komersial dengan izin usaha bukan hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Koperasi adalah badan usaha yang beranggotakan orang-seorang atau badan hukum koperasi dengan melandaskan kegiatannya berdasarkan prinsip koperasi sekaligus sebagai gerakan ekonomi rakyat yang berdasar atas asas kekeluargaan."
+      },
+      {
+        "level": "item",
+        "teks": "Koperasi melaksanakan prinsip koperasi sebagai berikut:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. keanggotaan bersifat sukarela dan terbuka;"
+      },
+      {
+        "level": "sub",
+        "teks": "b. pengelolaan dilakukan secara demokratis;"
+      },
+      {
+        "level": "sub",
+        "teks": "c. pembagian sisa hasil usaha dilakukan secara adil sebanding dengan besarnya jasa usaha masing-masing anggota;"
+      },
+      {
+        "level": "sub",
+        "teks": "d. pemberian balas jasa yang terbatas terhadap modal;"
+      },
+      {
+        "level": "sub",
+        "teks": "e. kemandirian."
+      },
+      {
+        "level": "item",
+        "teks": "Fasilitas perkreditan adalah fasilitas keuangan yang memungkinkan seseorang atau badan usaha untuk meminjam uang untuk membeli produk dan membayarnya kembali dalam jangka waktu yang ditentukan. Tidak termasuk pinjaman dari perorangan."
+      },
+      {
+        "level": "item",
+        "teks": "Industri mikro dan kecil adalah industri yang memiliki tenaga kerja kurang dari 20 pekerja."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Minimarket or convenience store is a self-service system that sells various types of goods at retail prices, with all goods labeled with prices, and a building area of less than 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Supermarket, or other similar establishments, is a place of commerce with a self-service system, where all goods are labeled with prices, and has a minimum area of 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Restaurant is a service business that serves food and beverages consumed on its premises, located in part or all of a permanent building, equipped with services including cooking and serving according to orders, and characterized by the fact that buyers are usually subject to tax."
+      },
+      {
+        "level": "item",
+        "teks": "Food stall is a type of business that provides food services which food processing may be carried out outside the food stall premises, and customers are generally subject to tax."
+      },
+      {
+        "level": "item",
+        "teks": "Hotel is a type of accommodation that uses part or all of a building to provide lodging services, food and beverage services, and other services (such as restaurants, laundry, etc.) for the general public and operated commercially under a business license as a hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Lodging (hostel/motel/guesthouse/inn) is a type of accommodation that uses part or all of a building for lodging services for the general public, usually without food and beverage services, and is managed commercially under a business license other than a hotel license."
+      },
+      {
+        "level": "item",
+        "teks": "Cooperative is a business entity consisting of individuals or legal entities based on cooperative principles and serving as a people's economic movement based on the principle of kinship."
+      },
+      {
+        "level": "item",
+        "teks": "Cooperatives implement the following cooperative principles:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. membership is voluntary and open;"
+      },
+      {
+        "level": "sub",
+        "teks": "b. management is conducted democratically;"
+      },
+      {
+        "level": "sub",
+        "teks": "c. distribution of surplus is done fairly in proportion to each member's contribution;"
+      },
+      {
+        "level": "sub",
+        "teks": "d. limited return on capital;"
+      },
+      {
+        "level": "sub",
+        "teks": "e. Independence."
+      },
+      {
+        "level": "item",
+        "teks": "Credit facility is a financial arrangement that enables an individual or business entity to borrow funds for purchasing products, with repayment made over an agreed period. Loans from individuals are excluded."
+      },
+      {
+        "level": "item",
+        "teks": "Micro and small industries are industries that have fewer than 20 workers."
+      }
+    ]
+  },
+  "bab6": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Sistem Informasi Desa (SID) meliputi data desa, data pembangunan desa, kawasan perdesaan, serta informasi lain yang berkaitan dengan pembangunan desa dan pembangunan kawasan perdesaan. Sistem informasi desa dikelola oleh pemerintah desa dan dapat diakses oleh masyarakat desa dan semua pemangku kepentingan."
+      },
+      {
+        "level": "item",
+        "teks": "Sistem Keuangan Desa (Siskeudes) merupakan aplikasi yang dikembangkan Badan Pengawasan Keuangan dan Pembangunan (BPKP) dalam rangka meningkatkan kualitas tata kelola keuangan desa."
+      },
+      {
+        "level": "item",
+        "teks": "Aset desa adalah barang milik desa yang berasal dari kekayaan asli desa, dibeli atau diperoleh atas beban Anggaran Pendapatan dan Belanja Desa (APB Desa) atau perolehan hak lainnya yang sah. Aset desa yang dicatat di Podes dapat berupa tanah kas desa/ulayat, tambatan perahu, pasar desa, bangunan milik desa, hutan milik desa, mata air milik desa, tempat wisata/pemandian umum, serta aset lainnya milik desa."
+      },
+      {
+        "level": "item",
+        "teks": "Peraturan Desa adalah peraturan perundang-undangan yang ditetapkan oleh kepala desa setelah dibahas dan disepakati bersama Badan Permusyawaratan Desa (BPD)."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "The Village Information System includes village data, village development data, rural areas, and other information related to village development and rural area development. The village information system is managed by the village government and can be accessed by the village community and all stakeholders."
+      },
+      {
+        "level": "item",
+        "teks": "The Village Financial System (Siskeudes) is an application developed by the Financial and Development Supervisory Agency (BPKP) in order to improve the quality of village financial management."
+      },
+      {
+        "level": "item",
+        "teks": "Village assets are items owned by the village that originate from the village's original wealth, are purchased or acquired using the Village Revenue and Expenditure Budget, or are obtained through other legal means. Village assets recorded in Podes can include village treasury land/customary land, boat moorings, village markets, village-owned buildings, village-owned forests, village-owned springs, tourist attractions/public bathing areas, and other village-owned assets."
+      },
+      {
+        "level": "item",
+        "teks": "Village regulations are laws and regulations established by the village head after discussion and agreement with the Village Consultative Agency."
+      }
+    ]
+  },
+  "bab7": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Pemerintah desa/kelurahan adalah kepala desa/lurah atau yang disebut dengan nama lain dibantu perangkat desa/kelurahan sebagai unsur penyelenggara pemerintahan desa/kelurahan. Perangkat desa/kelurahan terdiri dari sekretariat desa/kelurahan, pelaksana kewilayahan, dan pelaksana teknis."
+      },
+      {
+        "level": "item",
+        "teks": "Kepala desa/lurah adalah pejabat pemerintah desa/kelurahan yang mempunyai wewenang, tugas, dan kewajiban untuk menyelenggarakan rumah tangga desa/kelurahannya dan melaksanakan tugas dari pemerintah dan pemerintah daerah."
+      },
+      {
+        "level": "item",
+        "teks": "Sekretaris desa/kelurahan ber-kedudukan sebagai unsur pimpinan sekretariat desa/kelurahan. Sekretaris desa/kelurahan bertugas membantu kepala desa/lurah dalam bidang administrasi pemerintahan."
+      },
+      {
+        "level": "item",
+        "teks": "Sekretariat desa/kelurahan dipimpin oleh sekretaris desa/kelurahan dibantu oleh unsur staf sekretariat yang bertugas membantu kepala desa/lurah dalam bidang administrasi pemerintahan. Sekretariat desa/kelurahan paling banyak terdiri atas 3 (tiga) urusan yaitu urusan tata usaha dan umum, urusan keuangan, dan urusan perencanaan, dan paling sedikit 2 (dua) urusan yaitu urusan umum dan perencanaan, dan urusan keuangan."
+      },
+      {
+        "level": "item",
+        "teks": "Pelaksana kewilayahan merupakan unsur pembantu kepala desa/lurah sebagai satuan tugas kewilayahan."
+      },
+      {
+        "level": "item",
+        "teks": "Pelaksana teknis merupakan unsur pembantu kepala desa/lurah sebagai pelaksana tugas operasional. Pelaksana teknis paling banyak terdiri atas tiga seksi yaitu seksi pemerintahan, seksi kesejahteraan dan seksi pelayanan, paling sedikit dua seksi yaitu seksi pemerintahan, serta seksi kesejahteraan dan pelayanan."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "The village/subdistrict government refers to the head of village/subdistrict, or any other equivalent designation, assisted by village/subdistrict officials who administer village/subdistrict governance. The village/subdistrict officials include the village/subdistrict secretariat, regional officers, and technical officers."
+      },
+      {
+        "level": "item",
+        "teks": "Head of village/subdistrict is a village/subdistrict government official who have the authority, duties and obligations to organize and manage their village households and carry out duties from the central and regional governments."
+      },
+      {
+        "level": "item",
+        "teks": "The village/subdistrict secretary serves as the head of the village/subdistrict secretariat. The village/subdistrict secretary is responsible for assisting the head of village/subdistrict in government administration."
+      },
+      {
+        "level": "item",
+        "teks": "Village/subdistrict secretariat is led by village/subdistrict secretary and assisted by secretarial staff in assisting the head of village/subdistrict in public administration. The village/subdistrict secretariat consists of maximum 3 (three) divisions: administration and general affairs, financial affairs, and planning, and minimum 2 (two) divisions: general affairs and planning, and financial affairs."
+      },
+      {
+        "level": "item",
+        "teks": "Regional officers serve as supporting elements to the head of village/subdistrict and act as territorial task units."
+      },
+      {
+        "level": "item",
+        "teks": "Technical officers serve as supporting elements to the head of village/subdistrict and act as operational task unit. The technical officers consist of maximum three sections: the government section, the welfare section, and the public services section; or minimum two sections: the government section, and the combined welfare and public services section."
+      }
+    ]
+  },
+  "bab8": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Bencana alam adalah peristiwa atau serangkaian peristiwa bencana yang terjadi dalam kurun waktu Januari 2024 hingga Mei {tahun}. Dalam suatu kejadian bencana alam dapat menimbulkan beberapa peristiwa alam lainnya seperti tanah longsor, banjir, banjir bandang, gempa bumi, tsunami, gelombang pasang laut, angin puyuh/puting beliung/topan, gunung meletus, kebakaran hutan dan lahan, kekeringan, dan abrasi, sehingga mengakibatkan kerugian materi maupun non-materi."
+      },
+      {
+        "level": "item",
+        "teks": "Sistem peringatan dini bencana alam adalah serangkaian kegiatan pemberian peringatan sesegera mungkin kepada masyarakat tentang kemungkinan terjadinya bencana alam pada suatu tempat oleh lembaga yang berwenang. Sistem peringatan dini bencana alam yang dimaksud, misalnya peringatan dini terhadap warga mengenai status ketinggian pintu air, status gunung, dan sebagainya, yang disampaikan melalui kentongan, pemberitahuan dengan loud speaker, dan lainnya."
+      },
+      {
+        "level": "item",
+        "teks": "Pembuatan, perawatan, atau normalisasi: sungai, kanal, tanggul, dll, adalah contoh kegiatan yang dapat dilakukan sebagai upaya pencegahan bencana. Menurut Peraturan Pemerintah Nomor 21 Tahun 2008 Tentang Penyelenggaraan Penanggulangan Bencana, pencegahan dilakukan dengan cara mengurangi ancaman bencana dan kerentanan pihak yang terancam bencana."
+      },
+      {
+        "level": "item",
+        "teks": "Sistem peringatan dini tsunami adalah fasilitas pendeteksian kejadian bencana alam tsunami untuk memberikan peringatan dini sebelum bencana alam tsunami datang/menimpa desa/kelurahan. Sistem ini menggunakan peralatan teknologi tinggi sebagai alat atau sarana untuk memonitor kapan dan di mana bencana alam tsunami itu akan terjadi. Cakupan wilayah sistem peringatan dini tsunami meliputi semua desa/kelurahan yang dapat dijangkau oleh sistem tersebut dan bukan hanya desa/kelurahan dimana lokasi alat tersebut berada."
+      },
+      {
+        "level": "item",
+        "teks": "Perlengkapan keselamatan adalah perlengkapan yang diupayakan/ disediakan oleh aparat setempat maupun warga desa untuk antisipasi maupun evakuasi korban saat terjadi bencana alam, seperti: perahu karet, tenda, persediaan masker, dan sebagainya."
+      },
+      {
+        "level": "item",
+        "teks": "Rambu-rambu dan jalur evakuasi adalah rambu-rambu/tanda dan jalur atau rute khusus yang digunakan untuk evakuasi pada saat terjadi bencana alam. Rambu-rambu dan jalur atau rute ini bisa tersedia di desa/kelurahan dalam bentuk apapun, misal peta, petunjuk evakuasi, dan lokasi aman untuk berkumpul (muster point). Hal yang terpenting adalah jika sewaktu waktu terjadi bencana alam, warga desa/kelurahan tahu jalur atau rute evakuasi yang harus dilewati."
+      },
+      {
+        "level": "item",
+        "teks": "Pupuk kimia atau pupuk anorganik adalah pupuk hasil proses rekayasa secara kimia, fisik dan/atau biologis, dan merupakan hasil industri atau pabrik pembuat pupuk (Peraturan Menteri Pertanian Nomor 43/Permentan/SR.140/8/2011)."
+      },
+      {
+        "level": "item",
+        "teks": "Pestisida adalah zat atau senyawa kimia, zat pengatur dan perangsang tumbuh, bahan lain, serta organisme renik, atau virus yang digunakan untuk melakukan perlindungan tanaman (Undang-Undang Nomor 12 Tahun 1992 tentang Sistem Budidaya Tanaman)."
+      },
+      {
+        "level": "item",
+        "teks": "Cuaca ekstrem adalah kejadian fenomena alam yang ditandai oleh kondisi curah hujan, arah dan kecepatan angin, suhu udara, kelembapan udara, dan jarak pandang yang dapat mengakibatkan kerugian terutama keselamatan jiwa dan harta (Peraturan BMKG No. 9 Tahun 2022 tentang Penyediaan dan Penyebarluasan Peringatan Dini Cuaca Ekstrem)."
+      },
+      {
+        "level": "item",
+        "teks": "Penggundulan hutan untuk permuki- man, kebun, tambang, dan lainnya adalah kegiatan penebangan atau alih fungsi hutan menjadi permukiman, kebun, atau lahan tambang yang menyebabkan berkurangnya daya serap karbon dan meningkatnya emisi gas rumah kaca."
+      },
+      {
+        "level": "item",
+        "teks": "Penggunaan pupuk kimia dan pestisida adalah penggunaan bahan kimia sintetis dalam kegiatan pertanian yang dapat menghasilkan emisi gas rumah kaca serta menimbulkan pencemaran tanah dan air."
+      },
+      {
+        "level": "item",
+        "teks": "Pembakaran atau pembuangan sampah di tempat ilegal adalah praktik membakar atau membuang sampah di lokasi tidak resmi yang menimbulkan emisi karbon dioksida (CO₂) dan metana (CH₄) serta mencemari lingkungan sekitar."
+      },
+      {
+        "level": "item",
+        "teks": "Peningkatan Jumlah Pabrik dan Industri adalah pertambahan fasilitas industri yang menghasilkan emisi gas rumah kaca melalui proses produksi dan pembakaran bahan bakar fosil."
+      },
+      {
+        "level": "item",
+        "teks": "Peningkatan kepemilikan kendaraan bermotor roda empat atau lebih adalah meningkatnya jumlah kendaraan bermotor yang menghasilkan emisi gas buang penyumbang utama pemanasan global dan pencemaran udara."
+      },
+      {
+        "level": "item",
+        "teks": "Kelangkaan air akibat kemarau panjang adalah kondisi berkurangnya ketersediaan air bersih di desa/kelurahan akibat kemarau panjang dan perubahan pola hujan yang tidak menentu."
+      },
+      {
+        "level": "item",
+        "teks": "Kesulitan bertani atau melaut adalah situasi ketika aktivitas pertanian atau perikanan terganggu akibat kekeringan, serangan hama, perubahan musim, atau cuaca laut yang ekstrem."
+      },
+      {
+        "level": "item",
+        "teks": "Kehilangan mata pencaharian yang bergantung pada alam adalah kehilangan pekerjaan atau sumber penghasilan yang bergantung pada sumber daya alam, seperti pertanian, perikanan, kehutanan, perkebunan, pertambangan, atau pariwisata alam, akibat dampak perubahan iklim seperti banjir, kekeringan, kebakaran hutan, atau bencana lainnya."
+      },
+      {
+        "level": "item",
+        "teks": "Gangguan kesehatan akibat perubahan iklim adalah kasus penyakit seperti pneumonia, malaria, atau demam berdarah (DBD) yang meningkat di desa/kelurahan dalam 5 tahun terakhir akibat perubahan iklim."
+      },
+      {
+        "level": "item",
+        "teks": "Kerusakan rumah/harta benda akibat bencana terkait iklim adalah kerusakan fisik pada rumah dan barang milik warga akibat bencana terkait iklim seperti banjir, longsor, puting beliung, kekeringan, atau kebakaran hutan."
+      },
+      {
+        "level": "item",
+        "teks": "Gagal panen, rusaknya tanaman, atau kematian ternak akibat bencana terkait iklim adalah kondisi di mana hasil pertanian atau peternakan menurun drastis atau hilang akibat cuaca ekstrem, kekeringan, banjir, atau perubahan suhu yang tidak menentu."
+      },
+      {
+        "level": "item",
+        "teks": "Perkelahian massal adalah perkelahian yang terjadi secara massal melibatkan banyak pelaku atau melibatkan minimal dua orang setiap kelompoknya. Perkelahian massal biasanya melibatkan: antar kelompok masyarakat, antar pelajar, antar suku, atau lainnya yang terjadi di desa selama setahun terakhir."
+      },
+      {
+        "level": "item",
+        "teks": "Inisiator penyelesaian perkelahian massal adalah orang atau sekelompok orang yang berinisiatif secara aktif untuk mendamaikan massa yang sedang bertikai."
+      },
+      {
+        "level": "item",
+        "teks": "Aparat keamanan meliputi aparat kepolisian, TNI, Satuan Polisi Pamong Praja (Satpol PP), Satuan Pengamanan (Satpam), dan sebagainya."
+      },
+      {
+        "level": "item",
+        "teks": "Aparat pemerintah meliputi aparatur pemerintah daerah, kecamatan, desa dan sebagainya."
+      },
+      {
+        "level": "item",
+        "teks": "Tokoh masyarakat adalah seseorang yang memiliki pengaruh atau wibawa di lingkungannya. Contoh: Ketua RT/RW, Ketua Adat, pengurus ormas, dan sebagainya."
+      },
+      {
+        "level": "item",
+        "teks": "Tokoh agama adalah orang yang memiliki kharisma dalam agama dan menjadi panutan orang-orang sekitar. Contoh: ulama/ustadz, pendeta, dan sebagainya"
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Natural disaster is an event or series of disaster events that occurred in the period from January 2024 to May {tahun} that threaten and disrupt the lives and livelihoods caused by natural factors such as: landslides, floods, flash floods, earth-quake, tsunami, tide, typhoons/cyclone, volcanic eruptions, forest and land fires, drought, and abrasion, so it can lead to result in loss of material and non-material."
+      },
+      {
+        "level": "item",
+        "teks": "Natural disaster early warning system is a series of activities warnings about the possibility of a natural disaster to local community by regulatory authorities. The natural disaster early warning system referred here is early warning to residents regarding the status of sluice height, mountain status, etc., which is conveyed through kentongan, notification with loud speakers, and others."
+      },
+      {
+        "level": "item",
+        "teks": "Construction, maintenance or normalization: rivers, canals, embankments, etc, are activities that are examples of what can be done as disaster prevention efforts. According to Government Regulation Number 21 of 2008 concerning Implementation of Disaster Management, prevention is carried out by reducing the threat of disasters and the vulnerability of those threatened by disaster."
+      },
+      {
+        "level": "item",
+        "teks": "Tsunami early warning system is a facility of early detection of tsunami occurence to provide early warning for the population before the tsunami hit the village/subdistrict. This system uses high technology equipment as a tool to monitor when and where the tsunami will occur. The coverage area of the tsunami early warning system covers all villages/subdistricts that can be reached by the system and not just the village/subdistrict where the location of the equipment is located."
+      },
+      {
+        "level": "item",
+        "teks": "Safety equipment is equipment that sought/provided by local apparatus or village community to anticipate the occurrence of natural disasters, such as providing rubber boats, tents, masks stock, etc."
+      },
+      {
+        "level": "item",
+        "teks": "Evacuation route is a path or a special route that is used for evacuation when a natural disaster is occured. These routes could be available in the village in any form, e.g. maps, evacuation instructions, and muster point. The most important thing is that in case of a natural disaster, the villagers have clear evacuation route that must be followed."
+      },
+      {
+        "level": "item",
+        "teks": "Chemical or inorganic fertilizers are fertilizers produced through chemical, physical, and/or biological engineering processes and are manufactured by the fertilizer industry or factories (Minister of Agriculture Regulation No. 43/Permentan/SR.140/8/2011)."
+      },
+      {
+        "level": "item",
+        "teks": "Pesticides are chemical substances or compounds, growth regulators and stimulants, other materials, and microorganisms or viruses used to protect plants (Law No. 12 of 1992 concerning Plant Cultivation Systems)."
+      },
+      {
+        "level": "item",
+        "teks": "Extreme weather is a natural phenomenon characterized by rainfall, wind direction and speed, air temperature, humidity, and visibility that can result in losses, especially to life and property (BMKG Regulation No. 9 of 2022 concerning the Provision and Dissemination of Early Warnings for Extreme Weather)."
+      },
+      {
+        "level": "item",
+        "teks": "Deforestation for settlement, plantations, mining, and other purposes is the clearing or conversion of forests into settlements, plantations, or mining sites, resulting in reduced carbon sequestration and increased greenhouse gas emissions."
+      },
+      {
+        "level": "item",
+        "teks": "Use of chemical fertilisers and pesticides is the use of synthetic chemicals in agricultural activities that can produce greenhouse gas emissions and cause soil and water pollution."
+      },
+      {
+        "level": "item",
+        "teks": "Burning or disposal of waste in illegal locations is the practice of burning or disposing of waste in unauthorised locations, which causes emissions of carbon dioxide (CO₂) and methane (CH₄) and pollutes the surrounding environment."
+      },
+      {
+        "level": "item",
+        "teks": "Increase in the Number of Factories and Industries is the addition of industrial facilities that produce greenhouse gas emissions through production processes and the burning of fossil fuels."
+      },
+      {
+        "level": "item",
+        "teks": "Increase in the ownership of four-wheel or more motor vehicles is the increase in the number of motor vehicles that produce exhaust emissions, which are a major contributor to global warming and air pollution."
+      },
+      {
+        "level": "item",
+        "teks": "Water scarcity due to prolonged drought is a condition in which the availability of clean water in villages/subdistricts is reduced due to prolonged drought and unpredictable rainfall patterns."
+      },
+      {
+        "level": "item",
+        "teks": "Difficulties in farming or fishing are situations where agricultural or fishing activities are disrupted due to drought, pest infestations, seasonal changes, or extreme sea conditions."
+      },
+      {
+        "level": "item",
+        "teks": "Loss of nature-dependent livelihoods refers to the loss of jobs or sources of income that depend on natural resources, such as agriculture, fisheries, forestry, plantations, mining, or nature-based tourism, due to the impacts of climate change, such as floods, droughts, forest fires, or other disasters."
+      },
+      {
+        "level": "item",
+        "teks": "Health problems due to climate change are cases of diseases such as pneumonia, malaria, or dengue fever that have increased in villages/subdistricts in the last 5 years due to climate change."
+      },
+      {
+        "level": "item",
+        "teks": "Damage to houses/property due to climate-related disasters is physical damage to residents houses and property due to climate-related disasters such as floods, landslides, tornadoes, droughts, or forest fires."
+      },
+      {
+        "level": "item",
+        "teks": "Crop failure, crop damage, or livestock deaths due to climate-related disasters are conditions in which agricultural or livestock yields decline drastically or are lost due to extreme weather, drought, floods, or erratic temperature changes."
+      },
+      {
+        "level": "item",
+        "teks": "A mass brawl is a fight that occurs on a large scale, involving many people or at least two people per group. Mass brawls typically involve: intergroup violence, students, interethnic groups, or other incidents that have occurred in a village over the past year."
+      },
+      {
+        "level": "item",
+        "teks": "The initiator of the resolution of mass brawl is a person or group of people who actively takes the initiative to reconcile the masses who are fighting."
+      },
+      {
+        "level": "item",
+        "teks": "Security forces include the police, military (TNI), Civil Service Police Unit (Satpol PP), Security Unit (Satpam), and so on."
+      },
+      {
+        "level": "item",
+        "teks": "Government official includes the local government officials, subdistrict, village, and so on."
+      },
+      {
+        "level": "item",
+        "teks": "Community figure is someone who has influence or authority in their communities. For example: Head of RT/RW, traditional leader or community organization leader (Organisasi Masyarakat), and so on."
+      },
+      {
+        "level": "item",
+        "teks": "Religious Leader is someone who have charisma in their religion and serves as a role model for those around them. For example: Ustadz, Pastor, and so on."
+      }
+    ]
+  },
+  "bab9": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Lembaga pendidikan adalah lembaga yang menghasilkan siswa yang lulus dan diakui/disahkan oleh Kementerian Pendidikan Dasar dan Menengah serta Kementerian Pendidikan Tinggi, Sains dan Teknologi yang dibuktikan dengan sertifikat/ijazah."
+      },
+      {
+        "level": "item",
+        "teks": "Jenjang pendidikan formal terdiri atas pendidikan dasar, pendidikan menengah, dan pendidikan tinggi. Jenis pendidikan yang diajarkan mencakup pendidikan umum, kejuruan, akademik, profesi, vokasi, keagamaan, dan khusus."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan dasar berbentuk Sekolah Dasar (SD) dan Madrasah Ibtidaiyah (MI) atau bentuk lain yang sederajat serta Sekolah Menengah Pertama (SMP) dan Madrasah Tsanawiyah (MTs)atau bentuk lain yang sederajat."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan menengah berbentuk Sekolah Menengah Atas (SMA), Madrasah Aliyah (MA), Sekolah Menengah Kejuruan (SMK), dan Madrasah Aliyah Kejuruan (MAK), atau bentuk lain yang sederajat."
+      },
+      {
+        "level": "item",
+        "teks": "Pendidikan tinggi merupakan jenjang pendidikan setelah pendidikan menengah yang mencakup program pendidikan diploma, sarjana, magister, spesialis, dan doktor yang diselenggarakan oleh perguruan tinggi. Perguruan tinggi dapat berbentuk akademi, politeknik, sekolah tinggi, institut, atau universitas."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Educational institutions are institutions that produce students who graduate and are recognized/approved by the Ministry of Primary and Secondary Education and the Ministry of Higher Education, Science, and Technology, as evidenced by certificates/diplomas."
+      },
+      {
+        "level": "item",
+        "teks": "The formal education level consists of primary education, secondary education, and high education. The kind of education that taught consists of general education, vocational, academic, professional, religious, and specific education."
+      },
+      {
+        "level": "item",
+        "teks": "The primary education consists of Elementary School and Islamic Elementary School or other equivalent forms and Junior High School and Madrasah Tsanawiyah, or other equivalent forms."
+      },
+      {
+        "level": "item",
+        "teks": "The secondary education consists of the senior high school, Madrasah Aliyah, Vocational School, and Vocational Madrasah Aliyah, or other equivalent forms."
+      },
+      {
+        "level": "item",
+        "teks": "The high education consists of the education level after the secondary education that consists of diplomas, bachelor, master, specialist, and doctoral degrees that are held by the college. The colleges can be academy, polytechnic, high school, institute, or university."
+      }
+    ]
+  },
+  "bab10": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Menurut Peraturan Pemerintah Republik Indonesia Nomor 28 Tahun 2024 tentang Peraturan Pelaksanaan Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan, fasilitas pelayanan kesehatan meliputi fasilitas pelayanan kesehatan tingkat pertama, fasilitas pelayanan kesehatan tingkat lanjut; dan fasilitas pelayanan kesehatan penunjang."
+      },
+      {
+        "level": "item",
+        "teks": "Rumah sakit adalah fasilitas pelayanan kesehatan tingkat lanjut yang menyelenggarakan pelayanan kesehatan perseorangan secara paripurna melalui pelayanan kesehatan promotif, preventif, kuratif, rehabilitatif, dan/atau paliatif dengan menyediakan pelayanan rawat inap, rawat jalan, dan gawat darurat (Undang-Undang Nomor 17 Tahun 2023 tentang Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Klinik adalah fasilitas pelayanan kesehatan yang menyelenggarakan pelayanan kesehatan yang menyediakan pelayanan medik dasar dan/atau spesialistik secara komprehensif."
+      },
+      {
+        "level": "item",
+        "teks": "Balai kesehatan merupakan jenis fasilitas pelayanan kesehatan rujukan tingkat lanjutan yang menyelenggarakan pelayanan kesehatan masyarakat atau pelayanan penunjang kesehatan. Selain menyelenggarakan pelayanan kesehatan masyarakat, balai dapat menyelenggarakan pelayanan kesehatan perorangan. Balai Kesehatan dapat diselenggarakan oleh pemerintah pusat, pemerintah daerah, atau masyarakat (Keputusan Menteri Kesehatan Republik Indonesia Nomor HK.01.07/MENKES/34/2018 tentang Balai sebagai Jenis Fasilitas Pelayanan Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas (Pusat Kesehatan Masyarakat) adalah fasilitas pelayanan kesehatan tingkat pertama yang menyelenggarakan dan mengoordinasikan pelayanan kesehatan promotif, preventif, kuratif, rehabilitatif, dan/atau paliatif dengan mengutamakan promotif dan preventif di wilayah kerjanya (Undang-Undang No 17 Tahun 2023 tentang Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas dengan rawat inap adalah puskesmas yang diberi tambahan sumber daya kesehatan untuk menyelenggarakan rawat inap pada pelayanan persalinan normal termasuk Pelayanan Obstetrik Neonatal Emergency Dasar (PONED), dan pelayanan rawat inap lainnya. (Peraturan Menteri Kesehatan Republik Indonesia Nomor 19 Tahun 2024 tentang Pusat Kesehatan Masyarakat)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas tanpa rawat inap adalah puskesmas yang menyelenggarakan pelayanan rawat jalan, perawatan di rumah, pelayanan persalinan normal, dan pelayanan gawat darurat. (Peraturan Menteri Kesehatan Republik Indonesia Nomor 19 Tahun 2024 tentang Penyelenggaraan Pusat Kesehatan Masyarakat)."
+      },
+      {
+        "level": "item",
+        "teks": "Puskesmas pembantu (Pustu) merupakan salah satu bentuk unit pelayanan kesehatan di tingkat desa/kelurahan yang mengkoordinasikan urusan kesehatan di desa/kelurahan, termasuk pemberian Pelayanan kesehatan primer dan peningkatan partisipasi masyarakat pada tingkat desa/kelurahan. Pustu memberikan pelayanan berobat jalan. Pustu bertanggung jawab ke puskesmas induk di kecamatan."
+      },
+      {
+        "level": "item",
+        "teks": "Klinik pratama adalah klinik yang menyelenggarakan pelayanan medis dasar. (Peraturan Menteri Kesehatan Nomor 14 Tahun 2021 tentang Standar Kegiatan Usaha dan Produk pada Penyelenggaraan Perizinan Berusaha Berbasis Risiko Sektor Kesehatan)."
+      },
+      {
+        "level": "item",
+        "teks": "Praktik mandiri dokter adalah sarana kesehatan/bangunan yang digunakan untuk tempat praktik dokter yang biasanya memberikan pelayanan berobat jalan, termasuk praktik dokter yang mempunyai fasilitas rawat inap dan apotek."
+      },
+      {
+        "level": "item",
+        "teks": "Praktik mandiri bidan adalah sarana kesehatan/bangunan yang digunakan untuk tempat praktik bidan yang biasanya memberikan pelayanan ibu hamil dan bayi."
+      },
+      {
+        "level": "item",
+        "teks": "Poskesdes (Pos Kesehatan Desa) adalah sarana kesehatan/bangunan yang dibentuk di desa/kelurahan dalam rangka mendekatkan/menyediakan pelayanan kesehatan dasar bagi masyarakat desa/kelurahan. Poskesdes merupakan Upaya Kesehatan Bersumber Daya Masyarakat (UKBM) sehingga masyarakat dapat berperan aktif dalam meningkatkan taraf kesehatan di lingkungannya dengan kewaspadaan dini terhadap berbagai risiko dan masalah kesehatan. Poskesdes dikelola oleh bidan dan dibantu beberapa kader."
+      },
+      {
+        "level": "item",
+        "teks": "Polindes (Pondok Bersalin Desa) adalah bangunan yang dibangun dengan sumbangan dana pemerintah dan partisipasi masyarakat desa untuk tempat pertolongan persalinan dan pemondokan ibu bersalin, sekaligus tempat tinggal bidan di desa. Di samping pertolongan persalinan juga dilakukan pelayanan kesehatan ibu dan anak (KIA), keluarga berencana (KB), dan pelayanan kesehatan lain sesuai kebutuhan masyarakat dan kompentensi teknis bidan tersebut."
+      },
+      {
+        "level": "item",
+        "teks": "Apotek adalah sarana pelayanan kefarmasian tempat dilakukan praktek kefarmasian oleh apoteker (Peraturan Menteri Kesehatan Nomor 26 Tahun 2018 tentang Apotek)."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "According to Government Regulation of the Republic of Indonesia Number 28 of 2024 concerning the Implementing Regulations of Law Number 17 of 2023 concerning Health, health care facilities include primary care facilities, advanced care facilities, and supporting care facilities."
+      },
+      {
+        "level": "item",
+        "teks": "A hospital is an advanced healthcare facility that provides comprehensive individual health services through promotive, preventive, curative, rehabilitative, and/or palliative healthcare services, including inpatient, outpatient, and emergency care (Law No. 17 of 2023 concerning Health)."
+      },
+      {
+        "level": "item",
+        "teks": "A clinic is a health care facility that provides comprehensive basic and/or specialist medical services."
+      },
+      {
+        "level": "item",
+        "teks": "A health center is a type of advanced referral health care facility that provides public health services or health support services. In addition to providing public health services, centers can also provide individual health services. A health center can be operated by the central government, regional governments, or the community (Decree of the Minister of Health of the Republic of Indonesia No. HK.01.07/MENKES/34/2018 concerning Centers as a Type of Health Service Facility)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center (Puskesmas) is a primary-level healthcare facility that organizes and coordinates promotive, preventive, curative, rehabilitative, and/or palliative health services, prioritizing promotive and preventive services in its working area (Law No. 17 of 2023 concerning Health)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center (puskesmas) with inpatient care is a community health center (puskesmas) that has been given additional health resources to provide inpatient care for normal delivery services, including basic emergency obstetric and neonatal care, and other inpatient services. (Regulation of the Minister of Health of the Republic of Indonesia Number 19 of 2024 concerning Community Health Centers)."
+      },
+      {
+        "level": "item",
+        "teks": "A community health center (puskesmas) without inpatient care are community health centers that provide outpatient services, home care, normal delivery services, and emergency services. (Regulation of the Minister of Health of the Republic of Indonesia Number 19 of 2024 concerning the Implementation of Community Health Centers)."
+      },
+      {
+        "level": "item",
+        "teks": "A auxiliary health center (pustu) is a health service unit at the village/sub-district level that coordinates health affairs in the village/sub-district, including the provision of primary health care and increasing community participation at the village/sub-district level. The pustu provides outpatient services and is accountable to the main community health center in the sub-district."
+      },
+      {
+        "level": "item",
+        "teks": "A primary clinic is a clinic that provides basic medical services. (Minister of Health Regulation Number 14 of 2021 concerning Standards for Business Activities and Products in the Implementation of Risk-Based Business Licensing in the Health Sector)."
+      },
+      {
+        "level": "item",
+        "teks": "An independent physician practice is a healthcare facility/building used as a physician's practice that typically provides outpatient services, including physician practices that have inpatient facilities and a pharmacy."
+      },
+      {
+        "level": "item",
+        "teks": "An independent midwife practice is a health facility/building used as a midwife's practice location which usually provides services to pregnant women and babies."
+      },
+      {
+        "level": "item",
+        "teks": "Village health posts (Poskesdes) are health facilities/buildings established in villages/sub-districts to bring basic health services closer to the community. Poskesdes are a Community-Based Health Initiative (UKBM) that allows communities to play an active role in improving the health of their communities by providing early warning of various health risks and problems. Poskesdes are managed by midwives and assisted by several cadres."
+      },
+      {
+        "level": "item",
+        "teks": "Polindes (Village Maternity Post) is a building constructed with government funding and community participation to provide delivery assistance and accommodation for women in labor, as well as housing for village midwives. In addition to providing delivery assistance, it also provides maternal and child health (KIA) services, family planning (KB), and other health services according to community needs and the midwives' technical competence."
+      },
+      {
+        "level": "item",
+        "teks": "A pharmacy is a pharmaceutical service facility where pharmacists practice pharmacy (Minister of Health Regulation Number 26 of 2018 concerning Pharmacies)."
+      }
+    ]
+  },
+  "bab11": {
+    "id": [
+      {
+        "level": "item",
+        "teks": "Minimarket/swalayan adalah sistem pelayanan mandiri, menjual berbagai jenis barang secara eceran, dan semua barang memiliki label harga, dengan luas bangunan kurang dari 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Supermarket, atau dengan sebutan lain adalah tempat perdagangan dengan sistem pelayanan mandiri, semua barang memiliki label harga, dan luas minimal 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Restoran adalah usaha jasa menyajikan makanan dan minuman untuk dikonsumsi di tempat usahanya, bertempat di sebagian atau seluruh bangunan permanen, dilengkapi dengan jasa pelayanan meliputi memasak dan menyajikan sesuai pesanan dan mempunyai ciri pembeli biasanya dikenakan pajak."
+      },
+      {
+        "level": "item",
+        "teks": "Rumah makan adalah jenis usaha yang menyediakan jasa pangan yang pengolahan makanannya dapat dilakukan di luar rumah makan, yang mempunyai ciri pembeli biasanya dikenakan pajak."
+      },
+      {
+        "level": "item",
+        "teks": "Hotel adalah jenis akomodasi yang mempergunakan sebagian atau keseluruhan bangunan untuk jasa pelayanan penginapan, penyedia makanan dan minuman serta jasa lainnya (seperti restoran, binatu, dll) bagi masyarakat umum yang dikelola secara komersial dengan izin usaha sebagai hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Penginapan (hostel/motel/losmen/wisma) adalah jenis akomodasi yang mempergunakan sebagian atau keseluruhan bangunan untuk jasa pelayanan penginapan bagi umum, biasanya tanpa fasilitas pelayanan makan minum yang dikelola secara komersial dengan izin usaha bukan hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Koperasi adalah badan usaha yang beranggotakan orang-seorang atau badan hukum koperasi dengan melandaskan kegiatannya berdasarkan prinsip koperasi sekaligus sebagai gerakan ekonomi rakyat yang berdasar atas asas kekeluargaan."
+      },
+      {
+        "level": "item",
+        "teks": "Koperasi melaksanakan prinsip koperasi sebagai berikut:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. keanggotaan bersifat sukarela dan terbuka;"
+      },
+      {
+        "level": "sub",
+        "teks": "b. pengelolaan dilakukan secara demokratis;"
+      },
+      {
+        "level": "sub",
+        "teks": "c. pembagian sisa hasil usaha dilakukan secara adil sebanding dengan besarnya jasa usaha masing-masing anggota;"
+      },
+      {
+        "level": "sub",
+        "teks": "d. pemberian balas jasa yang terbatas terhadap modal;"
+      },
+      {
+        "level": "sub",
+        "teks": "e. kemandirian."
+      },
+      {
+        "level": "item",
+        "teks": "Fasilitas perkreditan adalah fasilitas keuangan yang memungkinkan seseorang atau badan usaha untuk meminjam uang untuk membeli produk dan membayarnya kembali dalam jangka waktu yang ditentukan. Tidak termasuk pinjaman dari perorangan."
+      }
+    ],
+    "en": [
+      {
+        "level": "item",
+        "teks": "Minimarket or convenience store is a self-service system that sells various types of goods at retail prices, with all goods labeled with prices, and a building area of less than 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Supermarket, or other similar establishments, is a place of commerce with a self-service system, where all goods are labeled with prices, and has a minimum area of 400 m2."
+      },
+      {
+        "level": "item",
+        "teks": "Restaurant is a service business that serves food and beverages for consumption on the premises, located in part or all of a permanent building, equipped with services including cooking and serving according to orders, and characterized by the fact that buyers are usually subject to tax."
+      },
+      {
+        "level": "item",
+        "teks": "Food stall is a type of business that provides food services where food processing can be done outside the food stall, characterized by the fact that buyers are usually subject to tax."
+      },
+      {
+        "level": "item",
+        "teks": "Hotel is a type of accommodation that uses part or all of a building to provide lodging services, food and beverage services, and other services (such as restaurants, laundry, etc.) to the general public, managed commercially with a business license as a hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Lodging (hostel/motel/guesthouse/inn) is a type of accommodation that uses part or all of a building for lodging services for the general public, usually without food and beverage services, managed commercially with a business license other than a hotel."
+      },
+      {
+        "level": "item",
+        "teks": "Cooperative is a business entity consisting of individuals or legal entities based on cooperative principles and serving as a people's economic movement based on the principle of kinship."
+      },
+      {
+        "level": "item",
+        "teks": "Cooperatives implement the following cooperative principles:"
+      },
+      {
+        "level": "sub",
+        "teks": "a. membership is voluntary and open;"
+      },
+      {
+        "level": "sub",
+        "teks": "b. management is conducted democratically;"
+      },
+      {
+        "level": "sub",
+        "teks": "c. distribution of surplus is done fairly in proportion to each member's contribution;"
+      },
+      {
+        "level": "sub",
+        "teks": "d. limited return on capital;"
+      },
+      {
+        "level": "sub",
+        "teks": "e. Independence."
+      },
+      {
+        "level": "item",
+        "teks": "Credit facilities are financial facilities that enable individuals or business entities to borrow money to purchase products and repay it within a specified period. This does not include loans from individuals."
+      }
+    ]
+  },
+  "daftar_pustaka": {
+    "id": [
+      "Direktorat Statistik Ketahanan Sosial. {tahun}. Buku 1: Pedoman Kepala BPS Provinsi dan Kabupaten/Kota Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}). Jakarta: Badan Pusat Statistik. Direktorat Statistik Ketahanan Sosial. {tahun}. Buku 3: Pedoman Konsep dan Definisi Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}). Jakarta: Badan Pusat Statistik."
+    ],
+    "en": [
+      "Direktorat Statistik Ketahanan Sosial. {tahun}. Buku 1: Pedoman Kepala BPS Provinsi dan Kabupaten/Kota Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}). Jakarta: Badan Pusat Statistik. Direktorat Statistik Ketahanan Sosial. {tahun}. Buku 3: Pedoman Konsep dan Definisi Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}). Jakarta: Badan Pusat Statistik."
+    ]
+  }
+}

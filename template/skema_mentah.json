@@ -1,0 +1,3812 @@
+{
+  "versi": 1,
+  "skema": {
+    "2026": {
+      "penanda": [
+        "r1401ak2",
+        "r1008a",
+        "r704ak2",
+        "r901a",
+        "r508ak2",
+        "r509"
+      ],
+      "tabel": {
+        "1.1": {
+          "desa": {
+            "op": "in",
+            "var": "r301",
+            "vals": [
+              1,
+              4
+            ]
+          },
+          "kelurahan": {
+            "op": "eq",
+            "var": "r301",
+            "val": 2
+          },
+          "upt_spt": {
+            "op": "eq",
+            "var": "r301",
+            "val": 3
+          }
+        },
+        "1.2": {
+          "dalam_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 1
+          },
+          "tepi_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 2
+          },
+          "luar_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 3
+          }
+        },
+        "1.3": {
+          "tepi_laut": {
+            "op": "eq",
+            "var": "r302a",
+            "val": 1
+          },
+          "bukan_tepi_laut": {
+            "op": "eq",
+            "var": "r302a",
+            "val": 2
+          }
+        },
+        "1.4": {
+          "pertanian": {
+            "op": "eq",
+            "var": "r1008a",
+            "val": 1
+          },
+          "industri": {
+            "op": "eq",
+            "var": "r1008a",
+            "val": 2
+          },
+          "jasa": {
+            "op": "eq",
+            "var": "r1008a",
+            "val": 3
+          }
+        },
+        "1.5": {
+          "tanaman_pangan": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 1
+          },
+          "tanaman_hortikultura": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 2
+          },
+          "tanaman_perkebunan": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 3
+          },
+          "peternakan": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 4
+          },
+          "perikanan": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 5
+          },
+          "kehutanan": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 6
+          },
+          "jasa_pertanian": {
+            "op": "eq",
+            "var": "r1008b",
+            "val": 7
+          }
+        },
+        "2.1": {
+          "pln": {
+            "op": "any_gt0",
+            "vars": [
+              "r501a1"
+            ]
+          },
+          "non_pln": {
+            "op": "any_gt0",
+            "vars": [
+              "r501a2"
+            ]
+          },
+          "bukan_pengguna": {
+            "op": "any_gt0",
+            "vars": [
+              "r501b"
+            ]
+          }
+        },
+        "2.2": {
+          "listrik_pemerintah": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 1
+          },
+          "listrik_non_pemerintah": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 2
+          },
+          "non_listrik": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r502a",
+            "val": 3
+          }
+        },
+        "2.3": {
+          "listrik": {
+            "op": "eq",
+            "var": "r503",
+            "val": 1
+          },
+          "elpiji_55kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 2
+          },
+          "elpiji_12kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 3
+          },
+          "elpiji_3kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 4
+          },
+          "gas_kota": {
+            "op": "eq",
+            "var": "r503",
+            "val": 5
+          },
+          "biogas": {
+            "op": "eq",
+            "var": "r503",
+            "val": 6
+          },
+          "minyak_tanah": {
+            "op": "eq",
+            "var": "r503",
+            "val": 7
+          },
+          "briket": {
+            "op": "eq",
+            "var": "r503",
+            "val": 8
+          },
+          "arang": {
+            "op": "eq",
+            "var": "r503",
+            "val": 9
+          },
+          "kayu_bakar": {
+            "op": "eq",
+            "var": "r503",
+            "val": 10
+          },
+          "lainnya": {
+            "op": "eq",
+            "var": "r503",
+            "val": 11
+          }
+        },
+        "2.4": {
+          "minyak_tanah": {
+            "op": "eq",
+            "var": "r1001a",
+            "val": 1
+          },
+          "lpg": {
+            "op": "eq",
+            "var": "r1001b",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r1001a",
+              "r1001b"
+            ],
+            "val": 2
+          }
+        },
+        "2.5": {
+          "air": {
+            "op": "eq",
+            "var": "r508ak2",
+            "val": 1
+          },
+          "tanah": {
+            "op": "eq",
+            "var": "r508bk2",
+            "val": 1
+          },
+          "udara": {
+            "op": "eq",
+            "var": "r508ck2",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r508ak2",
+              "r508bk2",
+              "r508ck2"
+            ],
+            "val": 2
+          }
+        },
+        "2.6": {
+          "air_rt": {
+            "op": "eq",
+            "var": "r508ak3",
+            "val": 1
+          },
+          "air_pabrik": {
+            "op": "eq",
+            "var": "r508ak3",
+            "val": 2
+          },
+          "air_lainnya": {
+            "op": "eq",
+            "var": "r508ak3",
+            "val": 3
+          },
+          "tanah_rt": {
+            "op": "eq",
+            "var": "r508bk3",
+            "val": 1
+          },
+          "tanah_pabrik": {
+            "op": "eq",
+            "var": "r508bk3",
+            "val": 2
+          },
+          "tanah_lainnya": {
+            "op": "eq",
+            "var": "r508bk3",
+            "val": 3
+          },
+          "udara_rt": {
+            "op": "eq",
+            "var": "r508ck3",
+            "val": 1
+          },
+          "udara_pabrik": {
+            "op": "eq",
+            "var": "r508ck3",
+            "val": 2
+          },
+          "udara_lainnya": {
+            "op": "eq",
+            "var": "r508ck3",
+            "val": 3
+          }
+        },
+        "2.7": {
+          "pohon_ada": {
+            "op": "in",
+            "var": "r509a",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "pohon_tidak": {
+            "op": "eq",
+            "var": "r509a",
+            "val": 3
+          },
+          "sampah_ada": {
+            "op": "in",
+            "var": "r509b",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "sampah_tidak": {
+            "op": "eq",
+            "var": "r509b",
+            "val": 3
+          },
+          "pupuk_ada": {
+            "op": "in",
+            "var": "r509c",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "pupuk_tidak": {
+            "op": "eq",
+            "var": "r509c",
+            "val": 3
+          }
+        },
+        "2.8": {
+          "biopori_ada": {
+            "op": "in",
+            "var": "r509d",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "biopori_tidak": {
+            "op": "eq",
+            "var": "r509d",
+            "val": 3
+          },
+          "energi_ada": {
+            "op": "in",
+            "var": "r509e",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "energi_tidak": {
+            "op": "eq",
+            "var": "r509e",
+            "val": 3
+          },
+          "tanam_ada": {
+            "op": "in",
+            "var": "r509f",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "tanam_tidak": {
+            "op": "eq",
+            "var": "r509f",
+            "val": 3
+          },
+          "hujan_ada": {
+            "op": "in",
+            "var": "r509g",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "hujan_tidak": {
+            "op": "eq",
+            "var": "r509g",
+            "val": 3
+          },
+          "terasering_ada": {
+            "op": "in",
+            "var": "r509h",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "terasering_tidak": {
+            "op": "eq",
+            "var": "r509h",
+            "val": 3
+          }
+        },
+        "3.1": {
+          "tk_ra": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ak2",
+              "r701ak7",
+              "r701bk2",
+              "r701bk7"
+            ]
+          },
+          "sd_mi": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ck2",
+              "r701ck7",
+              "r701dk2",
+              "r701dk7"
+            ]
+          },
+          "smp_mts": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ek2",
+              "r701ek7",
+              "r701fk2",
+              "r701fk7"
+            ]
+          },
+          "sma_ma": {
+            "op": "any_gt0",
+            "vars": [
+              "r701gk2",
+              "r701gk7",
+              "r701hk2",
+              "r701hk7"
+            ]
+          },
+          "smk": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ik2",
+              "r701ik7"
+            ]
+          },
+          "akademi_pt": {
+            "op": "any_gt0",
+            "vars": [
+              "r701jk2",
+              "r701jk7"
+            ]
+          }
+        },
+        "3.2": {
+          "rs": {
+            "op": "any_gt0",
+            "vars": [
+              "r704ak2"
+            ]
+          },
+          "klinik_utama": {
+            "op": "any_gt0",
+            "vars": [
+              "r704bk2"
+            ]
+          },
+          "balai_kesehatan": {
+            "op": "any_gt0",
+            "vars": [
+              "r704ck2"
+            ]
+          },
+          "puskesmas": {
+            "op": "any_gt0",
+            "vars": [
+              "r704dk2",
+              "r704ek2"
+            ]
+          },
+          "pustu": {
+            "op": "any_gt0",
+            "vars": [
+              "r704fk2"
+            ]
+          },
+          "klinik_pratama": {
+            "op": "any_gt0",
+            "vars": [
+              "r704gk2"
+            ]
+          },
+          "praktik_dokter": {
+            "op": "any_gt0",
+            "vars": [
+              "r704hk2"
+            ]
+          },
+          "praktik_bidan": {
+            "op": "any_gt0",
+            "vars": [
+              "r704ik2"
+            ]
+          },
+          "poskesdes": {
+            "op": "any_gt0",
+            "vars": [
+              "r704jk2"
+            ]
+          },
+          "polindes": {
+            "op": "any_gt0",
+            "vars": [
+              "r704kk2"
+            ]
+          },
+          "apotek": {
+            "op": "any_gt0",
+            "vars": [
+              "r704lk2"
+            ]
+          },
+          "toko_obat": {
+            "op": "any_gt0",
+            "vars": [
+              "r704mk2"
+            ]
+          }
+        },
+        "3.3": {
+          "posyandu_1bln": {
+            "op": "any_gt0",
+            "vars": [
+              "r705a"
+            ]
+          },
+          "posyandu_2bln": {
+            "op": "any_gt0",
+            "vars": [
+              "r705b"
+            ]
+          },
+          "posbindu": {
+            "op": "any_gt0",
+            "vars": [
+              "r705c"
+            ]
+          }
+        },
+        "4.1": {
+          "darat": {
+            "op": "eq",
+            "var": "r901a",
+            "val": 1
+          },
+          "air": {
+            "op": "eq",
+            "var": "r901a",
+            "val": 2
+          },
+          "darat_air": {
+            "op": "eq",
+            "var": "r901a",
+            "val": 3
+          },
+          "udara": {
+            "op": "eq",
+            "var": "r901a",
+            "val": 4
+          }
+        },
+        "4.2": {
+          "tetap_dan_tanpa": {
+            "op": "eq",
+            "var": "r901c1",
+            "val": "AB"
+          },
+          "trayek_tetap": {
+            "op": "eq",
+            "var": "r901c1",
+            "val": "A"
+          },
+          "tanpa_trayek": {
+            "op": "eq",
+            "var": "r901c1",
+            "val": "B"
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r901c1",
+            "val": "X"
+          }
+        },
+        "4.3": {
+          "ada": {
+            "op": "eq",
+            "var": "r901c4",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r901c4",
+                "val": 2
+              },
+              {
+                "op": "eq",
+                "var": "r901c1",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.4": {
+          "aspal_beton": {
+            "op": "eq",
+            "var": "r901b1",
+            "val": 1
+          },
+          "diperkeras": {
+            "op": "eq",
+            "var": "r901b1",
+            "val": 2
+          },
+          "tanah": {
+            "op": "eq",
+            "var": "r901b1",
+            "val": 3
+          },
+          "lainnya": {
+            "op": "eq",
+            "var": "r901b1",
+            "val": 4
+          }
+        },
+        "4.5": {
+          "ada": {
+            "op": "any_gt0",
+            "vars": [
+              "r904a"
+            ]
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r904a",
+            "val": 0
+          }
+        },
+        "4.6": {
+          "sangat_kuat": {
+            "op": "eq",
+            "var": "r904c",
+            "val": 1
+          },
+          "kuat": {
+            "op": "eq",
+            "var": "r904c",
+            "val": 2
+          },
+          "lemah": {
+            "op": "eq",
+            "var": "r904c",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r904c",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r904b",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.7": {
+          "sinyal_5g_4g": {
+            "op": "eq",
+            "var": "r904d",
+            "val": 1
+          },
+          "sinyal_3g": {
+            "op": "eq",
+            "var": "r904d",
+            "val": 2
+          },
+          "sinyal_25g": {
+            "op": "eq",
+            "var": "r904d",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r904d",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r904c",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r904b",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.8": {
+          "kantor_pos": {
+            "op": "in",
+            "var": "r905a",
+            "vals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "pos_keliling": {
+            "op": "eq",
+            "var": "r905b",
+            "val": 1
+          },
+          "jasa_ekspedisi": {
+            "op": "in",
+            "var": "r905c",
+            "vals": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "5.1": {
+          "minimarket": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007ek2"
+            ]
+          },
+          "restoran": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007fk2"
+            ]
+          },
+          "hotel": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007hk2"
+            ]
+          },
+          "penginapan": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007ik2"
+            ]
+          }
+        },
+        "5.2": {
+          "kelompok_toko": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007ak2"
+            ]
+          },
+          "pasar_permanen": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007bk2"
+            ]
+          },
+          "pasar_semi": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007ck2"
+            ]
+          },
+          "pasar_tanpa_bangunan": {
+            "op": "any_gt0",
+            "vars": [
+              "r1007dk2"
+            ]
+          },
+          "tidak_ada": {
+            "op": "all_zero",
+            "vars": [
+              "r1007ak2",
+              "r1007bk2",
+              "r1007ck2",
+              "r1007dk2"
+            ]
+          }
+        },
+        "5.3": {
+          "bank_pemerintah": {
+            "op": "any_gt0",
+            "vars": [
+              "r1002a1",
+              "r1002a2"
+            ]
+          },
+          "bank_swasta": {
+            "op": "any_gt0",
+            "vars": [
+              "r1002a3",
+              "r1002a4"
+            ]
+          },
+          "bpr": {
+            "op": "any_gt0",
+            "vars": [
+              "r1002a5",
+              "r1002a6"
+            ]
+          },
+          "tidak_ada": {
+            "op": "all_zero",
+            "vars": [
+              "r1002a1",
+              "r1002a2",
+              "r1002a3",
+              "r1002a4",
+              "r1002a5",
+              "r1002a6"
+            ]
+          }
+        },
+        "5.4": {
+          "kud": {
+            "op": "any_gt0",
+            "vars": [
+              "r1005b"
+            ]
+          },
+          "kopinkra": {
+            "op": "any_gt0",
+            "vars": [
+              "r1005c"
+            ]
+          },
+          "kospin": {
+            "op": "any_gt0",
+            "vars": [
+              "r1005d"
+            ]
+          },
+          "koperasi_lainnya": {
+            "op": "any_gt0",
+            "vars": [
+              "r1005e"
+            ]
+          }
+        },
+        "5.5": {
+          "kur": {
+            "op": "eq",
+            "var": "r1006a",
+            "val": 1
+          },
+          "kkpe": {
+            "op": "eq",
+            "var": "r1006b",
+            "val": 1
+          },
+          "kuk": {
+            "op": "eq",
+            "var": "r1006c",
+            "val": 1
+          },
+          "kube": {
+            "op": "eq",
+            "var": "r1006d",
+            "val": 1
+          }
+        },
+        "5.6": {
+          "imk": {
+            "op": "any_gt0",
+            "vars": [
+              "r1009a"
+            ]
+          },
+          "sentra_industri": {
+            "op": "any_gt0",
+            "vars": [
+              "r1009b"
+            ]
+          }
+        },
+        "5.7": {
+          "ada": {
+            "op": "eq",
+            "var": "r1010a",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1010a",
+            "val": 2
+          }
+        },
+        "6.1": {
+          "ada_diperbaharui": {
+            "op": "eq",
+            "var": "r1201a",
+            "val": 1
+          },
+          "ada_tidak_diperbaharui": {
+            "op": "eq",
+            "var": "r1201a",
+            "val": 2
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1201a",
+            "val": 3
+          }
+        },
+        "6.2": {
+          "ada_diperbaharui": {
+            "op": "eq",
+            "var": "r1201c",
+            "val": 1
+          },
+          "ada_tidak_diperbaharui": {
+            "op": "eq",
+            "var": "r1201c",
+            "val": 2
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1201c",
+            "val": 3
+          }
+        },
+        "6.3": {
+          "bumdes": {
+            "op": "any_gt0",
+            "vars": [
+              "r1202a"
+            ]
+          },
+          "tanah_kas": {
+            "op": "eq",
+            "var": "r1202b",
+            "val": 1
+          },
+          "tambatan_perahu": {
+            "op": "eq",
+            "var": "r1202c",
+            "val": 1
+          },
+          "pasar_desa": {
+            "op": "eq",
+            "var": "r1202d",
+            "val": 1
+          },
+          "bangunan_desa": {
+            "op": "eq",
+            "var": "r1202e",
+            "val": 1
+          },
+          "hutan_desa": {
+            "op": "eq",
+            "var": "r1202f",
+            "val": 1
+          },
+          "mata_air": {
+            "op": "eq",
+            "var": "r1202g",
+            "val": 1
+          },
+          "tempat_wisata": {
+            "op": "eq",
+            "var": "r1202h",
+            "val": 1
+          },
+          "aset_lainnya": {
+            "op": "eq",
+            "var": "r1202i",
+            "val": 1
+          }
+        },
+        "6.4": {
+          "ada": {
+            "op": "any_gt0",
+            "vars": [
+              "r1203a"
+            ]
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1203a",
+            "val": 0
+          }
+        },
+        "7.1": {
+          "kades": {
+            "op": "eq",
+            "var": "r1401ak2",
+            "val": 1
+          },
+          "sekdes": {
+            "op": "eq",
+            "var": "r1401bk2",
+            "val": 1
+          },
+          "pelaksana_kewilayahan": {
+            "op": "any_gt0",
+            "vars": [
+              "r1402c"
+            ]
+          },
+          "pelaksana_teknis": {
+            "op": "any_gt0",
+            "vars": [
+              "r1402b"
+            ]
+          }
+        },
+        "7.2": {
+          "kades_l": {
+            "op": "eq",
+            "var": "r1401ak4",
+            "val": 1
+          },
+          "kades_p": {
+            "op": "eq",
+            "var": "r1401ak4",
+            "val": 2
+          },
+          "sekdes_l": {
+            "op": "eq",
+            "var": "r1401bk4",
+            "val": 1
+          },
+          "sekdes_p": {
+            "op": "eq",
+            "var": "r1401bk4",
+            "val": 2
+          }
+        },
+        "7.3": {
+          "u_le24": {
+            "op": "range",
+            "var": "r1401ak3",
+            "lo": 1,
+            "hi": 24
+          },
+          "u_25_34": {
+            "op": "range",
+            "var": "r1401ak3",
+            "lo": 25,
+            "hi": 34
+          },
+          "u_35_44": {
+            "op": "range",
+            "var": "r1401ak3",
+            "lo": 35,
+            "hi": 44
+          },
+          "u_45_54": {
+            "op": "range",
+            "var": "r1401ak3",
+            "lo": 45,
+            "hi": 54
+          },
+          "u_55p": {
+            "op": "range",
+            "var": "r1401ak3",
+            "lo": 55,
+            "hi": 200
+          }
+        },
+        "7.4": {
+          "u_le24": {
+            "op": "range",
+            "var": "r1401bk3",
+            "lo": 1,
+            "hi": 24
+          },
+          "u_25_34": {
+            "op": "range",
+            "var": "r1401bk3",
+            "lo": 25,
+            "hi": 34
+          },
+          "u_35_44": {
+            "op": "range",
+            "var": "r1401bk3",
+            "lo": 35,
+            "hi": 44
+          },
+          "u_45_54": {
+            "op": "range",
+            "var": "r1401bk3",
+            "lo": 45,
+            "hi": 54
+          },
+          "u_55p": {
+            "op": "range",
+            "var": "r1401bk3",
+            "lo": 55,
+            "hi": 200
+          }
+        },
+        "7.5": {
+          "tidak_sekolah": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 1
+          },
+          "tidak_tamat_sd": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 2
+          },
+          "sd": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 3
+          },
+          "smp": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 4
+          },
+          "sma": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 5
+          },
+          "d3": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 6
+          },
+          "s1": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 7
+          },
+          "s2": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 8
+          },
+          "s3": {
+            "op": "eq",
+            "var": "r1401ak5",
+            "val": 9
+          }
+        },
+        "7.6": {
+          "tidak_sekolah": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 1
+          },
+          "tidak_tamat_sd": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 2
+          },
+          "sd": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 3
+          },
+          "smp": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 4
+          },
+          "sma": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 5
+          },
+          "d3": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 6
+          },
+          "s1": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 7
+          },
+          "s2": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 8
+          },
+          "s3": {
+            "op": "eq",
+            "var": "r1401bk5",
+            "val": 9
+          }
+        },
+        "8.1": {
+          "peringatan_bencana": {
+            "op": "eq",
+            "var": "r602a",
+            "val": 1
+          },
+          "peringatan_tsunami": {
+            "op": "eq",
+            "var": "r602b",
+            "val": 1
+          },
+          "perlengkapan_keselamatan": {
+            "op": "eq",
+            "var": "r602c",
+            "val": 1
+          },
+          "rambu_evakuasi": {
+            "op": "eq",
+            "var": "r602d",
+            "val": 1
+          },
+          "normalisasi_sungai": {
+            "op": "eq",
+            "var": "r602e",
+            "val": 1
+          }
+        },
+        "8.2": {
+          "tanah_longsor": {
+            "op": "eq",
+            "var": "r601ak2",
+            "val": 1
+          },
+          "banjir": {
+            "op": "eq",
+            "var": "r601bk2",
+            "val": 1
+          },
+          "banjir_bandang": {
+            "op": "eq",
+            "var": "r601ck2",
+            "val": 1
+          },
+          "gempa_bumi": {
+            "op": "eq",
+            "var": "r601dk2",
+            "val": 1
+          },
+          "tsunami": {
+            "op": "eq",
+            "var": "r601ek2",
+            "val": 1
+          },
+          "gelombang_pasang": {
+            "op": "eq",
+            "var": "r601fk2",
+            "val": 1
+          },
+          "angin_puyuh": {
+            "op": "eq",
+            "var": "r601gk2",
+            "val": 1
+          },
+          "gunung_meletus": {
+            "op": "eq",
+            "var": "r601hk2",
+            "val": 1
+          },
+          "karhutla": {
+            "op": "eq",
+            "var": "r601ik2",
+            "val": 1
+          },
+          "kekeringan": {
+            "op": "eq",
+            "var": "r601jk2",
+            "val": 1
+          },
+          "abrasi": {
+            "op": "eq",
+            "var": "r601kk2",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r601ak2",
+              "r601bk2",
+              "r601ck2",
+              "r601dk2",
+              "r601ek2",
+              "r601fk2",
+              "r601gk2",
+              "r601hk2",
+              "r601ik2",
+              "r601jk2",
+              "r601kk2"
+            ],
+            "val": 2
+          }
+        },
+        "8.3": {
+          "penggundulan_hutan": {
+            "op": "eq",
+            "var": "r603a",
+            "val": 1
+          },
+          "pupuk_kimia": {
+            "op": "eq",
+            "var": "r603b",
+            "val": 1
+          },
+          "bakar_sampah": {
+            "op": "eq",
+            "var": "r603c",
+            "val": 1
+          },
+          "pabrik_industri": {
+            "op": "eq",
+            "var": "r603d",
+            "val": 1
+          },
+          "kendaraan_roda4": {
+            "op": "eq",
+            "var": "r603e",
+            "val": 1
+          }
+        },
+        "8.4": {
+          "kelangkaan_air": {
+            "op": "in",
+            "var": "r604a",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "sulit_bertani": {
+            "op": "in",
+            "var": "r604b",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "hilang_matapencaharian": {
+            "op": "in",
+            "var": "r604c",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "gangguan_kesehatan": {
+            "op": "in",
+            "var": "r604d",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "kerusakan_rumah": {
+            "op": "in",
+            "var": "r604e",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "gagal_panen": {
+            "op": "in",
+            "var": "r604f",
+            "vals": [
+              1,
+              2
+            ]
+          }
+        },
+        "8.5": {
+          "ada": {
+            "op": "eq",
+            "var": "r1101a",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1101a",
+            "val": 2
+          }
+        },
+        "8.6": {
+          "meninggal_ada": {
+            "op": "eq",
+            "var": "r1101c1",
+            "val": 1
+          },
+          "meninggal_tidak": {
+            "op": "eq",
+            "var": "r1101c1",
+            "val": 2
+          },
+          "luka_ada": {
+            "op": "eq",
+            "var": "r1101c2",
+            "val": 1
+          },
+          "luka_tidak": {
+            "op": "eq",
+            "var": "r1101c2",
+            "val": 2
+          }
+        },
+        "8.7": {
+          "aparat_keamanan": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "A"
+          },
+          "aparat_pemerintah": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "B"
+          },
+          "tokoh_masyarakat": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "C"
+          },
+          "tokoh_agama": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "D"
+          },
+          "lainnya": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "E"
+          },
+          "tidak_ada": {
+            "op": "char_in",
+            "var": "r1102",
+            "char": "F"
+          }
+        },
+        "8.8": {
+          "pos_keamanan": {
+            "op": "eq",
+            "var": "r1103a",
+            "val": 1
+          },
+          "regu_keamanan": {
+            "op": "eq",
+            "var": "r1103b",
+            "val": 1
+          },
+          "hansip_linmas": {
+            "op": "eq",
+            "var": "r1103c",
+            "val": 1
+          },
+          "pelaporan_tamu": {
+            "op": "eq",
+            "var": "r1103d",
+            "val": 1
+          },
+          "siskamling": {
+            "op": "eq",
+            "var": "r1103e",
+            "val": 1
+          }
+        },
+        "9.1": {
+          "sd_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ck2"
+            ]
+          },
+          "sd_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ck7"
+            ]
+          },
+          "mi_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701dk2"
+            ]
+          },
+          "mi_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701dk7"
+            ]
+          }
+        },
+        "9.2": {
+          "smp_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ek2"
+            ]
+          },
+          "smp_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ek7"
+            ]
+          },
+          "mts_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701fk2"
+            ]
+          },
+          "mts_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701fk7"
+            ]
+          }
+        },
+        "9.3": {
+          "sma_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701gk2"
+            ]
+          },
+          "sma_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701gk7"
+            ]
+          },
+          "ma_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701hk2"
+            ]
+          },
+          "ma_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701hk7"
+            ]
+          }
+        },
+        "9.4": {
+          "smk_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ik2"
+            ]
+          },
+          "smk_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ik7"
+            ]
+          }
+        },
+        "9.5": {
+          "pt_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701jk2"
+            ]
+          },
+          "pt_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701jk7"
+            ]
+          }
+        },
+        "10.1": {
+          "rs": {
+            "op": "sum",
+            "vars": [
+              "r704ak2"
+            ]
+          },
+          "klinik_utama": {
+            "op": "sum",
+            "vars": [
+              "r704bk2"
+            ]
+          },
+          "balai_kesehatan": {
+            "op": "sum",
+            "vars": [
+              "r704ck2"
+            ]
+          }
+        },
+        "10.2": {
+          "rawat_inap": {
+            "op": "sum",
+            "vars": [
+              "r704dk2"
+            ]
+          },
+          "tanpa_rawat_inap": {
+            "op": "sum",
+            "vars": [
+              "r704ek2"
+            ]
+          }
+        },
+        "10.3": {
+          "klinik_pratama": {
+            "op": "sum",
+            "vars": [
+              "r704gk2"
+            ]
+          },
+          "praktik_dokter": {
+            "op": "sum",
+            "vars": [
+              "r704hk2"
+            ]
+          },
+          "praktik_bidan": {
+            "op": "sum",
+            "vars": [
+              "r704ik2"
+            ]
+          },
+          "apotek": {
+            "op": "sum",
+            "vars": [
+              "r704lk2"
+            ]
+          }
+        },
+        "11.1": {
+          "kelompok_toko": {
+            "op": "sum",
+            "vars": [
+              "r1007ak2"
+            ]
+          },
+          "pasar_permanen": {
+            "op": "sum",
+            "vars": [
+              "r1007bk2"
+            ]
+          },
+          "pasar_semi": {
+            "op": "sum",
+            "vars": [
+              "r1007ck2"
+            ]
+          },
+          "pasar_tanpa_bangunan": {
+            "op": "sum",
+            "vars": [
+              "r1007dk2"
+            ]
+          }
+        },
+        "11.2": {
+          "minimarket": {
+            "op": "sum",
+            "vars": [
+              "r1007ek2"
+            ]
+          },
+          "restoran": {
+            "op": "sum",
+            "vars": [
+              "r1007fk2"
+            ]
+          }
+        },
+        "11.3": {
+          "hotel": {
+            "op": "sum",
+            "vars": [
+              "r1007hk2"
+            ]
+          },
+          "penginapan": {
+            "op": "sum",
+            "vars": [
+              "r1007ik2"
+            ]
+          }
+        },
+        "11.4": {
+          "bank_pemerintah": {
+            "op": "sum",
+            "vars": [
+              "r1002a1",
+              "r1002a2"
+            ]
+          },
+          "bank_swasta": {
+            "op": "sum",
+            "vars": [
+              "r1002a3",
+              "r1002a4"
+            ]
+          },
+          "bpr": {
+            "op": "sum",
+            "vars": [
+              "r1002a5",
+              "r1002a6"
+            ]
+          }
+        },
+        "11.5": {
+          "kud": {
+            "op": "sum",
+            "vars": [
+              "r1005b"
+            ]
+          },
+          "kopinkra": {
+            "op": "sum",
+            "vars": [
+              "r1005c"
+            ]
+          },
+          "kospin": {
+            "op": "sum",
+            "vars": [
+              "r1005d"
+            ]
+          },
+          "koperasi_lainnya": {
+            "op": "sum",
+            "vars": [
+              "r1005e"
+            ]
+          }
+        }
+      },
+      "infografis_khusus": {
+        "laut_perikanan_tangkap": {
+          "op": "eq",
+          "var": "r302b1",
+          "val": 1
+        },
+        "laut_perikanan_budidaya": {
+          "op": "eq",
+          "var": "r302b2",
+          "val": 1
+        },
+        "laut_garam": {
+          "op": "eq",
+          "var": "r302b3",
+          "val": 1
+        },
+        "laut_wisata": {
+          "op": "eq",
+          "var": "r302b4",
+          "val": 1
+        },
+        "laut_transportasi": {
+          "op": "eq",
+          "var": "r302b5",
+          "val": 1
+        },
+        "hutan_konservasi": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 1
+        },
+        "hutan_lindung": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 2
+        },
+        "hutan_produksi": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 3
+        },
+        "berlistrik_100": {
+          "op": "eq",
+          "var": "r501b",
+          "val": 0
+        },
+        "berlistrik_sebagian": {
+          "op": "and",
+          "rules": [
+            {
+              "op": "any_gt0",
+              "vars": [
+                "r501a1",
+                "r501a2"
+              ]
+            },
+            {
+              "op": "any_gt0",
+              "vars": [
+                "r501b"
+              ]
+            }
+          ]
+        },
+        "berlistrik_nol": {
+          "op": "all_zero",
+          "vars": [
+            "r501a1",
+            "r501a2"
+          ]
+        },
+        "smamasmk_ada": {
+          "op": "any_gt0",
+          "vars": [
+            "r701gk2",
+            "r701gk7",
+            "r701hk2",
+            "r701hk7",
+            "r701ik2",
+            "r701ik7"
+          ]
+        },
+        "bencana_ada": {
+          "op": "or",
+          "rules": [
+            {
+              "op": "eq",
+              "var": "r601ak2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601bk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ck2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601dk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ek2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601fk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601gk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601hk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ik2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601jk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601kk2",
+              "val": 1
+            }
+          ]
+        }
+      }
+    },
+    "2025": {
+      "penanda": [
+        "r1201ak2",
+        "r906a",
+        "r702ak2",
+        "r801a",
+        "r504ak2",
+        "r505"
+      ],
+      "tabel": {
+        "1.1": {
+          "desa": {
+            "op": "in",
+            "var": "r301",
+            "vals": [
+              1,
+              4
+            ]
+          },
+          "kelurahan": {
+            "op": "eq",
+            "var": "r301",
+            "val": 2
+          },
+          "upt_spt": {
+            "op": "eq",
+            "var": "r301",
+            "val": 3
+          }
+        },
+        "1.2": {
+          "dalam_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 1
+          },
+          "tepi_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 2
+          },
+          "luar_hutan": {
+            "op": "eq",
+            "var": "r303a",
+            "val": 3
+          }
+        },
+        "1.3": {
+          "tepi_laut": {
+            "op": "eq",
+            "var": "r302a",
+            "val": 1
+          },
+          "bukan_tepi_laut": {
+            "op": "eq",
+            "var": "r302a",
+            "val": 2
+          }
+        },
+        "1.4": {
+          "pertanian": {
+            "op": "eq",
+            "var": "r906a",
+            "val": 1
+          },
+          "industri": {
+            "op": "eq",
+            "var": "r906a",
+            "val": 2
+          },
+          "jasa": {
+            "op": "eq",
+            "var": "r906a",
+            "val": 3
+          }
+        },
+        "1.5": {
+          "tanaman_pangan": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 1
+          },
+          "tanaman_hortikultura": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 2
+          },
+          "tanaman_perkebunan": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 3
+          },
+          "peternakan": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 4
+          },
+          "perikanan": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 5
+          },
+          "kehutanan": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 6
+          },
+          "jasa_pertanian": {
+            "op": "eq",
+            "var": "r906b",
+            "val": 7
+          }
+        },
+        "2.1": {
+          "pln": {
+            "op": "any_gt0",
+            "vars": [
+              "r501a1"
+            ]
+          },
+          "non_pln": {
+            "op": "any_gt0",
+            "vars": [
+              "r501a2"
+            ]
+          },
+          "bukan_pengguna": {
+            "op": "any_gt0",
+            "vars": [
+              "r501b"
+            ]
+          }
+        },
+        "2.2": {
+          "listrik_pemerintah": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 1
+          },
+          "listrik_non_pemerintah": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 2
+          },
+          "non_listrik": {
+            "op": "eq",
+            "var": "r502b",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r502a",
+            "val": 3
+          }
+        },
+        "2.3": {
+          "listrik": {
+            "op": "eq",
+            "var": "r503",
+            "val": 1
+          },
+          "elpiji_55kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 2
+          },
+          "elpiji_12kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 3
+          },
+          "elpiji_3kg": {
+            "op": "eq",
+            "var": "r503",
+            "val": 4
+          },
+          "gas_kota": {
+            "op": "eq",
+            "var": "r503",
+            "val": 5
+          },
+          "biogas": {
+            "op": "eq",
+            "var": "r503",
+            "val": 6
+          },
+          "minyak_tanah": {
+            "op": "eq",
+            "var": "r503",
+            "val": 7
+          },
+          "briket": {
+            "op": "eq",
+            "var": "r503",
+            "val": 8
+          },
+          "arang": {
+            "op": "eq",
+            "var": "r503",
+            "val": 9
+          },
+          "kayu_bakar": {
+            "op": "eq",
+            "var": "r503",
+            "val": 10
+          },
+          "lainnya": {
+            "op": "eq",
+            "var": "r503",
+            "val": 11
+          }
+        },
+        "2.4": {
+          "minyak_tanah": {
+            "op": "eq",
+            "var": "r901a",
+            "val": 1
+          },
+          "lpg": {
+            "op": "eq",
+            "var": "r901b",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r901a",
+              "r901b"
+            ],
+            "val": 2
+          }
+        },
+        "2.5": {
+          "air": {
+            "op": "eq",
+            "var": "r504ak2",
+            "val": 1
+          },
+          "tanah": {
+            "op": "eq",
+            "var": "r504bk2",
+            "val": 1
+          },
+          "udara": {
+            "op": "eq",
+            "var": "r504ck2",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r504ak2",
+              "r504bk2",
+              "r504ck2"
+            ],
+            "val": 2
+          }
+        },
+        "2.6": {
+          "air_rt": {
+            "op": "eq",
+            "var": "r504ak3",
+            "val": 1
+          },
+          "air_pabrik": {
+            "op": "eq",
+            "var": "r504ak3",
+            "val": 2
+          },
+          "air_lainnya": {
+            "op": "eq",
+            "var": "r504ak3",
+            "val": 3
+          },
+          "tanah_rt": {
+            "op": "eq",
+            "var": "r504bk3",
+            "val": 1
+          },
+          "tanah_pabrik": {
+            "op": "eq",
+            "var": "r504bk3",
+            "val": 2
+          },
+          "tanah_lainnya": {
+            "op": "eq",
+            "var": "r504bk3",
+            "val": 3
+          },
+          "udara_rt": {
+            "op": "eq",
+            "var": "r504ck3",
+            "val": 1
+          },
+          "udara_pabrik": {
+            "op": "eq",
+            "var": "r504ck3",
+            "val": 2
+          },
+          "udara_lainnya": {
+            "op": "eq",
+            "var": "r504ck3",
+            "val": 3
+          }
+        },
+        "2.7": {
+          "pohon_ada": {
+            "op": "in",
+            "var": "r505a",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "pohon_tidak": {
+            "op": "eq",
+            "var": "r505a",
+            "val": 3
+          },
+          "sampah_ada": {
+            "op": "in",
+            "var": "r505b",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "sampah_tidak": {
+            "op": "eq",
+            "var": "r505b",
+            "val": 3
+          },
+          "pupuk_ada": {
+            "op": "in",
+            "var": "r505c",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "pupuk_tidak": {
+            "op": "eq",
+            "var": "r505c",
+            "val": 3
+          }
+        },
+        "2.8": {
+          "biopori_ada": {
+            "op": "in",
+            "var": "r505d",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "biopori_tidak": {
+            "op": "eq",
+            "var": "r505d",
+            "val": 3
+          },
+          "energi_ada": {
+            "op": "in",
+            "var": "r505e",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "energi_tidak": {
+            "op": "eq",
+            "var": "r505e",
+            "val": 3
+          },
+          "tanam_ada": {
+            "op": "in",
+            "var": "r505f",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "tanam_tidak": {
+            "op": "eq",
+            "var": "r505f",
+            "val": 3
+          },
+          "hujan_ada": {
+            "op": "in",
+            "var": "r505g",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "hujan_tidak": {
+            "op": "eq",
+            "var": "r505g",
+            "val": 3
+          },
+          "terasering_ada": {
+            "op": "in",
+            "var": "r505h",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "terasering_tidak": {
+            "op": "eq",
+            "var": "r505h",
+            "val": 3
+          }
+        },
+        "3.1": {
+          "tk_ra": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ak2",
+              "r701ak3",
+              "r701bk2",
+              "r701bk3"
+            ]
+          },
+          "sd_mi": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ck2",
+              "r701ck3",
+              "r701dk2",
+              "r701dk3"
+            ]
+          },
+          "smp_mts": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ek2",
+              "r701ek3",
+              "r701fk2",
+              "r701fk3"
+            ]
+          },
+          "sma_ma": {
+            "op": "any_gt0",
+            "vars": [
+              "r701gk2",
+              "r701gk3",
+              "r701hk2",
+              "r701hk3"
+            ]
+          },
+          "smk": {
+            "op": "any_gt0",
+            "vars": [
+              "r701ik2",
+              "r701ik3"
+            ]
+          },
+          "akademi_pt": {
+            "op": "any_gt0",
+            "vars": [
+              "r701jk2",
+              "r701jk3"
+            ]
+          }
+        },
+        "3.2": {
+          "rs": {
+            "op": "any_gt0",
+            "vars": [
+              "r702ak2"
+            ]
+          },
+          "klinik_utama": {
+            "op": "any_gt0",
+            "vars": [
+              "r702bk2"
+            ]
+          },
+          "balai_kesehatan": {
+            "op": "any_gt0",
+            "vars": [
+              "r702ck2"
+            ]
+          },
+          "puskesmas": {
+            "op": "any_gt0",
+            "vars": [
+              "r702dk2",
+              "r702ek2"
+            ]
+          },
+          "pustu": {
+            "op": "any_gt0",
+            "vars": [
+              "r702fk2"
+            ]
+          },
+          "klinik_pratama": {
+            "op": "any_gt0",
+            "vars": [
+              "r702gk2"
+            ]
+          },
+          "praktik_dokter": {
+            "op": "any_gt0",
+            "vars": [
+              "r702hk2"
+            ]
+          },
+          "praktik_bidan": {
+            "op": "any_gt0",
+            "vars": [
+              "r702ik2"
+            ]
+          },
+          "poskesdes": {
+            "op": "any_gt0",
+            "vars": [
+              "r702jk2"
+            ]
+          },
+          "polindes": {
+            "op": "any_gt0",
+            "vars": [
+              "r702kk2"
+            ]
+          },
+          "apotek": {
+            "op": "any_gt0",
+            "vars": [
+              "r702lk2"
+            ]
+          },
+          "toko_obat": {
+            "op": "any_gt0",
+            "vars": [
+              "r702mk2"
+            ]
+          }
+        },
+        "3.3": {
+          "posyandu_1bln": {
+            "op": "any_gt0",
+            "vars": [
+              "r703b"
+            ]
+          },
+          "posyandu_2bln": {
+            "op": "any_gt0",
+            "vars": [
+              "r703c"
+            ]
+          },
+          "posbindu": {
+            "op": "any_gt0",
+            "vars": [
+              "r703d"
+            ]
+          }
+        },
+        "4.1": {
+          "darat": {
+            "op": "eq",
+            "var": "r801a",
+            "val": 1
+          },
+          "air": {
+            "op": "eq",
+            "var": "r801a",
+            "val": 2
+          },
+          "darat_air": {
+            "op": "eq",
+            "var": "r801a",
+            "val": 3
+          },
+          "udara": {
+            "op": "eq",
+            "var": "r801a",
+            "val": 4
+          }
+        },
+        "4.2": {
+          "tetap_dan_tanpa": {
+            "op": "eq",
+            "var": "r801c1",
+            "val": "AB"
+          },
+          "trayek_tetap": {
+            "op": "eq",
+            "var": "r801c1",
+            "val": "A"
+          },
+          "tanpa_trayek": {
+            "op": "eq",
+            "var": "r801c1",
+            "val": "B"
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r801c1",
+            "val": "X"
+          }
+        },
+        "4.3": {
+          "ada": {
+            "op": "eq",
+            "var": "r801c4",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r801c4",
+                "val": 2
+              },
+              {
+                "op": "eq",
+                "var": "r801c1",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.4": {
+          "aspal_beton": {
+            "op": "eq",
+            "var": "r801b1",
+            "val": 1
+          },
+          "diperkeras": {
+            "op": "eq",
+            "var": "r801b1",
+            "val": 2
+          },
+          "tanah": {
+            "op": "eq",
+            "var": "r801b1",
+            "val": 3
+          },
+          "lainnya": {
+            "op": "eq",
+            "var": "r801b1",
+            "val": 4
+          }
+        },
+        "4.5": {
+          "ada": {
+            "op": "any_gt0",
+            "vars": [
+              "r804a"
+            ]
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r804a",
+            "val": 0
+          }
+        },
+        "4.6": {
+          "sangat_kuat": {
+            "op": "eq",
+            "var": "r804c",
+            "val": 1
+          },
+          "kuat": {
+            "op": "eq",
+            "var": "r804c",
+            "val": 2
+          },
+          "lemah": {
+            "op": "eq",
+            "var": "r804c",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r804c",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r804b",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.7": {
+          "sinyal_5g_4g": {
+            "op": "eq",
+            "var": "r804d",
+            "val": 1
+          },
+          "sinyal_3g": {
+            "op": "eq",
+            "var": "r804d",
+            "val": 2
+          },
+          "sinyal_25g": {
+            "op": "eq",
+            "var": "r804d",
+            "val": 3
+          },
+          "tidak_ada": {
+            "op": "or",
+            "rules": [
+              {
+                "op": "eq",
+                "var": "r804d",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r804c",
+                "val": 4
+              },
+              {
+                "op": "eq",
+                "var": "r804b",
+                "val": "X"
+              }
+            ]
+          }
+        },
+        "4.8": {
+          "kantor_pos": {
+            "op": "in",
+            "var": "r805a",
+            "vals": [
+              1,
+              2,
+              3
+            ]
+          },
+          "pos_keliling": {
+            "op": "eq",
+            "var": "r805b",
+            "val": 1
+          },
+          "jasa_ekspedisi": {
+            "op": "in",
+            "var": "r805c",
+            "vals": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "5.1": {
+          "minimarket": {
+            "op": "any_gt0",
+            "vars": [
+              "r905ek2"
+            ]
+          },
+          "restoran": {
+            "op": "any_gt0",
+            "vars": [
+              "r905fk2"
+            ]
+          },
+          "hotel": {
+            "op": "any_gt0",
+            "vars": [
+              "r905hk2"
+            ]
+          },
+          "penginapan": {
+            "op": "any_gt0",
+            "vars": [
+              "r905ik2"
+            ]
+          }
+        },
+        "5.2": {
+          "kelompok_toko": {
+            "op": "any_gt0",
+            "vars": [
+              "r905ak2"
+            ]
+          },
+          "pasar_permanen": {
+            "op": "any_gt0",
+            "vars": [
+              "r905bk2"
+            ]
+          },
+          "pasar_semi": {
+            "op": "any_gt0",
+            "vars": [
+              "r905ck2"
+            ]
+          },
+          "pasar_tanpa_bangunan": {
+            "op": "any_gt0",
+            "vars": [
+              "r905dk2"
+            ]
+          },
+          "tidak_ada": {
+            "op": "all_zero",
+            "vars": [
+              "r905ak2",
+              "r905bk2",
+              "r905ck2",
+              "r905dk2"
+            ]
+          }
+        },
+        "5.3": {
+          "bank_pemerintah": {
+            "op": "any_gt0",
+            "vars": [
+              "r902a1"
+            ]
+          },
+          "bank_swasta": {
+            "op": "any_gt0",
+            "vars": [
+              "r902a2"
+            ]
+          },
+          "bpr": {
+            "op": "any_gt0",
+            "vars": [
+              "r902a3"
+            ]
+          },
+          "tidak_ada": {
+            "op": "all_zero",
+            "vars": [
+              "r902a1",
+              "r902a2",
+              "r902a3"
+            ]
+          }
+        },
+        "5.4": {
+          "kud": {
+            "op": "any_gt0",
+            "vars": [
+              "r903a"
+            ]
+          },
+          "kopinkra": {
+            "op": "any_gt0",
+            "vars": [
+              "r903b"
+            ]
+          },
+          "kospin": {
+            "op": "any_gt0",
+            "vars": [
+              "r903c"
+            ]
+          },
+          "koperasi_lainnya": {
+            "op": "any_gt0",
+            "vars": [
+              "r903d"
+            ]
+          }
+        },
+        "5.5": {
+          "kur": {
+            "op": "eq",
+            "var": "r904a",
+            "val": 1
+          },
+          "kkpe": {
+            "op": "eq",
+            "var": "r904b",
+            "val": 1
+          },
+          "kuk": {
+            "op": "eq",
+            "var": "r904c",
+            "val": 1
+          },
+          "kube": {
+            "op": "eq",
+            "var": "r904d",
+            "val": 1
+          }
+        },
+        "5.6": {
+          "imk": {
+            "op": "any_gt0",
+            "vars": [
+              "r907a"
+            ]
+          },
+          "sentra_industri": {
+            "op": "any_gt0",
+            "vars": [
+              "r907b"
+            ]
+          }
+        },
+        "5.7": {
+          "ada": {
+            "op": "eq",
+            "var": "r908a",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r908a",
+            "val": 2
+          }
+        },
+        "6.1": {
+          "ada_diperbaharui": {
+            "op": "eq",
+            "var": "r1101a",
+            "val": 1
+          },
+          "ada_tidak_diperbaharui": {
+            "op": "eq",
+            "var": "r1101a",
+            "val": 2
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1101a",
+            "val": 3
+          }
+        },
+        "6.2": {
+          "ada_diperbaharui": {
+            "op": "eq",
+            "var": "r1101c",
+            "val": 1
+          },
+          "ada_tidak_diperbaharui": {
+            "op": "eq",
+            "var": "r1101c",
+            "val": 2
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1101c",
+            "val": 3
+          }
+        },
+        "6.3": {
+          "bumdes": {
+            "op": "any_gt0",
+            "vars": [
+              "r1102a"
+            ]
+          },
+          "tanah_kas": {
+            "op": "eq",
+            "var": "r1102b",
+            "val": 1
+          },
+          "tambatan_perahu": {
+            "op": "eq",
+            "var": "r1102c",
+            "val": 1
+          },
+          "pasar_desa": {
+            "op": "eq",
+            "var": "r1102d",
+            "val": 1
+          },
+          "bangunan_desa": {
+            "op": "eq",
+            "var": "r1102e",
+            "val": 1
+          },
+          "hutan_desa": {
+            "op": "eq",
+            "var": "r1102f",
+            "val": 1
+          },
+          "mata_air": {
+            "op": "eq",
+            "var": "r1102g",
+            "val": 1
+          },
+          "tempat_wisata": {
+            "op": "eq",
+            "var": "r1102h",
+            "val": 1
+          },
+          "aset_lainnya": {
+            "op": "eq",
+            "var": "r1102i",
+            "val": 1
+          }
+        },
+        "6.4": {
+          "ada": {
+            "op": "any_gt0",
+            "vars": [
+              "r1103"
+            ]
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1103",
+            "val": 0
+          }
+        },
+        "7.1": {
+          "kades": {
+            "op": "eq",
+            "var": "r1201ak2",
+            "val": 1
+          },
+          "sekdes": {
+            "op": "eq",
+            "var": "r1201bk2",
+            "val": 1
+          },
+          "pelaksana_kewilayahan": {
+            "op": "any_gt0",
+            "vars": [
+              "r1202c"
+            ]
+          },
+          "pelaksana_teknis": {
+            "op": "any_gt0",
+            "vars": [
+              "r1202b"
+            ]
+          }
+        },
+        "7.2": {
+          "kades_l": {
+            "op": "eq",
+            "var": "r1201ak4",
+            "val": 1
+          },
+          "kades_p": {
+            "op": "eq",
+            "var": "r1201ak4",
+            "val": 2
+          },
+          "sekdes_l": {
+            "op": "eq",
+            "var": "r1201bk4",
+            "val": 1
+          },
+          "sekdes_p": {
+            "op": "eq",
+            "var": "r1201bk4",
+            "val": 2
+          }
+        },
+        "7.3": {
+          "u_le24": {
+            "op": "range",
+            "var": "r1201ak3",
+            "lo": 1,
+            "hi": 24
+          },
+          "u_25_34": {
+            "op": "range",
+            "var": "r1201ak3",
+            "lo": 25,
+            "hi": 34
+          },
+          "u_35_44": {
+            "op": "range",
+            "var": "r1201ak3",
+            "lo": 35,
+            "hi": 44
+          },
+          "u_45_54": {
+            "op": "range",
+            "var": "r1201ak3",
+            "lo": 45,
+            "hi": 54
+          },
+          "u_55p": {
+            "op": "range",
+            "var": "r1201ak3",
+            "lo": 55,
+            "hi": 200
+          }
+        },
+        "7.4": {
+          "u_le24": {
+            "op": "range",
+            "var": "r1201bk3",
+            "lo": 1,
+            "hi": 24
+          },
+          "u_25_34": {
+            "op": "range",
+            "var": "r1201bk3",
+            "lo": 25,
+            "hi": 34
+          },
+          "u_35_44": {
+            "op": "range",
+            "var": "r1201bk3",
+            "lo": 35,
+            "hi": 44
+          },
+          "u_45_54": {
+            "op": "range",
+            "var": "r1201bk3",
+            "lo": 45,
+            "hi": 54
+          },
+          "u_55p": {
+            "op": "range",
+            "var": "r1201bk3",
+            "lo": 55,
+            "hi": 200
+          }
+        },
+        "7.5": {
+          "tidak_sekolah": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 1
+          },
+          "tidak_tamat_sd": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 2
+          },
+          "sd": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 3
+          },
+          "smp": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 4
+          },
+          "sma": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 5
+          },
+          "d3": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 6
+          },
+          "s1": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 7
+          },
+          "s2": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 8
+          },
+          "s3": {
+            "op": "eq",
+            "var": "r1201ak5",
+            "val": 9
+          }
+        },
+        "7.6": {
+          "tidak_sekolah": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 1
+          },
+          "tidak_tamat_sd": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 2
+          },
+          "sd": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 3
+          },
+          "smp": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 4
+          },
+          "sma": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 5
+          },
+          "d3": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 6
+          },
+          "s1": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 7
+          },
+          "s2": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 8
+          },
+          "s3": {
+            "op": "eq",
+            "var": "r1201bk5",
+            "val": 9
+          }
+        },
+        "8.1": {
+          "peringatan_bencana": {
+            "op": "eq",
+            "var": "r602a",
+            "val": 1
+          },
+          "peringatan_tsunami": {
+            "op": "eq",
+            "var": "r602b",
+            "val": 1
+          },
+          "perlengkapan_keselamatan": {
+            "op": "eq",
+            "var": "r602c",
+            "val": 1
+          },
+          "rambu_evakuasi": {
+            "op": "eq",
+            "var": "r602d",
+            "val": 1
+          },
+          "normalisasi_sungai": {
+            "op": "eq",
+            "var": "r602e",
+            "val": 1
+          }
+        },
+        "8.2": {
+          "tanah_longsor": {
+            "op": "eq",
+            "var": "r601ak2",
+            "val": 1
+          },
+          "banjir": {
+            "op": "eq",
+            "var": "r601bk2",
+            "val": 1
+          },
+          "banjir_bandang": {
+            "op": "eq",
+            "var": "r601ck2",
+            "val": 1
+          },
+          "gempa_bumi": {
+            "op": "eq",
+            "var": "r601dk2",
+            "val": 1
+          },
+          "tsunami": {
+            "op": "eq",
+            "var": "r601ek2",
+            "val": 1
+          },
+          "gelombang_pasang": {
+            "op": "eq",
+            "var": "r601fk2",
+            "val": 1
+          },
+          "angin_puyuh": {
+            "op": "eq",
+            "var": "r601gk2",
+            "val": 1
+          },
+          "gunung_meletus": {
+            "op": "eq",
+            "var": "r601hk2",
+            "val": 1
+          },
+          "karhutla": {
+            "op": "eq",
+            "var": "r601ik2",
+            "val": 1
+          },
+          "kekeringan": {
+            "op": "eq",
+            "var": "r601jk2",
+            "val": 1
+          },
+          "abrasi": {
+            "op": "eq",
+            "var": "r601kk2",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "all_eq",
+            "vars": [
+              "r601ak2",
+              "r601bk2",
+              "r601ck2",
+              "r601dk2",
+              "r601ek2",
+              "r601fk2",
+              "r601gk2",
+              "r601hk2",
+              "r601ik2",
+              "r601jk2",
+              "r601kk2"
+            ],
+            "val": 2
+          }
+        },
+        "8.3": {
+          "penggundulan_hutan": {
+            "op": "eq",
+            "var": "r603a",
+            "val": 1
+          },
+          "pupuk_kimia": {
+            "op": "eq",
+            "var": "r603b",
+            "val": 1
+          },
+          "bakar_sampah": {
+            "op": "eq",
+            "var": "r603c",
+            "val": 1
+          },
+          "pabrik_industri": {
+            "op": "eq",
+            "var": "r603d",
+            "val": 1
+          },
+          "kendaraan_roda4": {
+            "op": "eq",
+            "var": "r603e",
+            "val": 1
+          }
+        },
+        "8.4": {
+          "kelangkaan_air": {
+            "op": "in",
+            "var": "r604a",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "sulit_bertani": {
+            "op": "in",
+            "var": "r604b",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "hilang_matapencaharian": {
+            "op": "in",
+            "var": "r604c",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "gangguan_kesehatan": {
+            "op": "in",
+            "var": "r604d",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "kerusakan_rumah": {
+            "op": "in",
+            "var": "r604e",
+            "vals": [
+              1,
+              2
+            ]
+          },
+          "gagal_panen": {
+            "op": "in",
+            "var": "r604f",
+            "vals": [
+              1,
+              2
+            ]
+          }
+        },
+        "8.5": {
+          "ada": {
+            "op": "eq",
+            "var": "r1001a",
+            "val": 1
+          },
+          "tidak_ada": {
+            "op": "eq",
+            "var": "r1001a",
+            "val": 2
+          }
+        },
+        "8.6": {
+          "meninggal_ada": {
+            "op": "eq",
+            "var": "r1001c1",
+            "val": 1
+          },
+          "meninggal_tidak": {
+            "op": "eq",
+            "var": "r1001c1",
+            "val": 2
+          },
+          "luka_ada": {
+            "op": "eq",
+            "var": "r1001c2",
+            "val": 1
+          },
+          "luka_tidak": {
+            "op": "eq",
+            "var": "r1001c2",
+            "val": 2
+          }
+        },
+        "8.7": {
+          "aparat_keamanan": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "A"
+          },
+          "aparat_pemerintah": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "B"
+          },
+          "tokoh_masyarakat": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "C"
+          },
+          "tokoh_agama": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "D"
+          },
+          "lainnya": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "E"
+          },
+          "tidak_ada": {
+            "op": "char_in",
+            "var": "r1002",
+            "char": "F"
+          }
+        },
+        "8.8": {
+          "pos_keamanan": {
+            "op": "eq",
+            "var": "r1003a",
+            "val": 1
+          },
+          "regu_keamanan": {
+            "op": "eq",
+            "var": "r1003b",
+            "val": 1
+          },
+          "hansip_linmas": {
+            "op": "eq",
+            "var": "r1003c",
+            "val": 1
+          },
+          "pelaporan_tamu": {
+            "op": "eq",
+            "var": "r1003d",
+            "val": 1
+          },
+          "siskamling": {
+            "op": "eq",
+            "var": "r1003e",
+            "val": 1
+          }
+        },
+        "9.1": {
+          "sd_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ck2"
+            ]
+          },
+          "sd_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ck3"
+            ]
+          },
+          "mi_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701dk2"
+            ]
+          },
+          "mi_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701dk3"
+            ]
+          }
+        },
+        "9.2": {
+          "smp_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ek2"
+            ]
+          },
+          "smp_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ek3"
+            ]
+          },
+          "mts_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701fk2"
+            ]
+          },
+          "mts_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701fk3"
+            ]
+          }
+        },
+        "9.3": {
+          "sma_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701gk2"
+            ]
+          },
+          "sma_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701gk3"
+            ]
+          },
+          "ma_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701hk2"
+            ]
+          },
+          "ma_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701hk3"
+            ]
+          }
+        },
+        "9.4": {
+          "smk_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701ik2"
+            ]
+          },
+          "smk_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701ik3"
+            ]
+          }
+        },
+        "9.5": {
+          "pt_negeri": {
+            "op": "sum",
+            "vars": [
+              "r701jk2"
+            ]
+          },
+          "pt_swasta": {
+            "op": "sum",
+            "vars": [
+              "r701jk3"
+            ]
+          }
+        },
+        "10.1": {
+          "rs": {
+            "op": "sum",
+            "vars": [
+              "r702ak2"
+            ]
+          },
+          "klinik_utama": {
+            "op": "sum",
+            "vars": [
+              "r702bk2"
+            ]
+          },
+          "balai_kesehatan": {
+            "op": "sum",
+            "vars": [
+              "r702ck2"
+            ]
+          }
+        },
+        "10.2": {
+          "rawat_inap": {
+            "op": "sum",
+            "vars": [
+              "r702dk2"
+            ]
+          },
+          "tanpa_rawat_inap": {
+            "op": "sum",
+            "vars": [
+              "r702ek2"
+            ]
+          }
+        },
+        "10.3": {
+          "klinik_pratama": {
+            "op": "sum",
+            "vars": [
+              "r702gk2"
+            ]
+          },
+          "praktik_dokter": {
+            "op": "sum",
+            "vars": [
+              "r702hk2"
+            ]
+          },
+          "praktik_bidan": {
+            "op": "sum",
+            "vars": [
+              "r702ik2"
+            ]
+          },
+          "apotek": {
+            "op": "sum",
+            "vars": [
+              "r702lk2"
+            ]
+          }
+        },
+        "11.1": {
+          "kelompok_toko": {
+            "op": "sum",
+            "vars": [
+              "r905ak2"
+            ]
+          },
+          "pasar_permanen": {
+            "op": "sum",
+            "vars": [
+              "r905bk2"
+            ]
+          },
+          "pasar_semi": {
+            "op": "sum",
+            "vars": [
+              "r905ck2"
+            ]
+          },
+          "pasar_tanpa_bangunan": {
+            "op": "sum",
+            "vars": [
+              "r905dk2"
+            ]
+          }
+        },
+        "11.2": {
+          "minimarket": {
+            "op": "sum",
+            "vars": [
+              "r905ek2"
+            ]
+          },
+          "restoran": {
+            "op": "sum",
+            "vars": [
+              "r905fk2"
+            ]
+          }
+        },
+        "11.3": {
+          "hotel": {
+            "op": "sum",
+            "vars": [
+              "r905hk2"
+            ]
+          },
+          "penginapan": {
+            "op": "sum",
+            "vars": [
+              "r905ik2"
+            ]
+          }
+        },
+        "11.4": {
+          "bank_pemerintah": {
+            "op": "sum",
+            "vars": [
+              "r902a1"
+            ]
+          },
+          "bank_swasta": {
+            "op": "sum",
+            "vars": [
+              "r902a2"
+            ]
+          },
+          "bpr": {
+            "op": "sum",
+            "vars": [
+              "r902a3"
+            ]
+          }
+        },
+        "11.5": {
+          "kud": {
+            "op": "sum",
+            "vars": [
+              "r903a"
+            ]
+          },
+          "kopinkra": {
+            "op": "sum",
+            "vars": [
+              "r903b"
+            ]
+          },
+          "kospin": {
+            "op": "sum",
+            "vars": [
+              "r903c"
+            ]
+          },
+          "koperasi_lainnya": {
+            "op": "sum",
+            "vars": [
+              "r903d"
+            ]
+          }
+        }
+      },
+      "infografis_khusus": {
+        "laut_perikanan_tangkap": {
+          "op": "eq",
+          "var": "r302b1",
+          "val": 1
+        },
+        "laut_perikanan_budidaya": {
+          "op": "eq",
+          "var": "r302b2",
+          "val": 1
+        },
+        "laut_garam": {
+          "op": "eq",
+          "var": "r302b3",
+          "val": 1
+        },
+        "laut_wisata": {
+          "op": "eq",
+          "var": "r302b4",
+          "val": 1
+        },
+        "laut_transportasi": {
+          "op": "eq",
+          "var": "r302b5",
+          "val": 1
+        },
+        "hutan_konservasi": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 1
+        },
+        "hutan_lindung": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 2
+        },
+        "hutan_produksi": {
+          "op": "eq",
+          "var": "r303b",
+          "val": 3
+        },
+        "berlistrik_100": {
+          "op": "eq",
+          "var": "r501b",
+          "val": 0
+        },
+        "berlistrik_sebagian": {
+          "op": "and",
+          "rules": [
+            {
+              "op": "any_gt0",
+              "vars": [
+                "r501a1",
+                "r501a2"
+              ]
+            },
+            {
+              "op": "any_gt0",
+              "vars": [
+                "r501b"
+              ]
+            }
+          ]
+        },
+        "berlistrik_nol": {
+          "op": "all_zero",
+          "vars": [
+            "r501a1",
+            "r501a2"
+          ]
+        },
+        "smamasmk_ada": {
+          "op": "any_gt0",
+          "vars": [
+            "r701gk2",
+            "r701gk3",
+            "r701hk2",
+            "r701hk3",
+            "r701ik2",
+            "r701ik3"
+          ]
+        },
+        "bencana_ada": {
+          "op": "or",
+          "rules": [
+            {
+              "op": "eq",
+              "var": "r601ak2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601bk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ck2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601dk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ek2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601fk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601gk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601hk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601ik2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601jk2",
+              "val": 1
+            },
+            {
+              "op": "eq",
+              "var": "r601kk2",
+              "val": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

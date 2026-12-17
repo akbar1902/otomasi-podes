@@ -1,0 +1,2193 @@
+{
+  "katalog_acuan": {
+    "tahun_acuan": 2025,
+    "volume_acuan": 2,
+    "nomor_acuan": "19020.25019",
+    "kode_katalog": "1105014.1902",
+    "issn": "-",
+    "ukuran_buku": "17,6 cm x 25 cm",
+    "penyusun_id": "Badan Pusat Statistik Kabupaten Belitung",
+    "penyusun_en": "BPS-Statistics of Belitung Regency",
+    "sumber_ilustrasi": "canva.com, freepik.com, unsplash.com"
+  },
+  "tim": {
+    "pengarah": "Baiq Kurniawati",
+    "penanggung_jawab": "Irma Setiyani Rahayu",
+    "penyunting": "Irma Setiyani Rahayu; Sayyidah Maulani Khoirunnisa; Alfi Nurrahmah",
+    "pengolah": "Anis Athirah; Dewi Putri Romadona; Nadita Riski Aulia",
+    "penata_letak": "Anis Athirah; Dewi Putri Romadona; Nadita Riski Aulia"
+  },
+  "pengantar": {
+    "nama_kepala": "Baiq Kurniawati",
+    "tempat": "Belitung",
+    "bulan_id": "Desember",
+    "bulan_en": "December",
+    "jabatan_id": "Kepala Badan Pusat Statistik\nKabupaten Belitung",
+    "jabatan_en": "Chief Statistician\nBPS-Statistics of Belitung Regency",
+    "teks_id": "Statistik Potensi Desa {kabupaten} {tahun} merupakan seri publikasi BPS yang menyajikan hasil Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}). Publikasi ini memuat gambaran wilayah administrasi pemerintahan setingkat desa di seluruh {kabupaten} menurut potensi yang dimiliki desa, ketersediaan infrastruktur di desa, dan juga tantangan yang dihadapi di desa.\n\nData dan informasi yang disajikan pada publikasi ini merupakan agregasi data tingkat desa/kelurahan menurut kecamatan di {kabupaten}. Penyajian data disusun secara seragam agar konsisten dengan publikasi tingkat provinsi maupun nasional.\n\nPublikasi ini diharapkan dapat menjadi bahan rujukan data dan informasi terkait infrastruktur dan potensi wilayah bagi para pengambil kebijakan pembangunan di daerah maupun di pusat, peneliti, akademisi, serta pemakai data pada umumnya. Deteksi awal maupun fenomena ketersediaan infrastruktur maupun potensi antar wilayah terpotret dalam berbagai tabel yang disajikan pada publikasi ini.\n\nKami mengucapkan terima kasih kepada semua pihak yang telah ikut berpartisipasi dalam menyukseskan kegiatan Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}) hingga tersusunnya publikasi ini. Kami mengharapkan kritik dan saran yang konstruktif dari para pengguna publikasi ini untuk perbaikan pada edisi di masa mendatang.",
+    "teks_en": "Village Potential Statistics of {kabupaten_en} {tahun} belongs to a series of publications by BPS which presents the results of the Village Development Data Update {tahun} (Village Potential {tahun}). This publication contains an overview of village-level government administration areas across {kabupaten_en} according to the potential of the village, the availability of infrastructure in the village, and also the challenges faced in the village.\n\nData and information presented in this publication are village-level data aggregations by district in {kabupaten_en}, compiled in a standardized format consistent with provincial and national publications.\n\nThis publication is expected to be a reference for data and information on infrastructure and regional potential for policymakers at the regional and national levels, as well as for researchers, academics, and data users in general. Early detection and phenomenon of infrastructure availability as well as potential among regions are captured in the various tables presented in this publication.\n\nWe would like to thank all parties who have participated in making the Village Development Data Update {tahun} (Village Potential {tahun}) activity a success until this publication was compiled. We welcome constructive criticism and suggestions from users of this publication for future improvements."
+  },
+  "acuan_2025": {
+    "1.1": {
+      "010": {
+        "desa": 12,
+        "kelurahan": 0,
+        "upt_spt": 0
+      },
+      "060": {
+        "desa": 9,
+        "kelurahan": 7,
+        "upt_spt": 0
+      },
+      "061": {
+        "desa": 7,
+        "kelurahan": 0,
+        "upt_spt": 0
+      },
+      "062": {
+        "desa": 10,
+        "kelurahan": 0,
+        "upt_spt": 0
+      },
+      "063": {
+        "desa": 4,
+        "kelurahan": 0,
+        "upt_spt": 0
+      }
+    },
+    "1.2": {
+      "010": {
+        "dalam_hutan": 0,
+        "tepi_hutan": 11,
+        "luar_hutan": 1
+      },
+      "060": {
+        "dalam_hutan": 0,
+        "tepi_hutan": 3,
+        "luar_hutan": 13
+      },
+      "061": {
+        "dalam_hutan": 0,
+        "tepi_hutan": 7,
+        "luar_hutan": 0
+      },
+      "062": {
+        "dalam_hutan": 0,
+        "tepi_hutan": 10,
+        "luar_hutan": 0
+      },
+      "063": {
+        "dalam_hutan": 0,
+        "tepi_hutan": 1,
+        "luar_hutan": 3
+      }
+    },
+    "1.3": {
+      "010": {
+        "tepi_laut": 12,
+        "bukan_tepi_laut": 0
+      },
+      "060": {
+        "tepi_laut": 5,
+        "bukan_tepi_laut": 11
+      },
+      "061": {
+        "tepi_laut": 2,
+        "bukan_tepi_laut": 5
+      },
+      "062": {
+        "tepi_laut": 7,
+        "bukan_tepi_laut": 3
+      },
+      "063": {
+        "tepi_laut": 4,
+        "bukan_tepi_laut": 0
+      }
+    },
+    "1.4": {
+      "010": {
+        "pertanian": 12,
+        "industri": 0,
+        "jasa": 0
+      },
+      "060": {
+        "pertanian": 1,
+        "industri": 0,
+        "jasa": 15
+      },
+      "061": {
+        "pertanian": 6,
+        "industri": 0,
+        "jasa": 1
+      },
+      "062": {
+        "pertanian": 5,
+        "industri": 2,
+        "jasa": 3
+      },
+      "063": {
+        "pertanian": 4,
+        "industri": 0,
+        "jasa": 0
+      }
+    },
+    "1.5": {
+      "010": {
+        "tanaman_pangan": 0,
+        "tanaman_hortikultura": 0,
+        "tanaman_perkebunan": 8,
+        "peternakan": 0,
+        "perikanan": 4,
+        "kehutanan": 0,
+        "jasa_pertanian": 0
+      },
+      "060": {
+        "tanaman_pangan": 0,
+        "tanaman_hortikultura": 0,
+        "tanaman_perkebunan": 0,
+        "peternakan": 0,
+        "perikanan": 1,
+        "kehutanan": 0,
+        "jasa_pertanian": 0
+      },
+      "061": {
+        "tanaman_pangan": 0,
+        "tanaman_hortikultura": 0,
+        "tanaman_perkebunan": 4,
+        "peternakan": 0,
+        "perikanan": 2,
+        "kehutanan": 0,
+        "jasa_pertanian": 0
+      },
+      "062": {
+        "tanaman_pangan": 0,
+        "tanaman_hortikultura": 1,
+        "tanaman_perkebunan": 1,
+        "peternakan": 0,
+        "perikanan": 3,
+        "kehutanan": 0,
+        "jasa_pertanian": 0
+      },
+      "063": {
+        "tanaman_pangan": 0,
+        "tanaman_hortikultura": 0,
+        "tanaman_perkebunan": 0,
+        "peternakan": 0,
+        "perikanan": 4,
+        "kehutanan": 0,
+        "jasa_pertanian": 0
+      }
+    },
+    "2.1": {
+      "010": {
+        "pln": 12,
+        "non_pln": 1,
+        "bukan_pengguna": 7
+      },
+      "060": {
+        "pln": 16,
+        "non_pln": 0,
+        "bukan_pengguna": 0
+      },
+      "061": {
+        "pln": 7,
+        "non_pln": 0,
+        "bukan_pengguna": 1
+      },
+      "062": {
+        "pln": 10,
+        "non_pln": 1,
+        "bukan_pengguna": 1
+      },
+      "063": {
+        "pln": 4,
+        "non_pln": 0,
+        "bukan_pengguna": 1
+      }
+    },
+    "2.2": {
+      "010": {
+        "listrik_pemerintah": 12,
+        "listrik_non_pemerintah": 0,
+        "non_listrik": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "listrik_pemerintah": 16,
+        "listrik_non_pemerintah": 0,
+        "non_listrik": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "listrik_pemerintah": 7,
+        "listrik_non_pemerintah": 0,
+        "non_listrik": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "listrik_pemerintah": 10,
+        "listrik_non_pemerintah": 0,
+        "non_listrik": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "listrik_pemerintah": 4,
+        "listrik_non_pemerintah": 0,
+        "non_listrik": 0,
+        "tidak_ada": 0
+      }
+    },
+    "2.3": {
+      "010": {
+        "listrik": 0,
+        "elpiji_55kg": 0,
+        "elpiji_12kg": 0,
+        "elpiji_3kg": 12,
+        "gas_kota": 0,
+        "biogas": 0,
+        "minyak_tanah": 0,
+        "briket": 0,
+        "arang": 0,
+        "kayu_bakar": 0,
+        "lainnya": 0
+      },
+      "060": {
+        "listrik": 0,
+        "elpiji_55kg": 0,
+        "elpiji_12kg": 0,
+        "elpiji_3kg": 16,
+        "gas_kota": 0,
+        "biogas": 0,
+        "minyak_tanah": 0,
+        "briket": 0,
+        "arang": 0,
+        "kayu_bakar": 0,
+        "lainnya": 0
+      },
+      "061": {
+        "listrik": 0,
+        "elpiji_55kg": 0,
+        "elpiji_12kg": 0,
+        "elpiji_3kg": 7,
+        "gas_kota": 0,
+        "biogas": 0,
+        "minyak_tanah": 0,
+        "briket": 0,
+        "arang": 0,
+        "kayu_bakar": 0,
+        "lainnya": 0
+      },
+      "062": {
+        "listrik": 0,
+        "elpiji_55kg": 0,
+        "elpiji_12kg": 0,
+        "elpiji_3kg": 10,
+        "gas_kota": 0,
+        "biogas": 0,
+        "minyak_tanah": 0,
+        "briket": 0,
+        "arang": 0,
+        "kayu_bakar": 0,
+        "lainnya": 0
+      },
+      "063": {
+        "listrik": 0,
+        "elpiji_55kg": 0,
+        "elpiji_12kg": 0,
+        "elpiji_3kg": 4,
+        "gas_kota": 0,
+        "biogas": 0,
+        "minyak_tanah": 0,
+        "briket": 0,
+        "arang": 0,
+        "kayu_bakar": 0,
+        "lainnya": 0
+      }
+    },
+    "2.4": {
+      "010": {
+        "minyak_tanah": 10,
+        "lpg": 12,
+        "tidak_ada": 0
+      },
+      "060": {
+        "minyak_tanah": 8,
+        "lpg": 16,
+        "tidak_ada": 0
+      },
+      "061": {
+        "minyak_tanah": 5,
+        "lpg": 7,
+        "tidak_ada": 0
+      },
+      "062": {
+        "minyak_tanah": 1,
+        "lpg": 10,
+        "tidak_ada": 0
+      },
+      "063": {
+        "minyak_tanah": 1,
+        "lpg": 4,
+        "tidak_ada": 0
+      }
+    },
+    "2.5": {
+      "010": {
+        "air": 0,
+        "tanah": 0,
+        "udara": 0,
+        "tidak_ada": 12
+      },
+      "060": {
+        "air": 1,
+        "tanah": 0,
+        "udara": 0,
+        "tidak_ada": 15
+      },
+      "061": {
+        "air": 1,
+        "tanah": 0,
+        "udara": 0,
+        "tidak_ada": 6
+      },
+      "062": {
+        "air": 4,
+        "tanah": 0,
+        "udara": 0,
+        "tidak_ada": 6
+      },
+      "063": {
+        "air": 0,
+        "tanah": 0,
+        "udara": 0,
+        "tidak_ada": 4
+      }
+    },
+    "2.6": {
+      "010": {
+        "air_rt": 0,
+        "air_pabrik": 0,
+        "air_lainnya": 0,
+        "tanah_rt": 0,
+        "tanah_pabrik": 0,
+        "tanah_lainnya": 0,
+        "udara_rt": 0,
+        "udara_pabrik": 0,
+        "udara_lainnya": 0
+      },
+      "060": {
+        "air_rt": 0,
+        "air_pabrik": 1,
+        "air_lainnya": 0,
+        "tanah_rt": 0,
+        "tanah_pabrik": 0,
+        "tanah_lainnya": 0,
+        "udara_rt": 0,
+        "udara_pabrik": 0,
+        "udara_lainnya": 0
+      },
+      "061": {
+        "air_rt": 0,
+        "air_pabrik": 0,
+        "air_lainnya": 1,
+        "tanah_rt": 0,
+        "tanah_pabrik": 0,
+        "tanah_lainnya": 0,
+        "udara_rt": 0,
+        "udara_pabrik": 0,
+        "udara_lainnya": 0
+      },
+      "062": {
+        "air_rt": 0,
+        "air_pabrik": 4,
+        "air_lainnya": 0,
+        "tanah_rt": 0,
+        "tanah_pabrik": 0,
+        "tanah_lainnya": 0,
+        "udara_rt": 0,
+        "udara_pabrik": 0,
+        "udara_lainnya": 0
+      },
+      "063": {
+        "air_rt": 0,
+        "air_pabrik": 0,
+        "air_lainnya": 0,
+        "tanah_rt": 0,
+        "tanah_pabrik": 0,
+        "tanah_lainnya": 0,
+        "udara_rt": 0,
+        "udara_pabrik": 0,
+        "udara_lainnya": 0
+      }
+    },
+    "2.7": {
+      "010": {
+        "pohon_ada": 8,
+        "pohon_tidak": 4,
+        "sampah_ada": 2,
+        "sampah_tidak": 10,
+        "pupuk_ada": 9,
+        "pupuk_tidak": 3
+      },
+      "060": {
+        "pohon_ada": 3,
+        "pohon_tidak": 13,
+        "sampah_ada": 3,
+        "sampah_tidak": 13,
+        "pupuk_ada": 7,
+        "pupuk_tidak": 9
+      },
+      "061": {
+        "pohon_ada": 5,
+        "pohon_tidak": 2,
+        "sampah_ada": 2,
+        "sampah_tidak": 5,
+        "pupuk_ada": 4,
+        "pupuk_tidak": 3
+      },
+      "062": {
+        "pohon_ada": 8,
+        "pohon_tidak": 2,
+        "sampah_ada": 3,
+        "sampah_tidak": 7,
+        "pupuk_ada": 10,
+        "pupuk_tidak": 0
+      },
+      "063": {
+        "pohon_ada": 0,
+        "pohon_tidak": 4,
+        "sampah_ada": 0,
+        "sampah_tidak": 4,
+        "pupuk_ada": 3,
+        "pupuk_tidak": 1
+      }
+    },
+    "2.8": {
+      "010": {
+        "biopori_ada": 1,
+        "biopori_tidak": 11,
+        "energi_ada": 0,
+        "energi_tidak": 12,
+        "tanam_ada": 10,
+        "tanam_tidak": 2,
+        "hujan_ada": 10,
+        "hujan_tidak": 2,
+        "terasering_ada": 0,
+        "terasering_tidak": 12
+      },
+      "060": {
+        "biopori_ada": 0,
+        "biopori_tidak": 16,
+        "energi_ada": 0,
+        "energi_tidak": 16,
+        "tanam_ada": 3,
+        "tanam_tidak": 13,
+        "hujan_ada": 9,
+        "hujan_tidak": 7,
+        "terasering_ada": 0,
+        "terasering_tidak": 16
+      },
+      "061": {
+        "biopori_ada": 2,
+        "biopori_tidak": 5,
+        "energi_ada": 0,
+        "energi_tidak": 7,
+        "tanam_ada": 4,
+        "tanam_tidak": 3,
+        "hujan_ada": 4,
+        "hujan_tidak": 3,
+        "terasering_ada": 0,
+        "terasering_tidak": 7
+      },
+      "062": {
+        "biopori_ada": 1,
+        "biopori_tidak": 9,
+        "energi_ada": 0,
+        "energi_tidak": 10,
+        "tanam_ada": 9,
+        "tanam_tidak": 1,
+        "hujan_ada": 10,
+        "hujan_tidak": 0,
+        "terasering_ada": 0,
+        "terasering_tidak": 10
+      },
+      "063": {
+        "biopori_ada": 2,
+        "biopori_tidak": 2,
+        "energi_ada": 0,
+        "energi_tidak": 4,
+        "tanam_ada": 3,
+        "tanam_tidak": 1,
+        "hujan_ada": 4,
+        "hujan_tidak": 0,
+        "terasering_ada": 0,
+        "terasering_tidak": 4
+      }
+    },
+    "3.1": {
+      "010": {
+        "tk_ra": 8,
+        "sd_mi": 12,
+        "smp_mts": 4,
+        "sma_ma": 1,
+        "smk": 0,
+        "akademi_pt": 0
+      },
+      "060": {
+        "tk_ra": 16,
+        "sd_mi": 16,
+        "smp_mts": 7,
+        "sma_ma": 5,
+        "smk": 4,
+        "akademi_pt": 2
+      },
+      "061": {
+        "tk_ra": 4,
+        "sd_mi": 7,
+        "smp_mts": 3,
+        "sma_ma": 0,
+        "smk": 1,
+        "akademi_pt": 0
+      },
+      "062": {
+        "tk_ra": 9,
+        "sd_mi": 10,
+        "smp_mts": 5,
+        "sma_ma": 2,
+        "smk": 1,
+        "akademi_pt": 0
+      },
+      "063": {
+        "tk_ra": 1,
+        "sd_mi": 4,
+        "smp_mts": 2,
+        "sma_ma": 0,
+        "smk": 1,
+        "akademi_pt": 0
+      }
+    },
+    "3.2": {
+      "010": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0,
+        "puskesmas": 2,
+        "pustu": 10,
+        "klinik_pratama": 1,
+        "praktik_dokter": 1,
+        "praktik_bidan": 9,
+        "poskesdes": 12,
+        "polindes": 0,
+        "apotek": 1,
+        "toko_obat": 0
+      },
+      "060": {
+        "rs": 3,
+        "klinik_utama": 3,
+        "balai_kesehatan": 0,
+        "puskesmas": 3,
+        "pustu": 6,
+        "klinik_pratama": 6,
+        "praktik_dokter": 13,
+        "praktik_bidan": 14,
+        "poskesdes": 10,
+        "polindes": 0,
+        "apotek": 14,
+        "toko_obat": 7
+      },
+      "061": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0,
+        "puskesmas": 1,
+        "pustu": 5,
+        "klinik_pratama": 0,
+        "praktik_dokter": 1,
+        "praktik_bidan": 1,
+        "poskesdes": 6,
+        "polindes": 0,
+        "apotek": 1,
+        "toko_obat": 1
+      },
+      "062": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0,
+        "puskesmas": 2,
+        "pustu": 6,
+        "klinik_pratama": 0,
+        "praktik_dokter": 1,
+        "praktik_bidan": 2,
+        "poskesdes": 9,
+        "polindes": 0,
+        "apotek": 2,
+        "toko_obat": 2
+      },
+      "063": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0,
+        "puskesmas": 1,
+        "pustu": 2,
+        "klinik_pratama": 0,
+        "praktik_dokter": 1,
+        "praktik_bidan": 0,
+        "poskesdes": 3,
+        "polindes": 1,
+        "apotek": 0,
+        "toko_obat": 0
+      }
+    },
+    "3.3": {
+      "010": {
+        "posyandu_1bln": 12,
+        "posyandu_2bln": 0,
+        "posbindu": 11
+      },
+      "060": {
+        "posyandu_1bln": 16,
+        "posyandu_2bln": 0,
+        "posbindu": 14
+      },
+      "061": {
+        "posyandu_1bln": 7,
+        "posyandu_2bln": 0,
+        "posbindu": 7
+      },
+      "062": {
+        "posyandu_1bln": 10,
+        "posyandu_2bln": 0,
+        "posbindu": 5
+      },
+      "063": {
+        "posyandu_1bln": 4,
+        "posyandu_2bln": 0,
+        "posbindu": 0
+      }
+    },
+    "4.1": {
+      "010": {
+        "darat": 9,
+        "air": 2,
+        "darat_air": 1,
+        "udara": 0
+      },
+      "060": {
+        "darat": 15,
+        "air": 0,
+        "darat_air": 1,
+        "udara": 0
+      },
+      "061": {
+        "darat": 7,
+        "air": 0,
+        "darat_air": 0,
+        "udara": 0
+      },
+      "062": {
+        "darat": 10,
+        "air": 0,
+        "darat_air": 0,
+        "udara": 0
+      },
+      "063": {
+        "darat": 0,
+        "air": 1,
+        "darat_air": 3,
+        "udara": 0
+      }
+    },
+    "4.2": {
+      "010": {
+        "tetap_dan_tanpa": 0,
+        "trayek_tetap": 8,
+        "tanpa_trayek": 2,
+        "tidak_ada": 2
+      },
+      "060": {
+        "tetap_dan_tanpa": 2,
+        "trayek_tetap": 0,
+        "tanpa_trayek": 10,
+        "tidak_ada": 4
+      },
+      "061": {
+        "tetap_dan_tanpa": 0,
+        "trayek_tetap": 6,
+        "tanpa_trayek": 0,
+        "tidak_ada": 1
+      },
+      "062": {
+        "tetap_dan_tanpa": 4,
+        "trayek_tetap": 4,
+        "tanpa_trayek": 0,
+        "tidak_ada": 2
+      },
+      "063": {
+        "tetap_dan_tanpa": 0,
+        "trayek_tetap": 3,
+        "tanpa_trayek": 1,
+        "tidak_ada": 0
+      }
+    },
+    "4.3": {
+      "010": {
+        "ada": 0,
+        "tidak_ada": 12
+      },
+      "060": {
+        "ada": 12,
+        "tidak_ada": 4
+      },
+      "061": {
+        "ada": 0,
+        "tidak_ada": 7
+      },
+      "062": {
+        "ada": 4,
+        "tidak_ada": 6
+      },
+      "063": {
+        "ada": 0,
+        "tidak_ada": 4
+      }
+    },
+    "4.4": {
+      "010": {
+        "aspal_beton": 10,
+        "diperkeras": 0,
+        "tanah": 0,
+        "lainnya": 0
+      },
+      "060": {
+        "aspal_beton": 16,
+        "diperkeras": 0,
+        "tanah": 0,
+        "lainnya": 0
+      },
+      "061": {
+        "aspal_beton": 7,
+        "diperkeras": 0,
+        "tanah": 0,
+        "lainnya": 0
+      },
+      "062": {
+        "aspal_beton": 10,
+        "diperkeras": 0,
+        "tanah": 0,
+        "lainnya": 0
+      },
+      "063": {
+        "aspal_beton": 3,
+        "diperkeras": 0,
+        "tanah": 0,
+        "lainnya": 0
+      }
+    },
+    "4.5": {
+      "010": {
+        "ada": 12,
+        "tidak_ada": 0
+      },
+      "060": {
+        "ada": 16,
+        "tidak_ada": 0
+      },
+      "061": {
+        "ada": 7,
+        "tidak_ada": 0
+      },
+      "062": {
+        "ada": 10,
+        "tidak_ada": 0
+      },
+      "063": {
+        "ada": 4,
+        "tidak_ada": 0
+      }
+    },
+    "4.6": {
+      "010": {
+        "sangat_kuat": 1,
+        "kuat": 11,
+        "lemah": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "sangat_kuat": 14,
+        "kuat": 2,
+        "lemah": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "sangat_kuat": 5,
+        "kuat": 2,
+        "lemah": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "sangat_kuat": 1,
+        "kuat": 9,
+        "lemah": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "sangat_kuat": 0,
+        "kuat": 4,
+        "lemah": 0,
+        "tidak_ada": 0
+      }
+    },
+    "4.7": {
+      "010": {
+        "sinyal_5g_4g": 12,
+        "sinyal_3g": 0,
+        "sinyal_25g": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "sinyal_5g_4g": 16,
+        "sinyal_3g": 0,
+        "sinyal_25g": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "sinyal_5g_4g": 7,
+        "sinyal_3g": 0,
+        "sinyal_25g": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "sinyal_5g_4g": 10,
+        "sinyal_3g": 0,
+        "sinyal_25g": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "sinyal_5g_4g": 4,
+        "sinyal_3g": 0,
+        "sinyal_25g": 0,
+        "tidak_ada": 0
+      }
+    },
+    "4.8": {
+      "010": {
+        "kantor_pos": 2,
+        "pos_keliling": 6,
+        "jasa_ekspedisi": 3
+      },
+      "060": {
+        "kantor_pos": 2,
+        "pos_keliling": 9,
+        "jasa_ekspedisi": 10
+      },
+      "061": {
+        "kantor_pos": 1,
+        "pos_keliling": 1,
+        "jasa_ekspedisi": 1
+      },
+      "062": {
+        "kantor_pos": 3,
+        "pos_keliling": 0,
+        "jasa_ekspedisi": 4
+      },
+      "063": {
+        "kantor_pos": 0,
+        "pos_keliling": 0,
+        "jasa_ekspedisi": 2
+      }
+    },
+    "5.1": {
+      "010": {
+        "minimarket": 5,
+        "restoran": 2,
+        "hotel": 1,
+        "penginapan": 5
+      },
+      "060": {
+        "minimarket": 13,
+        "restoran": 15,
+        "hotel": 8,
+        "penginapan": 7
+      },
+      "061": {
+        "minimarket": 3,
+        "restoran": 1,
+        "hotel": 0,
+        "penginapan": 1
+      },
+      "062": {
+        "minimarket": 5,
+        "restoran": 8,
+        "hotel": 5,
+        "penginapan": 7
+      },
+      "063": {
+        "minimarket": 2,
+        "restoran": 0,
+        "hotel": 0,
+        "penginapan": 3
+      }
+    },
+    "5.2": {
+      "010": {
+        "kelompok_toko": 1,
+        "pasar_permanen": 1,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0,
+        "tidak_ada": 11
+      },
+      "060": {
+        "kelompok_toko": 12,
+        "pasar_permanen": 3,
+        "pasar_semi": 3,
+        "pasar_tanpa_bangunan": 0,
+        "tidak_ada": 3
+      },
+      "061": {
+        "kelompok_toko": 0,
+        "pasar_permanen": 0,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0,
+        "tidak_ada": 7
+      },
+      "062": {
+        "kelompok_toko": 1,
+        "pasar_permanen": 0,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0,
+        "tidak_ada": 9
+      },
+      "063": {
+        "kelompok_toko": 0,
+        "pasar_permanen": 1,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0,
+        "tidak_ada": 3
+      }
+    },
+    "5.3": {
+      "010": {
+        "bank_pemerintah": 1,
+        "bank_swasta": 1,
+        "bpr": 1,
+        "tidak_ada": 11
+      },
+      "060": {
+        "bank_pemerintah": 4,
+        "bank_swasta": 3,
+        "bpr": 2,
+        "tidak_ada": 11
+      },
+      "061": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 2,
+        "tidak_ada": 5
+      },
+      "062": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 0,
+        "tidak_ada": 10
+      },
+      "063": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 0,
+        "tidak_ada": 4
+      }
+    },
+    "5.4": {
+      "010": {
+        "kud": 1,
+        "kopinkra": 0,
+        "kospin": 2,
+        "koperasi_lainnya": 4
+      },
+      "060": {
+        "kud": 0,
+        "kopinkra": 0,
+        "kospin": 3,
+        "koperasi_lainnya": 0
+      },
+      "061": {
+        "kud": 1,
+        "kopinkra": 1,
+        "kospin": 0,
+        "koperasi_lainnya": 3
+      },
+      "062": {
+        "kud": 2,
+        "kopinkra": 1,
+        "kospin": 2,
+        "koperasi_lainnya": 4
+      },
+      "063": {
+        "kud": 0,
+        "kopinkra": 0,
+        "kospin": 1,
+        "koperasi_lainnya": 1
+      }
+    },
+    "5.5": {
+      "010": {
+        "kur": 12,
+        "kkpe": 1,
+        "kuk": 1,
+        "kube": 3
+      },
+      "060": {
+        "kur": 14,
+        "kkpe": 1,
+        "kuk": 7,
+        "kube": 2
+      },
+      "061": {
+        "kur": 7,
+        "kkpe": 0,
+        "kuk": 2,
+        "kube": 1
+      },
+      "062": {
+        "kur": 10,
+        "kkpe": 0,
+        "kuk": 2,
+        "kube": 5
+      },
+      "063": {
+        "kur": 4,
+        "kkpe": 0,
+        "kuk": 0,
+        "kube": 0
+      }
+    },
+    "5.6": {
+      "010": {
+        "imk": 12,
+        "sentra_industri": 0
+      },
+      "060": {
+        "imk": 16,
+        "sentra_industri": 1
+      },
+      "061": {
+        "imk": 7,
+        "sentra_industri": 2
+      },
+      "062": {
+        "imk": 10,
+        "sentra_industri": 2
+      },
+      "063": {
+        "imk": 4,
+        "sentra_industri": 0
+      }
+    },
+    "5.7": {
+      "010": {
+        "ada": 7,
+        "tidak_ada": 5
+      },
+      "060": {
+        "ada": 1,
+        "tidak_ada": 15
+      },
+      "061": {
+        "ada": 4,
+        "tidak_ada": 3
+      },
+      "062": {
+        "ada": 7,
+        "tidak_ada": 3
+      },
+      "063": {
+        "ada": 4,
+        "tidak_ada": 0
+      }
+    },
+    "6.1": {
+      "010": {
+        "ada_diperbaharui": 12,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "ada_diperbaharui": 9,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "ada_diperbaharui": 7,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "ada_diperbaharui": 10,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "ada_diperbaharui": 4,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      }
+    },
+    "6.2": {
+      "010": {
+        "ada_diperbaharui": 12,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "ada_diperbaharui": 9,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "ada_diperbaharui": 7,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "ada_diperbaharui": 10,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "ada_diperbaharui": 4,
+        "ada_tidak_diperbaharui": 0,
+        "tidak_ada": 0
+      }
+    },
+    "6.3": {
+      "010": {
+        "bumdes": 11,
+        "tanah_kas": 12,
+        "tambatan_perahu": 11,
+        "pasar_desa": 1,
+        "bangunan_desa": 12,
+        "hutan_desa": 10,
+        "mata_air": 7,
+        "tempat_wisata": 4,
+        "aset_lainnya": 11
+      },
+      "060": {
+        "bumdes": 8,
+        "tanah_kas": 7,
+        "tambatan_perahu": 3,
+        "pasar_desa": 0,
+        "bangunan_desa": 9,
+        "hutan_desa": 3,
+        "mata_air": 2,
+        "tempat_wisata": 3,
+        "aset_lainnya": 8
+      },
+      "061": {
+        "bumdes": 7,
+        "tanah_kas": 7,
+        "tambatan_perahu": 2,
+        "pasar_desa": 0,
+        "bangunan_desa": 7,
+        "hutan_desa": 7,
+        "mata_air": 4,
+        "tempat_wisata": 3,
+        "aset_lainnya": 6
+      },
+      "062": {
+        "bumdes": 9,
+        "tanah_kas": 10,
+        "tambatan_perahu": 7,
+        "pasar_desa": 0,
+        "bangunan_desa": 10,
+        "hutan_desa": 9,
+        "mata_air": 6,
+        "tempat_wisata": 8,
+        "aset_lainnya": 10
+      },
+      "063": {
+        "bumdes": 4,
+        "tanah_kas": 4,
+        "tambatan_perahu": 4,
+        "pasar_desa": 0,
+        "bangunan_desa": 4,
+        "hutan_desa": 1,
+        "mata_air": 1,
+        "tempat_wisata": 1,
+        "aset_lainnya": 2
+      }
+    },
+    "6.4": {
+      "010": {
+        "ada": 12,
+        "tidak_ada": 0
+      },
+      "060": {
+        "ada": 8,
+        "tidak_ada": 1
+      },
+      "061": {
+        "ada": 7,
+        "tidak_ada": 0
+      },
+      "062": {
+        "ada": 10,
+        "tidak_ada": 0
+      },
+      "063": {
+        "ada": 4,
+        "tidak_ada": 0
+      }
+    },
+    "7.1": {
+      "010": {
+        "kades": 12,
+        "sekdes": 12,
+        "pelaksana_kewilayahan": 12,
+        "pelaksana_teknis": 12
+      },
+      "060": {
+        "kades": 15,
+        "sekdes": 15,
+        "pelaksana_kewilayahan": 16,
+        "pelaksana_teknis": 16
+      },
+      "061": {
+        "kades": 7,
+        "sekdes": 7,
+        "pelaksana_kewilayahan": 7,
+        "pelaksana_teknis": 7
+      },
+      "062": {
+        "kades": 9,
+        "sekdes": 10,
+        "pelaksana_kewilayahan": 10,
+        "pelaksana_teknis": 10
+      },
+      "063": {
+        "kades": 4,
+        "sekdes": 4,
+        "pelaksana_kewilayahan": 4,
+        "pelaksana_teknis": 4
+      }
+    },
+    "7.2": {
+      "010": {
+        "kades_l": 12,
+        "kades_p": 0,
+        "sekdes_l": 8,
+        "sekdes_p": 4
+      },
+      "060": {
+        "kades_l": 12,
+        "kades_p": 3,
+        "sekdes_l": 10,
+        "sekdes_p": 5
+      },
+      "061": {
+        "kades_l": 7,
+        "kades_p": 0,
+        "sekdes_l": 6,
+        "sekdes_p": 1
+      },
+      "062": {
+        "kades_l": 8,
+        "kades_p": 1,
+        "sekdes_l": 6,
+        "sekdes_p": 4
+      },
+      "063": {
+        "kades_l": 4,
+        "kades_p": 0,
+        "sekdes_l": 3,
+        "sekdes_p": 1
+      }
+    },
+    "7.3": {
+      "010": {
+        "u_le24": 0,
+        "u_25_34": 0,
+        "u_35_44": 5,
+        "u_45_54": 4,
+        "u_55p": 3
+      },
+      "060": {
+        "u_le24": 0,
+        "u_25_34": 4,
+        "u_35_44": 4,
+        "u_45_54": 5,
+        "u_55p": 2
+      },
+      "061": {
+        "u_le24": 0,
+        "u_25_34": 1,
+        "u_35_44": 2,
+        "u_45_54": 4,
+        "u_55p": 0
+      },
+      "062": {
+        "u_le24": 0,
+        "u_25_34": 1,
+        "u_35_44": 0,
+        "u_45_54": 5,
+        "u_55p": 3
+      },
+      "063": {
+        "u_le24": 0,
+        "u_25_34": 0,
+        "u_35_44": 0,
+        "u_45_54": 3,
+        "u_55p": 1
+      }
+    },
+    "7.4": {
+      "010": {
+        "u_le24": 0,
+        "u_25_34": 5,
+        "u_35_44": 6,
+        "u_45_54": 1,
+        "u_55p": 0
+      },
+      "060": {
+        "u_le24": 0,
+        "u_25_34": 2,
+        "u_35_44": 5,
+        "u_45_54": 8,
+        "u_55p": 0
+      },
+      "061": {
+        "u_le24": 0,
+        "u_25_34": 4,
+        "u_35_44": 2,
+        "u_45_54": 1,
+        "u_55p": 0
+      },
+      "062": {
+        "u_le24": 0,
+        "u_25_34": 4,
+        "u_35_44": 3,
+        "u_45_54": 3,
+        "u_55p": 0
+      },
+      "063": {
+        "u_le24": 0,
+        "u_25_34": 4,
+        "u_35_44": 0,
+        "u_45_54": 0,
+        "u_55p": 0
+      }
+    },
+    "7.5": {
+      "010": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 1,
+        "sma": 7,
+        "d3": 0,
+        "s1": 4,
+        "s2": 0,
+        "s3": 0
+      },
+      "060": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 5,
+        "d3": 1,
+        "s1": 9,
+        "s2": 0,
+        "s3": 0
+      },
+      "061": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 6,
+        "d3": 0,
+        "s1": 1,
+        "s2": 0,
+        "s3": 0
+      },
+      "062": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 7,
+        "d3": 0,
+        "s1": 2,
+        "s2": 0,
+        "s3": 0
+      },
+      "063": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 3,
+        "d3": 0,
+        "s1": 1,
+        "s2": 0,
+        "s3": 0
+      }
+    },
+    "7.6": {
+      "010": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 6,
+        "d3": 1,
+        "s1": 5,
+        "s2": 0,
+        "s3": 0
+      },
+      "060": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 2,
+        "d3": 5,
+        "s1": 7,
+        "s2": 1,
+        "s3": 0
+      },
+      "061": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 5,
+        "d3": 0,
+        "s1": 2,
+        "s2": 0,
+        "s3": 0
+      },
+      "062": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 3,
+        "d3": 4,
+        "s1": 3,
+        "s2": 0,
+        "s3": 0
+      },
+      "063": {
+        "tidak_sekolah": 0,
+        "tidak_tamat_sd": 0,
+        "sd": 0,
+        "smp": 0,
+        "sma": 1,
+        "d3": 0,
+        "s1": 2,
+        "s2": 1,
+        "s3": 0
+      }
+    },
+    "8.1": {
+      "010": {
+        "peringatan_bencana": 0,
+        "peringatan_tsunami": 0,
+        "perlengkapan_keselamatan": 1,
+        "rambu_evakuasi": 8,
+        "normalisasi_sungai": 4
+      },
+      "060": {
+        "peringatan_bencana": 2,
+        "peringatan_tsunami": 0,
+        "perlengkapan_keselamatan": 4,
+        "rambu_evakuasi": 1,
+        "normalisasi_sungai": 6
+      },
+      "061": {
+        "peringatan_bencana": 1,
+        "peringatan_tsunami": 0,
+        "perlengkapan_keselamatan": 0,
+        "rambu_evakuasi": 2,
+        "normalisasi_sungai": 4
+      },
+      "062": {
+        "peringatan_bencana": 1,
+        "peringatan_tsunami": 0,
+        "perlengkapan_keselamatan": 1,
+        "rambu_evakuasi": 0,
+        "normalisasi_sungai": 2
+      },
+      "063": {
+        "peringatan_bencana": 1,
+        "peringatan_tsunami": 0,
+        "perlengkapan_keselamatan": 1,
+        "rambu_evakuasi": 4,
+        "normalisasi_sungai": 3
+      }
+    },
+    "8.2": {
+      "010": {
+        "tanah_longsor": 0,
+        "banjir": 1,
+        "banjir_bandang": 0,
+        "gempa_bumi": 0,
+        "tsunami": 0,
+        "gelombang_pasang": 0,
+        "angin_puyuh": 1,
+        "gunung_meletus": 0,
+        "karhutla": 0,
+        "kekeringan": 0,
+        "abrasi": 0,
+        "tidak_ada": 10
+      },
+      "060": {
+        "tanah_longsor": 0,
+        "banjir": 0,
+        "banjir_bandang": 0,
+        "gempa_bumi": 0,
+        "tsunami": 0,
+        "gelombang_pasang": 0,
+        "angin_puyuh": 1,
+        "gunung_meletus": 0,
+        "karhutla": 0,
+        "kekeringan": 0,
+        "abrasi": 0,
+        "tidak_ada": 15
+      },
+      "061": {
+        "tanah_longsor": 0,
+        "banjir": 0,
+        "banjir_bandang": 0,
+        "gempa_bumi": 0,
+        "tsunami": 0,
+        "gelombang_pasang": 0,
+        "angin_puyuh": 0,
+        "gunung_meletus": 0,
+        "karhutla": 0,
+        "kekeringan": 0,
+        "abrasi": 0,
+        "tidak_ada": 7
+      },
+      "062": {
+        "tanah_longsor": 0,
+        "banjir": 0,
+        "banjir_bandang": 0,
+        "gempa_bumi": 0,
+        "tsunami": 0,
+        "gelombang_pasang": 0,
+        "angin_puyuh": 1,
+        "gunung_meletus": 0,
+        "karhutla": 0,
+        "kekeringan": 0,
+        "abrasi": 0,
+        "tidak_ada": 9
+      },
+      "063": {
+        "tanah_longsor": 0,
+        "banjir": 0,
+        "banjir_bandang": 0,
+        "gempa_bumi": 0,
+        "tsunami": 0,
+        "gelombang_pasang": 0,
+        "angin_puyuh": 0,
+        "gunung_meletus": 0,
+        "karhutla": 0,
+        "kekeringan": 0,
+        "abrasi": 1,
+        "tidak_ada": 3
+      }
+    },
+    "8.3": {
+      "010": {
+        "penggundulan_hutan": 8,
+        "pupuk_kimia": 10,
+        "bakar_sampah": 9,
+        "pabrik_industri": 0,
+        "kendaraan_roda4": 11
+      },
+      "060": {
+        "penggundulan_hutan": 1,
+        "pupuk_kimia": 0,
+        "bakar_sampah": 2,
+        "pabrik_industri": 0,
+        "kendaraan_roda4": 9
+      },
+      "061": {
+        "penggundulan_hutan": 0,
+        "pupuk_kimia": 0,
+        "bakar_sampah": 0,
+        "pabrik_industri": 1,
+        "kendaraan_roda4": 1
+      },
+      "062": {
+        "penggundulan_hutan": 5,
+        "pupuk_kimia": 8,
+        "bakar_sampah": 1,
+        "pabrik_industri": 1,
+        "kendaraan_roda4": 10
+      },
+      "063": {
+        "penggundulan_hutan": 1,
+        "pupuk_kimia": 2,
+        "bakar_sampah": 2,
+        "pabrik_industri": 0,
+        "kendaraan_roda4": 2
+      }
+    },
+    "8.4": {
+      "010": {
+        "kelangkaan_air": 5,
+        "sulit_bertani": 4,
+        "hilang_matapencaharian": 0,
+        "gangguan_kesehatan": 10,
+        "kerusakan_rumah": 3,
+        "gagal_panen": 1
+      },
+      "060": {
+        "kelangkaan_air": 1,
+        "sulit_bertani": 1,
+        "hilang_matapencaharian": 1,
+        "gangguan_kesehatan": 1,
+        "kerusakan_rumah": 2,
+        "gagal_panen": 1
+      },
+      "061": {
+        "kelangkaan_air": 0,
+        "sulit_bertani": 0,
+        "hilang_matapencaharian": 0,
+        "gangguan_kesehatan": 0,
+        "kerusakan_rumah": 0,
+        "gagal_panen": 1
+      },
+      "062": {
+        "kelangkaan_air": 8,
+        "sulit_bertani": 8,
+        "hilang_matapencaharian": 8,
+        "gangguan_kesehatan": 8,
+        "kerusakan_rumah": 2,
+        "gagal_panen": 7
+      },
+      "063": {
+        "kelangkaan_air": 2,
+        "sulit_bertani": 2,
+        "hilang_matapencaharian": 0,
+        "gangguan_kesehatan": 1,
+        "kerusakan_rumah": 0,
+        "gagal_panen": 0
+      }
+    },
+    "8.5": {
+      "010": {
+        "ada": 0,
+        "tidak_ada": 12
+      },
+      "060": {
+        "ada": 0,
+        "tidak_ada": 16
+      },
+      "061": {
+        "ada": 0,
+        "tidak_ada": 7
+      },
+      "062": {
+        "ada": 0,
+        "tidak_ada": 10
+      },
+      "063": {
+        "ada": 0,
+        "tidak_ada": 4
+      }
+    },
+    "8.6": {
+      "010": {
+        "meninggal_ada": 0,
+        "meninggal_tidak": 0,
+        "luka_ada": 0,
+        "luka_tidak": 0
+      },
+      "060": {
+        "meninggal_ada": 0,
+        "meninggal_tidak": 0,
+        "luka_ada": 0,
+        "luka_tidak": 0
+      },
+      "061": {
+        "meninggal_ada": 0,
+        "meninggal_tidak": 0,
+        "luka_ada": 0,
+        "luka_tidak": 0
+      },
+      "062": {
+        "meninggal_ada": 0,
+        "meninggal_tidak": 0,
+        "luka_ada": 0,
+        "luka_tidak": 0
+      },
+      "063": {
+        "meninggal_ada": 0,
+        "meninggal_tidak": 0,
+        "luka_ada": 0,
+        "luka_tidak": 0
+      }
+    },
+    "8.7": {
+      "010": {
+        "aparat_keamanan": 0,
+        "aparat_pemerintah": 0,
+        "tokoh_masyarakat": 0,
+        "tokoh_agama": 0,
+        "lainnya": 0,
+        "tidak_ada": 0
+      },
+      "060": {
+        "aparat_keamanan": 0,
+        "aparat_pemerintah": 0,
+        "tokoh_masyarakat": 0,
+        "tokoh_agama": 0,
+        "lainnya": 0,
+        "tidak_ada": 0
+      },
+      "061": {
+        "aparat_keamanan": 0,
+        "aparat_pemerintah": 0,
+        "tokoh_masyarakat": 0,
+        "tokoh_agama": 0,
+        "lainnya": 0,
+        "tidak_ada": 0
+      },
+      "062": {
+        "aparat_keamanan": 0,
+        "aparat_pemerintah": 0,
+        "tokoh_masyarakat": 0,
+        "tokoh_agama": 0,
+        "lainnya": 0,
+        "tidak_ada": 0
+      },
+      "063": {
+        "aparat_keamanan": 0,
+        "aparat_pemerintah": 0,
+        "tokoh_masyarakat": 0,
+        "tokoh_agama": 0,
+        "lainnya": 0,
+        "tidak_ada": 0
+      }
+    },
+    "8.8": {
+      "010": {
+        "pos_keamanan": 5,
+        "regu_keamanan": 3,
+        "hansip_linmas": 0,
+        "pelaporan_tamu": 10,
+        "siskamling": 4
+      },
+      "060": {
+        "pos_keamanan": 5,
+        "regu_keamanan": 3,
+        "hansip_linmas": 1,
+        "pelaporan_tamu": 11,
+        "siskamling": 8
+      },
+      "061": {
+        "pos_keamanan": 1,
+        "regu_keamanan": 0,
+        "hansip_linmas": 0,
+        "pelaporan_tamu": 7,
+        "siskamling": 1
+      },
+      "062": {
+        "pos_keamanan": 4,
+        "regu_keamanan": 6,
+        "hansip_linmas": 0,
+        "pelaporan_tamu": 10,
+        "siskamling": 9
+      },
+      "063": {
+        "pos_keamanan": 3,
+        "regu_keamanan": 4,
+        "hansip_linmas": 0,
+        "pelaporan_tamu": 4,
+        "siskamling": 0
+      }
+    },
+    "9.1": {
+      "010": {
+        "sd_negeri": 30,
+        "sd_swasta": 0,
+        "mi_negeri": 2,
+        "mi_swasta": 0
+      },
+      "060": {
+        "sd_negeri": 38,
+        "sd_swasta": 6,
+        "mi_negeri": 1,
+        "mi_swasta": 0
+      },
+      "061": {
+        "sd_negeri": 17,
+        "sd_swasta": 0,
+        "mi_negeri": 0,
+        "mi_swasta": 0
+      },
+      "062": {
+        "sd_negeri": 22,
+        "sd_swasta": 0,
+        "mi_negeri": 0,
+        "mi_swasta": 0
+      },
+      "063": {
+        "sd_negeri": 7,
+        "sd_swasta": 0,
+        "mi_negeri": 0,
+        "mi_swasta": 0
+      }
+    },
+    "9.2": {
+      "010": {
+        "smp_negeri": 5,
+        "smp_swasta": 0,
+        "mts_negeri": 0,
+        "mts_swasta": 1
+      },
+      "060": {
+        "smp_negeri": 7,
+        "smp_swasta": 8,
+        "mts_negeri": 1,
+        "mts_swasta": 1
+      },
+      "061": {
+        "smp_negeri": 3,
+        "smp_swasta": 0,
+        "mts_negeri": 0,
+        "mts_swasta": 0
+      },
+      "062": {
+        "smp_negeri": 4,
+        "smp_swasta": 0,
+        "mts_negeri": 0,
+        "mts_swasta": 1
+      },
+      "063": {
+        "smp_negeri": 2,
+        "smp_swasta": 0,
+        "mts_negeri": 0,
+        "mts_swasta": 0
+      }
+    },
+    "9.3": {
+      "010": {
+        "sma_negeri": 1,
+        "sma_swasta": 0,
+        "ma_negeri": 0,
+        "ma_swasta": 0
+      },
+      "060": {
+        "sma_negeri": 2,
+        "sma_swasta": 3,
+        "ma_negeri": 1,
+        "ma_swasta": 0
+      },
+      "061": {
+        "sma_negeri": 0,
+        "sma_swasta": 0,
+        "ma_negeri": 0,
+        "ma_swasta": 0
+      },
+      "062": {
+        "sma_negeri": 1,
+        "sma_swasta": 0,
+        "ma_negeri": 0,
+        "ma_swasta": 1
+      },
+      "063": {
+        "sma_negeri": 0,
+        "sma_swasta": 0,
+        "ma_negeri": 0,
+        "ma_swasta": 0
+      }
+    },
+    "9.4": {
+      "010": {
+        "smk_negeri": 0,
+        "smk_swasta": 0
+      },
+      "060": {
+        "smk_negeri": 3,
+        "smk_swasta": 2
+      },
+      "061": {
+        "smk_negeri": 1,
+        "smk_swasta": 0
+      },
+      "062": {
+        "smk_negeri": 1,
+        "smk_swasta": 0
+      },
+      "063": {
+        "smk_negeri": 1,
+        "smk_swasta": 0
+      }
+    },
+    "9.5": {
+      "010": {
+        "pt_negeri": 0,
+        "pt_swasta": 0
+      },
+      "060": {
+        "pt_negeri": 1,
+        "pt_swasta": 1
+      },
+      "061": {
+        "pt_negeri": 0,
+        "pt_swasta": 0
+      },
+      "062": {
+        "pt_negeri": 0,
+        "pt_swasta": 0
+      },
+      "063": {
+        "pt_negeri": 0,
+        "pt_swasta": 0
+      }
+    },
+    "10.1": {
+      "010": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0
+      },
+      "060": {
+        "rs": 3,
+        "klinik_utama": 3,
+        "balai_kesehatan": 0
+      },
+      "061": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0
+      },
+      "062": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0
+      },
+      "063": {
+        "rs": 0,
+        "klinik_utama": 0,
+        "balai_kesehatan": 0
+      }
+    },
+    "10.2": {
+      "010": {
+        "rawat_inap": 1,
+        "tanpa_rawat_inap": 1
+      },
+      "060": {
+        "rawat_inap": 0,
+        "tanpa_rawat_inap": 3
+      },
+      "061": {
+        "rawat_inap": 0,
+        "tanpa_rawat_inap": 1
+      },
+      "062": {
+        "rawat_inap": 1,
+        "tanpa_rawat_inap": 1
+      },
+      "063": {
+        "rawat_inap": 1,
+        "tanpa_rawat_inap": 0
+      }
+    },
+    "10.3": {
+      "010": {
+        "klinik_pratama": 1,
+        "praktik_dokter": 2,
+        "praktik_bidan": 12,
+        "apotek": 1
+      },
+      "060": {
+        "klinik_pratama": 7,
+        "praktik_dokter": 29,
+        "praktik_bidan": 29,
+        "apotek": 32
+      },
+      "061": {
+        "klinik_pratama": 0,
+        "praktik_dokter": 2,
+        "praktik_bidan": 1,
+        "apotek": 1
+      },
+      "062": {
+        "klinik_pratama": 0,
+        "praktik_dokter": 1,
+        "praktik_bidan": 2,
+        "apotek": 2
+      },
+      "063": {
+        "klinik_pratama": 0,
+        "praktik_dokter": 1,
+        "praktik_bidan": 0,
+        "apotek": 0
+      }
+    },
+    "11.1": {
+      "010": {
+        "kelompok_toko": 1,
+        "pasar_permanen": 1,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0
+      },
+      "060": {
+        "kelompok_toko": 29,
+        "pasar_permanen": 3,
+        "pasar_semi": 3,
+        "pasar_tanpa_bangunan": 0
+      },
+      "061": {
+        "kelompok_toko": 0,
+        "pasar_permanen": 0,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0
+      },
+      "062": {
+        "kelompok_toko": 1,
+        "pasar_permanen": 0,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0
+      },
+      "063": {
+        "kelompok_toko": 0,
+        "pasar_permanen": 1,
+        "pasar_semi": 0,
+        "pasar_tanpa_bangunan": 0
+      }
+    },
+    "11.2": {
+      "010": {
+        "minimarket": 11,
+        "restoran": 2
+      },
+      "060": {
+        "minimarket": 53,
+        "restoran": 74
+      },
+      "061": {
+        "minimarket": 3,
+        "restoran": 1
+      },
+      "062": {
+        "minimarket": 13,
+        "restoran": 21
+      },
+      "063": {
+        "minimarket": 2,
+        "restoran": 0
+      }
+    },
+    "11.3": {
+      "010": {
+        "hotel": 1,
+        "penginapan": 6
+      },
+      "060": {
+        "hotel": 30,
+        "penginapan": 17
+      },
+      "061": {
+        "hotel": 0,
+        "penginapan": 1
+      },
+      "062": {
+        "hotel": 10,
+        "penginapan": 84
+      },
+      "063": {
+        "hotel": 0,
+        "penginapan": 4
+      }
+    },
+    "11.4": {
+      "010": {
+        "bank_pemerintah": 1,
+        "bank_swasta": 1,
+        "bpr": 1
+      },
+      "060": {
+        "bank_pemerintah": 11,
+        "bank_swasta": 7,
+        "bpr": 2
+      },
+      "061": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 2
+      },
+      "062": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 0
+      },
+      "063": {
+        "bank_pemerintah": 0,
+        "bank_swasta": 0,
+        "bpr": 0
+      }
+    },
+    "11.5": {
+      "010": {
+        "kud": 1,
+        "kopinkra": 0,
+        "kospin": 4,
+        "koperasi_lainnya": 8
+      },
+      "060": {
+        "kud": 0,
+        "kopinkra": 0,
+        "kospin": 6,
+        "koperasi_lainnya": 0
+      },
+      "061": {
+        "kud": 2,
+        "kopinkra": 3,
+        "kospin": 0,
+        "koperasi_lainnya": 5
+      },
+      "062": {
+        "kud": 2,
+        "kopinkra": 2,
+        "kospin": 2,
+        "koperasi_lainnya": 4
+      },
+      "063": {
+        "kud": 0,
+        "kopinkra": 0,
+        "kospin": 1,
+        "koperasi_lainnya": 1
+      }
+    },
+    "lampiran_1": {
+      "010": {
+        "berhasil": 12,
+        "tidak_berhasil": 0
+      },
+      "060": {
+        "berhasil": 16,
+        "tidak_berhasil": 0
+      },
+      "061": {
+        "berhasil": 7,
+        "tidak_berhasil": 0
+      },
+      "062": {
+        "berhasil": 10,
+        "tidak_berhasil": 0
+      },
+      "063": {
+        "berhasil": 4,
+        "tidak_berhasil": 0
+      }
+    }
+  }
+}

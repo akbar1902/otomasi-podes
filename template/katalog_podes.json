@@ -1,0 +1,6886 @@
+{
+  "versi": 1,
+  "wilayah_bawaan": {
+    "kode_kab": "1902",
+    "nama_kab": "Belitung",
+    "nama_kab_lengkap": "Kabupaten Belitung",
+    "nama_kab_en": "Belitung Regency",
+    "kecamatan": [
+      {
+        "kode": "010",
+        "nama": "Membalong"
+      },
+      {
+        "kode": "060",
+        "nama": "Tanjungpandan"
+      },
+      {
+        "kode": "061",
+        "nama": "Badau"
+      },
+      {
+        "kode": "062",
+        "nama": "Sijuk"
+      },
+      {
+        "kode": "063",
+        "nama": "Selat Nasik"
+      }
+    ]
+  },
+  "bab": [
+    {
+      "nomor": 1,
+      "judul_id": "Keterangan Umum Desa",
+      "judul_en": "General Information of the Village",
+      "slot_pembatas": "bab1"
+    },
+    {
+      "nomor": 2,
+      "judul_id": "Perumahan dan Lingkungan",
+      "judul_en": "Settlement and Environment",
+      "slot_pembatas": "bab2"
+    },
+    {
+      "nomor": 3,
+      "judul_id": "Pendidikan dan Kesehatan",
+      "judul_en": "Education and Health",
+      "slot_pembatas": "bab3"
+    },
+    {
+      "nomor": 4,
+      "judul_id": "Angkutan, Komunikasi, dan Informasi",
+      "judul_en": "Transportation, Communication, and Information",
+      "slot_pembatas": "bab4"
+    },
+    {
+      "nomor": 5,
+      "judul_id": "Sarana Ekonomi dan Industri",
+      "judul_en": "Economic and Industry Facilities",
+      "slot_pembatas": "bab5"
+    },
+    {
+      "nomor": 6,
+      "judul_id": "Keuangan dan Aset Desa",
+      "judul_en": "Village Financial and Assets",
+      "slot_pembatas": "bab6"
+    },
+    {
+      "nomor": 7,
+      "judul_id": "Keterangan Pemerintah Desa/Kelurahan",
+      "judul_en": "Village/Subdistrict Government Information",
+      "slot_pembatas": "bab7"
+    },
+    {
+      "nomor": 8,
+      "judul_id": "Bencana Alam dan Gangguan Keamanan",
+      "judul_en": "Natural Disaster and Security Disturbance",
+      "slot_pembatas": "bab8"
+    },
+    {
+      "nomor": 9,
+      "judul_id": "Infrastruktur Pendidikan",
+      "judul_en": "Education Infrastructure",
+      "slot_pembatas": "bab9"
+    },
+    {
+      "nomor": 10,
+      "judul_id": "Infrastruktur Kesehatan",
+      "judul_en": "Health Infrastructure",
+      "slot_pembatas": "bab10"
+    },
+    {
+      "nomor": 11,
+      "judul_id": "Infrastruktur Ekonomi",
+      "judul_en": "Economy Infrastructure",
+      "slot_pembatas": "bab11"
+    }
+  ],
+  "tabel": [
+    {
+      "id": "1.1",
+      "bab": 1,
+      "judul_id": "Banyaknya Wilayah Administrasi Pemerintahan Terendah Menurut Kecamatan dan Klasifikasi Pemerintahan, {tahun}",
+      "judul_en": "Number of the Lowest Governmental Administrative Regions by District and Governmental Classification, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "desa",
+          "nomor": 2,
+          "label_id": "Desa",
+          "label_en": "Village",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kelurahan",
+          "nomor": 3,
+          "label_id": "Kelurahan",
+          "label_en": "Subdistrict",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kelurahan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "upt_spt",
+          "nomor": 4,
+          "label_id": "UPT/SPT",
+          "label_en": "Transmigration Settlement Unit/Entity of Transmigration Settlement",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 86.8,
+          "tipe": "int",
+          "alias_spss": [
+            "upt/spt",
+            "upt"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 5,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "desa",
+            "kelurahan",
+            "upt_spt",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1030d.xml"
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "bab": 1,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Lokasi Desa Terhadap Kawasan Hutan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Village Location to Forest Area, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "dalam_hutan",
+          "nomor": 2,
+          "label_id": "Dalam Hutan",
+          "label_en": "Inside Forest Area",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "di dalam kawasan hutan",
+            "dalam hutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tepi_hutan",
+          "nomor": 3,
+          "label_id": "Tepi/Sekitar Hutan",
+          "label_en": "Edge/Around Forest Area",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "di tepi/sekitar kawasan hutan",
+            "tepi/sekitar hutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "luar_hutan",
+          "nomor": 4,
+          "label_id": "Luar Hutan",
+          "label_en": "Outside Forest Area",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "di luar kawasan hutan",
+            "luar hutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 5,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "dalam_hutan",
+            "tepi_hutan",
+            "luar_hutan",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 108.4,
+          "story_idml": "Stories/Story_u103f6.xml"
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "bab": 1,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Lokasi Desa Terhadap Laut, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Location of Village Toward the Sea, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tepi_laut",
+          "nomor": 2,
+          "label_id": "Tepi Laut",
+          "label_en": "Coastal Area",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada",
+            "tepi laut"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bukan_tepi_laut",
+          "nomor": 3,
+          "label_id": "Bukan Tepi Laut",
+          "label_en": "Non-Coastal Area",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada",
+            "bukan tepi laut"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tepi_laut",
+            "bukan_tepi_laut",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u10502.xml"
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "bab": 1,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Sumber Penghasilan Utama Sebagian Besar Penduduk, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Main Income Source of the Majority of Population, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "pertanian",
+          "nomor": 2,
+          "label_id": "Pertanian",
+          "label_en": "Agriculture",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "pertanian"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "industri",
+          "nomor": 3,
+          "label_id": "Industri",
+          "label_en": "Manufacturing",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "industri"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jasa",
+          "nomor": 4,
+          "label_id": "Jasa",
+          "label_en": "Service",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "jasa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 5,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 73.5,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "pertanian",
+            "industri",
+            "jasa",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 108.4,
+          "story_idml": "Stories/Story_u10575.xml"
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "bab": 1,
+      "judul_id": "Banyaknya Desa/Kelurahan yang Sebagian Besar Penduduknya Bekerja pada Sektor Pertanian Menurut Kecamatan dan Jenis Sub Sektor Utama, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts that the Majority of Population Work in Agricultural Sector By District and Main Type of Sub-Sector, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tanaman_pangan",
+          "nomor": 2,
+          "label_id": "Tanaman Pangan",
+          "label_en": "Food Crops",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "tanaman pangan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanaman_hortikultura",
+          "nomor": 3,
+          "label_id": "Tanaman Hortikultura",
+          "label_en": "Horticul- tura Crops",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "tanaman hortikultura",
+            "hortikultura"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanaman_perkebunan",
+          "nomor": 4,
+          "label_id": "Tanaman Perkebunan",
+          "label_en": "Estate Crops",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "tanaman perkebunan",
+            "perkebunan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "peternakan",
+          "nomor": 5,
+          "label_id": "Peternakan",
+          "label_en": "Livestock",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "peternakan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "perikanan",
+          "nomor": 6,
+          "label_id": "Perikanan",
+          "label_en": "Fishery",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "perikanan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kehutanan",
+          "nomor": 7,
+          "label_id": "Kehutanan",
+          "label_en": "Forestry",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "kehutanan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jasa_pertanian",
+          "nomor": 8,
+          "label_id": "Jasa Pertanian",
+          "label_en": "Agricultural Service",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "jasa pertanian"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 9,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 42.3,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tanaman_pangan",
+            "tanaman_hortikultura",
+            "tanaman_perkebunan",
+            "peternakan",
+            "perikanan",
+            "kehutanan",
+            "jasa_pertanian",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 93.5,
+          "story_idml": "Stories/Story_u106e7.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.1",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Keluarga Pengguna Listrik dan Bukan Pengguna Listrik Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Presence of Family of Electric Consumer and Non Electric Consumer by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Mencakup desa/kelurahan dengan keberadaan keluarga bukan pengguna listrik, baik seluruh maupun sebagian keluarga.",
+      "catatan_en": "Note: 1 Includes villages/subdistricts with families that are non electricity consumers, either all or some of the families.",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "pln",
+          "nomor": 2,
+          "label_id": "PLN",
+          "label_en": "State Electricity Company",
+          "grup_id": "Keluarga Pengguna Listrik",
+          "grup_en": "Electric Consumer Families",
+          "lebar": 97.9,
+          "tipe": "int",
+          "alias_spss": [
+            "penggunalistrikpln",
+            "listrik pln",
+            "pln"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "non_pln",
+          "nomor": 3,
+          "label_id": "Non PLN",
+          "label_en": "Non-State Electricity Company",
+          "grup_id": "Keluarga Pengguna Listrik",
+          "grup_en": "Electric Consumer Families",
+          "lebar": 97.9,
+          "tipe": "int",
+          "alias_spss": [
+            "penggunalistriknonpln",
+            "non pln",
+            "non-pln"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bukan_pengguna",
+          "nomor": 4,
+          "label_id": "Keluarga Bukan Pengguna Listrik 1",
+          "label_en": "Non Electric Consumer Families 1",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 97.9,
+          "tipe": "int",
+          "alias_spss": [
+            "bukanpenggunalistrik",
+            "bukan pengguna listrik"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "pln",
+            "non_pln",
+            "bukan_pengguna"
+          ],
+          "lebar_kolom_kec": 108.4,
+          "story_idml": "Stories/Story_u16a2.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Sumber Penerangan Jalan Utama Desa, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Source of Lighting for the Main Village Road, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "listrik_pemerintah",
+          "nomor": 2,
+          "label_id": "Listrik Pemerintah",
+          "label_en": "Government–Provided Electricity",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 60.9,
+          "tipe": "int",
+          "alias_spss": [
+            "listrik diusahakan oleh pemerintah",
+            "listrik pemerintah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "listrik_non_pemerintah",
+          "nomor": 3,
+          "label_id": "Listrik Non Pemerintah",
+          "label_en": "Non Government–Provided Electricity",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 60.9,
+          "tipe": "int",
+          "alias_spss": [
+            "listrik diusahakan oleh non pemerintah",
+            "listrik diusahan oleh non pemerintah",
+            "listrik non pemerintah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "non_listrik",
+          "nomor": 4,
+          "label_id": "Non Listrik",
+          "label_en": "Non Electricity",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 60.9,
+          "tipe": "int",
+          "alias_spss": [
+            "non listrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Penerangan",
+          "label_en": "No Lighting",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 60.9,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada",
+            "tdk ada penerangan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 60.9,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah desa/kelurahan",
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "listrik_pemerintah",
+            "listrik_non_pemerintah",
+            "non_listrik",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u108cd.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Bahan Bakar untuk Memasak yang Digunakan Sebagian Besar Keluarga, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Type of Cooking Fuel Used by Majority of Families, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "listrik",
+          "nomor": 2,
+          "label_id": "Listrik",
+          "label_en": "Electricity",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "listrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "elpiji_55kg",
+          "nomor": 3,
+          "label_id": "Elpiji 5.5 kg",
+          "label_en": "5.5 kg-LPG",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "elpiji 5,5 kg",
+            "elpiji 5.5 kg"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "elpiji_12kg",
+          "nomor": 4,
+          "label_id": "Elpiji 12 kg",
+          "label_en": "12 kg-LPG",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "elpiji 12 kg"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "elpiji_3kg",
+          "nomor": 5,
+          "label_id": "Elpiji 3 kg",
+          "label_en": "3 kg-LPG",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "elpiji 3 kg"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gas_kota",
+          "nomor": 6,
+          "label_id": "Gas Kota",
+          "label_en": "City Gas",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "gas kota"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "biogas",
+          "nomor": 7,
+          "label_id": "Biogas",
+          "label_en": "Biogas",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "biogas"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "minyak_tanah",
+          "nomor": 8,
+          "label_id": "Minyak Tanah",
+          "label_en": "Kerosone",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "minyak tanah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "briket",
+          "nomor": 9,
+          "label_id": "Briket",
+          "label_en": "Briquettes",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "briket"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "arang",
+          "nomor": 10,
+          "label_id": "Arang",
+          "label_en": "Charcoal",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "arang"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kayu_bakar",
+          "nomor": 11,
+          "label_id": "Kayu Bakar",
+          "label_en": "Firewood",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "kayu bakar"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "lainnya",
+          "nomor": 12,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "lainnya"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 13,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "listrik",
+            "elpiji_55kg",
+            "elpiji_12kg",
+            "elpiji_3kg",
+            "gas_kota",
+            "biogas"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u10941.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "minyak_tanah",
+            "briket",
+            "arang",
+            "kayu_bakar",
+            "lainnya",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u10b29.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Agen/Penjual Bahan Bakar, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Availability of Agent/Seller of Fuel, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "minyak_tanah",
+          "nomor": 2,
+          "label_id": "Minyak Tanah",
+          "label_en": "Kerosone",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 99.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1001a",
+            "r901a",
+            "minyak tanah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "lpg",
+          "nomor": 3,
+          "label_id": "LPG",
+          "label_en": "LPG",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 99.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1001b",
+            "r901b",
+            "lpg"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 4,
+          "label_id": "Tidak Ada",
+          "label_en": "Non Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 99.0,
+          "tipe": "int",
+          "alias_spss": [
+            "agen_bahan_bakar",
+            "tidak ada agen",
+            "tidak ada"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "minyak_tanah",
+            "lpg",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 105.6,
+          "story_idml": "Stories/Story_u10ab5.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Pencemaran Lingkungan Hidup, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Type of Environmental Pollution, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "air",
+          "nomor": 2,
+          "label_id": "Pencemaran Air",
+          "label_en": "Water Pollution",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r508ak2",
+            "r504ak2",
+            "(air)",
+            "pencemaran air"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah",
+          "nomor": 3,
+          "label_id": "Pencemaran Tanah",
+          "label_en": "Soil Pollution",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r508bk2",
+            "r504bk2",
+            "(tanah)",
+            "pencemaran tanah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "udara",
+          "nomor": 4,
+          "label_id": "Pencemaran Udara",
+          "label_en": "Air Pollution",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r508ck2",
+            "r504ck2",
+            "(udara)",
+            "pencemaran udara"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Pencemaran",
+          "label_en": "No Pollution",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "pencemaran",
+            "tidak ada pencemaran"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "air",
+            "tanah",
+            "udara",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u10cac.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.6",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Pencemaran Lingkungan Hidup Menurut Kecamatan dan Sumber Utama Pencemaran, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Environmental Pollution by District and Main Source of Pollution, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "air_rt",
+          "nomor": 2,
+          "label_id": "Rumah Tangga",
+          "label_en": "Domestic",
+          "grup_id": "Sumber Pencemaran Air",
+          "grup_en": "The Source of Water Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "air|rumah tangga",
+            "r508ak3|rumah tangga",
+            "r504ak3|rumah tangga"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "air_pabrik",
+          "nomor": 3,
+          "label_id": "Pabrik/Industri/Usaha",
+          "label_en": "Factory/Industry/Business",
+          "grup_id": "Sumber Pencemaran Air",
+          "grup_en": "The Source of Water Pollution",
+          "lebar": 33.9,
+          "tipe": "int",
+          "alias_spss": [
+            "air|pabrik",
+            "r508ak3|pabrik",
+            "r504ak3|pabrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "air_lainnya",
+          "nomor": 4,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "Sumber Pencemaran Air",
+          "grup_en": "The Source of Water Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "air|lainnya",
+            "r508ak3|lainnya",
+            "r504ak3|lainnya"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah_rt",
+          "nomor": 5,
+          "label_id": "Rumah Tangga",
+          "label_en": "Domestic",
+          "grup_id": "Sumber Pencemaran Tanah",
+          "grup_en": "The Source of Soil Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tanah|rumah tangga",
+            "r508bk3|rumah tangga",
+            "r504bk3|rumah tangga"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah_pabrik",
+          "nomor": 6,
+          "label_id": "Pabrik/Industri/Usaha",
+          "label_en": "Factory/Industry/Business",
+          "grup_id": "Sumber Pencemaran Tanah",
+          "grup_en": "The Source of Soil Pollution",
+          "lebar": 36.3,
+          "tipe": "int",
+          "alias_spss": [
+            "tanah|pabrik",
+            "r508bk3|pabrik",
+            "r504bk3|pabrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah_lainnya",
+          "nomor": 7,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "Sumber Pencemaran Tanah",
+          "grup_en": "The Source of Soil Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tanah|lainnya",
+            "r508bk3|lainnya",
+            "r504bk3|lainnya"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "udara_rt",
+          "nomor": 8,
+          "label_id": "Rumah Tangga",
+          "label_en": "Domestic",
+          "grup_id": "Sumber Pencemaran Udara",
+          "grup_en": "The Source of Air Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "udara|rumah tangga",
+            "r508ck3|rumah tangga",
+            "r504ck3|rumah tangga"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "udara_pabrik",
+          "nomor": 9,
+          "label_id": "Pabrik/Industri/Usaha",
+          "label_en": "Factory/Industry/Business",
+          "grup_id": "Sumber Pencemaran Udara",
+          "grup_en": "The Source of Air Pollution",
+          "lebar": 36.3,
+          "tipe": "int",
+          "alias_spss": [
+            "udara|pabrik",
+            "r508ck3|pabrik",
+            "r504ck3|pabrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "udara_lainnya",
+          "nomor": 10,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "Sumber Pencemaran Udara",
+          "grup_en": "The Source of Air Pollution",
+          "lebar": 34.0,
+          "tipe": "int",
+          "alias_spss": [
+            "udara|lainnya",
+            "r508ck3|lainnya",
+            "r504ck3|lainnya"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "air_rt",
+            "air_pabrik",
+            "air_lainnya",
+            "tanah_rt",
+            "tanah_pabrik",
+            "tanah_lainnya",
+            "udara_rt",
+            "udara_pabrik",
+            "udara_lainnya"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u10d20.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Kegiatan Pengelolaan dan Pelestarian Lingkungan, {tahun}",
+      "judul_en": "Number Villages/Subdistricts by District and the Existence of Environmental Management and Conservation Activities, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "pohon_ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Penanaman/Pemeliharaan Pohon dan Mangrove",
+          "grup_en": "Planting/Maintenance of Trees and Mangroves",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "penanaman|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pohon_tidak",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Penanaman/Pemeliharaan Pohon dan Mangrove",
+          "grup_en": "Planting/Maintenance of Trees and Mangroves",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "penanaman|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sampah_ada",
+          "nomor": 4,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Pengolahan/Daur Ulang Sampah/Limbah",
+          "grup_en": "Waste Processing/Recycling",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "pengolahansampah|ada",
+            "sampah|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sampah_tidak",
+          "nomor": 5,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Pengolahan/Daur Ulang Sampah/Limbah",
+          "grup_en": "Waste Processing/Recycling",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "pengolahansampah|tidak",
+            "sampah|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pupuk_ada",
+          "nomor": 6,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Penggalakan Penggunaan Pupuk Organik",
+          "grup_en": "Promoting the Use of Organic Fertilizers",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "penggunaanpupuk|ada",
+            "pupuk|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pupuk_tidak",
+          "nomor": 7,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Penggalakan Penggunaan Pupuk Organik",
+          "grup_en": "Promoting the Use of Organic Fertilizers",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "penggunaanpupuk|tidak",
+            "pupuk|tidak"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "pohon_ada",
+            "pohon_tidak",
+            "sampah_ada",
+            "sampah_tidak",
+            "pupuk_ada",
+            "pupuk_tidak"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u10e9b.xml"
+        }
+      ]
+    },
+    {
+      "id": "2.8",
+      "bab": 2,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Kegiatan Adaptasi dan Mitigasi Perubahan Iklim, {tahun}",
+      "judul_en": "Number Villages/Subdistricts by District and the Existence of Climate Change Adaptation and Mitigation Activities, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "biopori_ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Pembuatan Lubang Biopori",
+          "grup_en": "Making Biopore Holes",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "biopori|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "biopori_tidak",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Pembuatan Lubang Biopori",
+          "grup_en": "Making Biopore Holes",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "biopori|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "energi_ada",
+          "nomor": 4,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Pemanfaatan Energi Baru Terbarukan",
+          "grup_en": "Utilisation of New and Renewable Energy",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "energiterbarukan|ada",
+            "energi|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "energi_tidak",
+          "nomor": 5,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Pemanfaatan Energi Baru Terbarukan",
+          "grup_en": "Utilisation of New and Renewable Energy",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "energiterbarukan|tidak",
+            "energi|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanam_ada",
+          "nomor": 6,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Penerapan Pola Tanam",
+          "grup_en": "Implementation of Cropping Patterns",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "polatanam|ada",
+            "pola tanam|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanam_tidak",
+          "nomor": 7,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Penerapan Pola Tanam",
+          "grup_en": "Implementation of Cropping Patterns",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "polatanam|tidak",
+            "pola tanam|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hujan_ada",
+          "nomor": 8,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Penampungan/Pemanenan Air Hujan",
+          "grup_en": "Rainwater Harvesting/Collection",
+          "lebar": 75.8,
+          "tipe": "int",
+          "alias_spss": [
+            "penampunganair|ada",
+            "air hujan|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hujan_tidak",
+          "nomor": 9,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Penampungan/Pemanenan Air Hujan",
+          "grup_en": "Rainwater Harvesting/Collection",
+          "lebar": 75.8,
+          "tipe": "int",
+          "alias_spss": [
+            "penampunganair|tidak",
+            "air hujan|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "terasering_ada",
+          "nomor": 10,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "Pembuatan/Pemeliharaan Terasering",
+          "grup_en": "Construction/Maintenance of Terraces",
+          "lebar": 75.8,
+          "tipe": "int",
+          "alias_spss": [
+            "terasering|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "terasering_tidak",
+          "nomor": 11,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "Pembuatan/Pemeliharaan Terasering",
+          "grup_en": "Construction/Maintenance of Terraces",
+          "lebar": 75.8,
+          "tipe": "int",
+          "alias_spss": [
+            "terasering|tidak"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "biopori_ada",
+            "biopori_tidak",
+            "energi_ada",
+            "energi_tidak",
+            "tanam_ada",
+            "tanam_tidak"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u168c6.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "hujan_ada",
+            "hujan_tidak",
+            "terasering_ada",
+            "terasering_tidak"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16998.xml"
+        }
+      ]
+    },
+    {
+      "id": "3.1",
+      "bab": 3,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Sarana Pendidikan Menurut Kecamatan dan Jenis Sarana Pendidikan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Availability Educational Facilities by District and Type of Educational Facilities, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tk_ra",
+          "nomor": 2,
+          "label_id": "TK/RA/BA",
+          "label_en": "Kindergarten",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "tkra1",
+            "tk/ra"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sd_mi",
+          "nomor": 3,
+          "label_id": "SD/MI",
+          "label_en": "Elementary School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "sdmi1",
+            "sd/mi"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smp_mts",
+          "nomor": 4,
+          "label_id": "SMP/MTS",
+          "label_en": "Junior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "smpmts1",
+            "smp/mts"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sma_ma",
+          "nomor": 5,
+          "label_id": "SMA/MA",
+          "label_en": "Senior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "smama1",
+            "sma/ma"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smk",
+          "nomor": 6,
+          "label_id": "SMK",
+          "label_en": "Vocational High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "smk1",
+            "smk"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "akademi_pt",
+          "nomor": 7,
+          "label_id": "Akademi/ Perguruan Tinggi",
+          "label_en": "Academy/ University",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 49.1,
+          "tipe": "int",
+          "alias_spss": [
+            "akademi1",
+            "akademi"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tk_ra",
+            "sd_mi",
+            "smp_mts",
+            "sma_ma",
+            "smk",
+            "akademi_pt"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11000.xml"
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "bab": 3,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Sarana Kesehatan Menurut Kecamatan dan Jenis Sarana Kesehatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with by Availability of Health Facilities by District and Type of Health Facilities, {tahun}",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Puskesmas mencakup puskesmas dengan rawat inap dan puskesmas tanpa rawat inap.",
+      "catatan_en": "Note: 1 Community health center includes community health center with inpatient care and without inpatient care .",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "rs",
+          "nomor": 2,
+          "label_id": "Rumah Sakit",
+          "label_en": "Hospital",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "rs",
+            "rumah sakit"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "klinik_utama",
+          "nomor": 3,
+          "label_id": "Klinik Utama",
+          "label_en": "Principal Clinic",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "klinikutama",
+            "klinik utama"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "balai_kesehatan",
+          "nomor": 4,
+          "label_id": "Balai Kesehatan",
+          "label_en": "Health Center",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "balaikesehatan",
+            "balai kesehatan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "puskesmas",
+          "nomor": 5,
+          "label_id": "Puskesmas 1",
+          "label_en": "Community Health Center 1",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "puskesmas"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pustu",
+          "nomor": 6,
+          "label_id": "Puskesmas Pembantu",
+          "label_en": "Auxiliary Health Centers",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "pustu",
+            "puskesmas pembantu"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "klinik_pratama",
+          "nomor": 7,
+          "label_id": "Klinik Pratama",
+          "label_en": "Primary Clinic",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "klinikpratama",
+            "klinik pratama"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "praktik_dokter",
+          "nomor": 8,
+          "label_id": "Praktik Mandiri Dokter",
+          "label_en": "Independent Physician Practice",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "praktikdokter",
+            "praktik dokter",
+            "praktik mandiri dokter"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "praktik_bidan",
+          "nomor": 9,
+          "label_id": "Praktik Mandiri Bidan",
+          "label_en": "Independent Midwife Practice",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "praktikbidan",
+            "praktik bidan",
+            "praktik mandiri bidan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "poskesdes",
+          "nomor": 10,
+          "label_id": "Poskesdes",
+          "label_en": "Village Health Post",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "poskesdes"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "polindes",
+          "nomor": 11,
+          "label_id": "Polindes",
+          "label_en": "Village Maternity Post",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "polindes"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "apotek",
+          "nomor": 12,
+          "label_id": "Apotek",
+          "label_en": "Pharmacy",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "apotek"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "toko_obat",
+          "nomor": 13,
+          "label_id": "Toko Khusus Obat/Jamu",
+          "label_en": "Traditional Drugs Store",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.4,
+          "tipe": "int",
+          "alias_spss": [
+            "tokoobat",
+            "toko obat",
+            "toko khusus obat"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "rs",
+            "klinik_utama",
+            "balai_kesehatan",
+            "puskesmas",
+            "pustu",
+            "klinik_pratama"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u11073.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "praktik_dokter",
+            "praktik_bidan",
+            "poskesdes",
+            "polindes",
+            "apotek",
+            "toko_obat"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u111e0.xml"
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "bab": 3,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kegiatan Posyandu dan Posbindu Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Integrated Health Post and Integrated Development Post Activities by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "posyandu_1bln",
+          "nomor": 2,
+          "label_id": "Setiap Sebulan Sekali",
+          "label_en": "Once in a Month",
+          "grup_id": "Kegiatan Posyandu",
+          "grup_en": "The Activity of Integrated Health Post",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "posyandu1",
+            "sebulan sekali"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "posyandu_2bln",
+          "nomor": 3,
+          "label_id": "Setiap 2 Bulan/Lebih",
+          "label_en": "Once in at Least Two Months",
+          "grup_id": "Kegiatan Posyandu",
+          "grup_en": "The Activity of Integrated Health Post",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "posyandu2",
+            "2 bulan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "posbindu",
+          "nomor": 4,
+          "label_id": "Pos Pembinaan Terpadu (Posbindu)",
+          "label_en": "Integrated Guidance Post",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "posbindu"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "posyandu_1bln",
+            "posyandu_2bln",
+            "posbindu"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u112d5.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Prasarana Transportasi, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Type of Transportation Infrastructure, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "darat",
+          "nomor": 2,
+          "label_id": "Darat",
+          "label_en": "Land",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "darat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "air",
+          "nomor": 3,
+          "label_id": "Air",
+          "label_en": "Water",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "air"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "darat_air",
+          "nomor": 4,
+          "label_id": "Darat dan Air",
+          "label_en": "Land and Water",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "darat dan air"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "udara",
+          "nomor": 5,
+          "label_id": "Udara",
+          "label_en": "Air",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "udara"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "darat",
+            "air",
+            "darat_air",
+            "udara",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11495.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Ketersediaan Angkutan Umum, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Availability of Public Transportation, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tetap_dan_tanpa",
+          "nomor": 2,
+          "label_id": "Ada, dengan Trayek Tetap dan Tanpa Trayek Tetap",
+          "label_en": "Available with Fixed Routes and without Fixed Routes",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.5,
+          "tipe": "int",
+          "alias_spss": [
+            "trayek tetap tanpa trayek",
+            "dengan trayek tetap dan tanpa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "trayek_tetap",
+          "nomor": 3,
+          "label_id": "Ada, dengan Trayek Tetap",
+          "label_en": "Available with Fixed Routes",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.5,
+          "tipe": "int",
+          "alias_spss": [
+            "trayek tetap"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanpa_trayek",
+          "nomor": 4,
+          "label_id": "Ada, tanpa Trayek Tetap",
+          "label_en": "Available without Fixed Routes",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.5,
+          "tipe": "int",
+          "alias_spss": [
+            "tanpa trayek"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Angkutan Umum",
+          "label_en": "Not Available Public Transportation",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.5,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada angkot",
+            "tidak ada angkutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.5,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah desa/kelurahan",
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tetap_dan_tanpa",
+            "trayek_tetap",
+            "tanpa_trayek",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u11509.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Ketersediaan Angkutan Online , {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Availability of Online Transportation, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1b40c.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan yang Menggunakan Prasarana Transportasi Darat atau Darat dan Air Menurut Kecamatan dan Jenis Permukaan Jalan Darat Terluas, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts Used Land or Land and Water Transportation Infrastructure by District and Type of the Widest Road Surface, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "aspal_beton",
+          "nomor": 2,
+          "label_id": "Aspal/Beton",
+          "label_en": "Asphalt/Concrete",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "aspal/beton",
+            "aspal"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "diperkeras",
+          "nomor": 3,
+          "label_id": "Diperkeras (Kerikil, Batu, dll)",
+          "label_en": "Pebble",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "diperkeras"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah",
+          "nomor": 4,
+          "label_id": "Tanah",
+          "label_en": "Land",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tanah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "lainnya",
+          "nomor": 5,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "lainnya"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "aspal_beton",
+            "diperkeras",
+            "tanah",
+            "lainnya",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11691.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Base Transceiver Station (BTS), {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Existence of Base Transceiver Station (BTS), {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Exist",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Exist",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak",
+            "tidak ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.8,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 94.2,
+          "story_idml": "Stories/Story_u11704.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Kekuatan Sinyal Telepon Seluler, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Strenght of Cellular Phone Signal, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "sangat_kuat",
+          "nomor": 2,
+          "label_id": "Sangat Kuat",
+          "label_en": "Very Strong",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "sangat kuat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kuat",
+          "nomor": 3,
+          "label_id": "Kuat",
+          "label_en": "Strong",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "sinyal kuat",
+            "kuat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "lemah",
+          "nomor": 4,
+          "label_id": "Lemah",
+          "label_en": "Weak",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "lemah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Sinyal",
+          "label_en": "No Signal",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada sinyal"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "sangat_kuat",
+            "kuat",
+            "lemah",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1187a.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.7",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Kekuatan Sinyal Internet Telepon Seluler, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Strenght of Cellphone Internet Signal, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "sinyal_5g_4g",
+          "nomor": 2,
+          "label_id": "5G/4G/LTE",
+          "label_en": "5G/4G/LTE",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "5g/4g/lte"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sinyal_3g",
+          "nomor": 3,
+          "label_id": "3G/H/H+/ EVDO",
+          "label_en": "3G/H/H+/ EVDO",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "3g/h/h+"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sinyal_25g",
+          "nomor": 4,
+          "label_id": "2,5G/E/GPRS",
+          "label_en": "2,5G/E/GPRS",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "2,5g/e/gprs",
+            "2.5g"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Sinyal Internet",
+          "label_en": "No Internet Signal",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada sinyal"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 6,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "sinyal_5g_4g",
+            "sinyal_3g",
+            "sinyal_25g",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11a15.xml"
+        }
+      ]
+    },
+    {
+      "id": "4.8",
+      "bab": 4,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Layanan Pos dan Ekspedisi Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Existence of Postal and Expedition Services by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kantor_pos",
+          "nomor": 2,
+          "label_id": "Kantor Pos/Pos Pembantu/Rumah Pos",
+          "label_en": "Post Office/Subsidiary of Post Office",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "kantorpos",
+            "kantor pos"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pos_keliling",
+          "nomor": 3,
+          "label_id": "Pos Keliling",
+          "label_en": "Mobile Postal Service",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "pos keliling",
+            "r905b",
+            "r805b"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jasa_ekspedisi",
+          "nomor": 4,
+          "label_id": "Perusahaan Jasa Ekspedisi Swasta",
+          "label_en": "Private Expedition Service Company",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jasaekspedisi",
+            "ekspedisi"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kantor_pos",
+            "pos_keliling",
+            "jasa_ekspedisi"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u17dc8.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Minimarket, Restoran, dan Sarana Akomodasi Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Availability of Minimarkets, Restaurants, and Accommodation Facilities by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "minimarket",
+          "nomor": 2,
+          "label_id": "Minimarket/Swalayan/Supermarket",
+          "label_en": "Minimarket/Swalayan/Supermarket",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "minimarket"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "restoran",
+          "nomor": 3,
+          "label_id": "Restoran/Rumah Makan",
+          "label_en": "Restaurant/Food Stall",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "restoran"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hotel",
+          "nomor": 4,
+          "label_id": "Hotel",
+          "label_en": "Hotel",
+          "grup_id": "Sarana Akomodasi",
+          "grup_en": "Accomodation Facility",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "hotel"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "penginapan",
+          "nomor": 5,
+          "label_id": "Penginapan",
+          "label_en": "Lodging",
+          "grup_id": "Sarana Akomodasi",
+          "grup_en": "Accomodation Facility",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "penginapan"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "minimarket",
+            "restoran",
+            "hotel",
+            "penginapan"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16ae1.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Kelompok Pertokoan dan Pasar, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Availability of Shopping Complexs and Markets, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kelompok_toko",
+          "nomor": 2,
+          "label_id": "Kelompok Pertokoan",
+          "label_en": "Shopping Complex",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.7,
+          "tipe": "int",
+          "alias_spss": [
+            "kelompoktoko",
+            "kelompok pertokoan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_permanen",
+          "nomor": 3,
+          "label_id": "Pasar dengan Bangunan Permanen",
+          "label_en": "Market in Permanent Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.7,
+          "tipe": "int",
+          "alias_spss": [
+            "pasarpermanen",
+            "bangunan permanen"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_semi",
+          "nomor": 4,
+          "label_id": "Pasar dengan Bangunan Semi Permanen",
+          "label_en": "Market in Semi Permanent Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.7,
+          "tipe": "int",
+          "alias_spss": [
+            "pasarsemi",
+            "semi permanen"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_tanpa_bangunan",
+          "nomor": 5,
+          "label_id": "Pasar tanpa Bangunan",
+          "label_en": "Market without Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.7,
+          "tipe": "int",
+          "alias_spss": [
+            "pasartanpabangunan",
+            "tanpa bangunan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 6,
+          "label_id": "Tidak ada Kelompok Pertokoan dan Pasar",
+          "label_en": "No Shopping Complex and Market",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.7,
+          "tipe": "int",
+          "alias_spss": [
+            "nopsrtoko",
+            "tidak ada kelompok"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kelompok_toko",
+            "pasar_permanen",
+            "pasar_semi",
+            "pasar_tanpa_bangunan",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16bf2.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Bank, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Availability of Bank, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "bank_pemerintah",
+          "nomor": 2,
+          "label_id": "Bank Umum Pemerintahan",
+          "label_en": "Government Bank",
+          "grup_id": "Jenis Bank",
+          "grup_en": "The Type of Bank",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "bankpemerintah",
+            "bank umum pemerintah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bank_swasta",
+          "nomor": 3,
+          "label_id": "Bank Umum Swasta",
+          "label_en": "Private Bank",
+          "grup_id": "Jenis Bank",
+          "grup_en": "The Type of Bank",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "bankswasta",
+            "bank umum swasta"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bpr",
+          "nomor": 4,
+          "label_id": "Bank Perekonomian Rakyat (BPR)",
+          "label_en": "Rural Bank",
+          "grup_id": "Jenis Bank",
+          "grup_en": "The Type of Bank",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "bpr",
+            "bank perkreditan",
+            "bank perekonomian"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 5,
+          "label_id": "Tidak Ada Bank",
+          "label_en": "No Bank",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "nobank",
+            "tidak ada bank"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "bank_pemerintah",
+            "bank_swasta",
+            "bpr",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11d7a.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Koperasi Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Availability of Cooperatives by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kud",
+          "nomor": 2,
+          "label_id": "Koperasi Unit Desa",
+          "label_en": "Village Cooperative Unit",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kud",
+            "koperasi unit desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kopinkra",
+          "nomor": 3,
+          "label_id": "Koperasi Industri Kecil dan Kerajinan Rakyat",
+          "label_en": "Cooperative of Small-Scale Industries and Handicrafts",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "konpikra",
+            "kopinkra",
+            "industri kecil"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kospin",
+          "nomor": 4,
+          "label_id": "Koperasi Simpan Pinjam",
+          "label_en": "Savings and Loan Cooperative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kospin",
+            "simpan pinjam"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "koperasi_lainnya",
+          "nomor": 5,
+          "label_id": "Koperasi Lainnya",
+          "label_en": "Other Cooperative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "koperasi_lainnya",
+            "koperasi lainnya"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kud",
+            "kopinkra",
+            "kospin",
+            "koperasi_lainnya"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11af2.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Fasilitas Perkreditan Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Availability of Credit Facilities by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kur",
+          "nomor": 2,
+          "label_id": "Kredit Usaha Rakyat (KUR)",
+          "label_en": "People’s Business Credit",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1006a",
+            "r904a",
+            "kur",
+            "kredit usaha rakyat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kkpe",
+          "nomor": 3,
+          "label_id": "Kredit Ketahanan Pangan dan Energi (KKP-E)",
+          "label_en": "Food and Energy Security Credit",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1006b",
+            "r904b",
+            "kkp-e",
+            "ketahanan pangan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kuk",
+          "nomor": 4,
+          "label_id": "Kredit Usaha Kecil (KUK)",
+          "label_en": "Small Business Credit",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1006c",
+            "r904c",
+            "kuk",
+            "kredit usaha kecil"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kube",
+          "nomor": 5,
+          "label_id": "Kelompok Usaha Bersama (KUBE)",
+          "label_en": "Joint Business Group (KUBE)",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1006d",
+            "r904d",
+            "kube",
+            "kelompok usaha bersama"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kur",
+            "kkpe",
+            "kuk",
+            "kube"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11a96.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.6",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Industri Mikro dan Kecil dan Sentra Industri Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Availability of Micro and Small Industries and Industrial Centers by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "imk",
+          "nomor": 2,
+          "label_id": "Industri Mikro dan Kecil",
+          "label_en": "Micro and Small Industries",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "industri_mikrokecil",
+            "industri mikro"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sentra_industri",
+          "nomor": 3,
+          "label_id": "Sentra Industri",
+          "label_en": "Industrial Centers",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "sentra_industri",
+            "sentra industri"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "imk",
+            "sentra_industri"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u11dbf.xml"
+        }
+      ]
+    },
+    {
+      "id": "5.7",
+      "bab": 5,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Produk Barang Unggulan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Availability of Leading Products, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16cbd.xml"
+        }
+      ]
+    },
+    {
+      "id": "6.1",
+      "bab": 6,
+      "judul_id": "Banyaknya Desa Menurut Kecamatan dan Keberadaan Sistem Informasi Desa, {tahun}",
+      "judul_en": "Number of Villages by District and Availability of Village Information System, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": true,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada_diperbaharui",
+          "nomor": 2,
+          "label_id": "Ada, Diperbaharui",
+          "label_en": "Available, Update",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada, diperbaharui"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "ada_tidak_diperbaharui",
+          "nomor": 3,
+          "label_id": "Ada, Tidak Diperbaharui",
+          "label_en": "Available, Not Update",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada, tidak diperbaharui"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 4,
+          "label_id": "Tidak Ada",
+          "label_en": "None",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada_diperbaharui",
+            "ada_tidak_diperbaharui",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12003.xml"
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "bab": 6,
+      "judul_id": "Banyaknya Desa Menurut Kecamatan dan Keberadaan Sistem Keuangan Desa, {tahun}",
+      "judul_en": "Number of Villages by District and Village Financial System, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": true,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada_diperbaharui",
+          "nomor": 2,
+          "label_id": "Ada, Diperbaharui",
+          "label_en": "Available, Update",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada, diperbaharui"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "ada_tidak_diperbaharui",
+          "nomor": 3,
+          "label_id": "Ada, Tidak Diperbaharui",
+          "label_en": "Available, Not Update",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada, tidak diperbaharui"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 4,
+          "label_id": "Tidak Ada",
+          "label_en": "None",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada_diperbaharui",
+            "ada_tidak_diperbaharui",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u121a1.xml"
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "bab": 6,
+      "judul_id": "Banyaknya Desa dengan Kepemilikan Badan Usaha dan Aset Desa Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages with the Ownership of Enterprise and Village Assets by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": true,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "bumdes",
+          "nomor": 2,
+          "label_id": "Badan Usaha Milik Desa (BUMDes)",
+          "label_en": "Village-Owned Enterprise (BUMDes)",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "bumdes",
+            "badan usaha milik desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanah_kas",
+          "nomor": 3,
+          "label_id": "Tanah Kas Desa/Ulayat",
+          "label_en": "Village’s Communal Land",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202b",
+            "r1102b",
+            "tanah kas"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tambatan_perahu",
+          "nomor": 4,
+          "label_id": "Tambatan Perahu",
+          "label_en": "Mooring",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202c",
+            "r1102c",
+            "tambatan perahu"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_desa",
+          "nomor": 5,
+          "label_id": "Pasar Desa",
+          "label_en": "Village’s Market",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202d",
+            "r1102d",
+            "pasar desa",
+            "pasar (pasar"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bangunan_desa",
+          "nomor": 6,
+          "label_id": "Bangunan Milik Desa",
+          "label_en": "Village’s Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202e",
+            "r1102e",
+            "bangunan milik desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hutan_desa",
+          "nomor": 7,
+          "label_id": "Hutan Milik Desa",
+          "label_en": "Village's Forest",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202f",
+            "r1102f",
+            "hutan milik desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "mata_air",
+          "nomor": 8,
+          "label_id": "Mata Air Milik Desa",
+          "label_en": "Village’s Springs",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202g",
+            "r1102g",
+            "mata air"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tempat_wisata",
+          "nomor": 9,
+          "label_id": "Tempat Wisata/ Pemandian Umum",
+          "label_en": "Tourist Place/Public Bath",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202h",
+            "r1102h",
+            "tempat wisata"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "aset_lainnya",
+          "nomor": 10,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1202i",
+            "r1102i",
+            "aset desa lainnya",
+            "lainnya"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "bumdes",
+            "tanah_kas",
+            "tambatan_perahu",
+            "pasar_desa",
+            "bangunan_desa"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12258.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "hutan_desa",
+            "mata_air",
+            "tempat_wisata",
+            "aset_lainnya"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12311.xml"
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "bab": 6,
+      "judul_id": "Banyaknya Desa Menurut Kecamatan dan Keberadaan Peraturan Desa Tahun {tahun}",
+      "judul_en": "Number of Villages by District and Availability of Village Regulation for {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": true,
+      "tahun_offset": -1,
+      "kolom": [
+        {
+          "kunci": "ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Available",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1245f.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.1",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Aparat Pemerintah Desa/Kelurahan Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Existence of the Village/Subdistrict Government by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kades",
+          "nomor": 2,
+          "label_id": "Kepala Desa/Lurah",
+          "label_en": "Head of Village/Subdistrict",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401ak2",
+            "r1201ak2",
+            "kepala desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sekdes",
+          "nomor": 3,
+          "label_id": "Sekretaris Desa/Kelurahan",
+          "label_en": "Secretary of Village/Subdistrict",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401bk2",
+            "r1201bk2",
+            "sekretaris desa"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pelaksana_kewilayahan",
+          "nomor": 4,
+          "label_id": "Pelaksana Kewilayahan",
+          "label_en": "Regional Officer",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "pelaksana_kewilayahan",
+            "pelaksana kewilayahan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pelaksana_teknis",
+          "nomor": 5,
+          "label_id": "Pelaksana Teknis",
+          "label_en": "Technical Officer",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "pelaksana_teknis",
+            "pelaksana teknis"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kades",
+            "sekdes",
+            "pelaksana_kewilayahan",
+            "pelaksana_teknis"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u126ba.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.2",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kepala Desa/Lurah dan/atau Sekretaris Desa/Kelurahan Menurut Kecamatan dan Jenis Kelamin, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Presence of Village/Subdistrict Head and Village/Subdistrict Secretary by District and Sex, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kades_l",
+          "nomor": 2,
+          "label_id": "Laki-laki",
+          "label_en": "Male",
+          "grup_id": "Kepala Desa/Lurah",
+          "grup_en": "Head of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401ak4|laki-laki",
+            "r1201ak4|laki-laki",
+            "kepala desa|laki-laki"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kades_p",
+          "nomor": 3,
+          "label_id": "Perempuan",
+          "label_en": "Female",
+          "grup_id": "Kepala Desa/Lurah",
+          "grup_en": "Head of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401ak4|perempuan",
+            "r1201ak4|perempuan",
+            "kepala desa|perempuan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kades_jml",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Kepala Desa/Lurah",
+          "grup_en": "Head of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401ak4|jumlah",
+            "r1201ak4|jumlah",
+            "kepala desa|jumlah"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "sekdes_l",
+          "nomor": 5,
+          "label_id": "Laki-laki",
+          "label_en": "Male",
+          "grup_id": "Sekretaris Desa/Kelurahan",
+          "grup_en": "Secretary of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401bk4|laki-laki",
+            "r1201bk4|laki-laki",
+            "sekretaris|laki-laki"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sekdes_p",
+          "nomor": 6,
+          "label_id": "Perempuan",
+          "label_en": "Female",
+          "grup_id": "Sekretaris Desa/Kelurahan",
+          "grup_en": "Secretary of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401bk4|perempuan",
+            "r1201bk4|perempuan",
+            "sekretaris|perempuan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sekdes_jml",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Sekretaris Desa/Kelurahan",
+          "grup_en": "Secretary of Village/Subdistrict",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r1401bk4|jumlah",
+            "r1201bk4|jumlah",
+            "sekretaris|jumlah"
+          ],
+          "hitung": "jumlah_grup"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kades_l",
+            "kades_p",
+            "kades_jml",
+            "sekdes_l",
+            "sekdes_p",
+            "sekdes_jml"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12772.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.3",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kepala Desa/Lurah Menurut Kecamatan dan Kelompok Umur, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Presence of Village/Subdistrict Head by District and Age Group, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "u_le24",
+          "nomor": 2,
+          "label_id": "≤ 24",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "0-24",
+            "≤ 24",
+            "<= 24"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_25_34",
+          "nomor": 3,
+          "label_id": "25 – 34",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "25-34",
+            "25 – 34"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_35_44",
+          "nomor": 4,
+          "label_id": "35 – 44",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "35-44",
+            "35 – 44"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_45_54",
+          "nomor": 5,
+          "label_id": "45 – 54",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "45-54",
+            "45 – 54"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_55p",
+          "nomor": 6,
+          "label_id": "55+",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "55+"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "u_le24",
+            "u_25_34",
+            "u_35_44",
+            "u_45_54",
+            "u_55p",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12b5e.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.4",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Sekretaris Desa/Kelurahan Menurut Kecamatan dan Kelompok Umur, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Presence of Village/Subdistrict Secretary by District and Age Group, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "u_le24",
+          "nomor": 2,
+          "label_id": "≤ 24",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "0-24",
+            "≤ 24",
+            "<= 24"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_25_34",
+          "nomor": 3,
+          "label_id": "25 – 34",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "25-34",
+            "25 – 34"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_35_44",
+          "nomor": 4,
+          "label_id": "35 – 44",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "35-44",
+            "35 – 44"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_45_54",
+          "nomor": 5,
+          "label_id": "45 – 54",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "45-54",
+            "45 – 54"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "u_55p",
+          "nomor": 6,
+          "label_id": "55+",
+          "label_en": "",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "55+"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "u_le24",
+            "u_25_34",
+            "u_35_44",
+            "u_45_54",
+            "u_55p",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12c4c.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.5",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kepala Desa/Lurah Menurut Kecamatan dan Tingkat Pendidikan Tertinggi yang Ditamatkan oleh Kepala Desa/Lurah, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Presence of Village/Subdistrict Head by District and Education Attainment of the Village/Subdistric Head, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tidak_sekolah",
+          "nomor": 2,
+          "label_id": "Tidak Pernah Sekolah",
+          "label_en": "Never Attended School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak pernah sekolah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_tamat_sd",
+          "nomor": 3,
+          "label_id": "Tidak Tamat SD",
+          "label_en": "Not Completed Elementary School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak tamat sd"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sd",
+          "nomor": 4,
+          "label_id": "SD dan Sederajat",
+          "label_en": "Elementary School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tamat sd",
+            "sd dan sederajat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smp",
+          "nomor": 5,
+          "label_id": "SMP dan Sederajat",
+          "label_en": "Junior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "smp/sederajat",
+            "smp dan sederajat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sma",
+          "nomor": 6,
+          "label_id": "SMU dan Sederajat",
+          "label_en": "Senior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "smu/sederajat",
+            "smu dan sederajat",
+            "sma"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "d3",
+          "nomor": 7,
+          "label_id": "Akademi/Diploma III",
+          "label_en": "Academy/ Diploma III",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "akademi/diii",
+            "akademi/diploma iii"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s1",
+          "nomor": 8,
+          "label_id": "Diploma IV/S1",
+          "label_en": "Diploma IV/Bachelor's Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "diploma iv/s1"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s2",
+          "nomor": 9,
+          "label_id": "S2",
+          "label_en": "Master's Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "s2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s3",
+          "nomor": 10,
+          "label_id": "S3",
+          "label_en": "Doctoral Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "s3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 11,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tidak_sekolah",
+            "tidak_tamat_sd",
+            "sd",
+            "smp",
+            "sma"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12d64.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "d3",
+            "s1",
+            "s2",
+            "s3",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12e56.xml"
+        }
+      ]
+    },
+    {
+      "id": "7.6",
+      "bab": 7,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Sekretaris Desa/Lurah Menurut Kecamatan dan Tingkat Pendidikan Tertinggi yang Ditamatkan oleh Sekretaris Desa/Lurah, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with the Presence of Village/Subdistrict Secretary by District and Education Attainment of the Village/Subdistrict Secretary, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tidak_sekolah",
+          "nomor": 2,
+          "label_id": "Tidak Pernah Sekolah",
+          "label_en": "Never Attended School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak pernah sekolah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_tamat_sd",
+          "nomor": 3,
+          "label_id": "Tidak Tamat SD",
+          "label_en": "Not Completed Elementary School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak tamat sd"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sd",
+          "nomor": 4,
+          "label_id": "SD dan Sederajat",
+          "label_en": "Elementary School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "tamat sd",
+            "sd dan sederajat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smp",
+          "nomor": 5,
+          "label_id": "SMP dan Sederajat",
+          "label_en": "Junior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "smp/sederajat",
+            "smp dan sederajat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sma",
+          "nomor": 6,
+          "label_id": "SMU dan Sederajat",
+          "label_en": "Senior High School",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "smu/sederajat",
+            "smu dan sederajat",
+            "sma"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "d3",
+          "nomor": 7,
+          "label_id": "Akademi/Diploma III",
+          "label_en": "Academy/ Diploma III",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "akademi/diii",
+            "akademi/diploma iii"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s1",
+          "nomor": 8,
+          "label_id": "Diploma IV/S1",
+          "label_en": "Diploma IV/Bachelor's Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "diploma iv/s1"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s2",
+          "nomor": 9,
+          "label_id": "S2",
+          "label_en": "Master's Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "s2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "s3",
+          "nomor": 10,
+          "label_id": "S3",
+          "label_en": "Doctoral Degree",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "s3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 11,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tidak_sekolah",
+            "tidak_tamat_sd",
+            "sd",
+            "smp",
+            "sma"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u12ee0.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "d3",
+            "s1",
+            "s2",
+            "s3",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13049.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.1",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Upaya Antisipasi/Mitigasi Bencana Alam, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Type of Effort in Anticipation/Mitigation of Natural Disaster, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "peringatan_bencana",
+          "nomor": 2,
+          "label_id": "Sistem Peringatan Dini Bencana Alam",
+          "label_en": "Natural Disaster Early Warning System",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 57.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r602a",
+            "peringatan dini bencana"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "peringatan_tsunami",
+          "nomor": 3,
+          "label_id": "Sistem Peringatan Dini Tsunami",
+          "label_en": "Tsunami Early Warning System",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 57.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r602b",
+            "peringatan dini tsunami"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "perlengkapan_keselamatan",
+          "nomor": 4,
+          "label_id": "Perlengkapan Keselamatan",
+          "label_en": "Safety Equipment",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 57.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r602c",
+            "perlengkapan keselamatan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "rambu_evakuasi",
+          "nomor": 5,
+          "label_id": "Rambu-Rambu dan Jalur Evakuasi",
+          "label_en": "Signs and Evacuation Route",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 57.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r602d",
+            "rambu",
+            "jalur evakuasi"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "normalisasi_sungai",
+          "nomor": 6,
+          "label_id": "Pembuatan, Perawatan, atau Normalisasi: Sungai, Kanal, Tanggul, dll",
+          "label_en": "Construction, Maintenance, or Normalization: Rivers, Canals, Embankment, etc",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 75.1,
+          "tipe": "int",
+          "alias_spss": [
+            "r602e",
+            "pembuatan, perawatan",
+            "normalisasi"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "peringatan_bencana",
+            "peringatan_tsunami",
+            "perlengkapan_keselamatan",
+            "rambu_evakuasi",
+            "normalisasi_sungai"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u131ce.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.2",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Bencana Alam, {tahun} 1",
+      "judul_en": "Number of Villages/Subdistricts by District and Type of Natural Disaster, {tahun} 1",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Data mencerminkan kondisi pada Januari {tahun_lalu} – Mei {tahun}.",
+      "catatan_en": "Note: 1 The data reflects conditions in January {tahun_lalu} – May {tahun}.",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "tanah_longsor",
+          "nomor": 2,
+          "label_id": "Tanah Longsor",
+          "label_en": "Landslide",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601ak2",
+            "tanah longsor"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "banjir",
+          "nomor": 3,
+          "label_id": "Banjir",
+          "label_en": "Flood",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601bk2",
+            "bencana banjir"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "banjir_bandang",
+          "nomor": 4,
+          "label_id": "Banjir Bandang",
+          "label_en": "Flash Flood",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601ck2",
+            "banjir bandang"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gempa_bumi",
+          "nomor": 5,
+          "label_id": "Gempa Bumi",
+          "label_en": "Earth-quake",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601dk2",
+            "gempa bumi"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tsunami",
+          "nomor": 6,
+          "label_id": "Tsunami",
+          "label_en": "Tsunami",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601ek2",
+            "tsunami"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gelombang_pasang",
+          "nomor": 7,
+          "label_id": "Gelombang Pasang Laut",
+          "label_en": "Tide",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 50.8,
+          "tipe": "int",
+          "alias_spss": [
+            "r601fk2",
+            "gelombang pasang"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "angin_puyuh",
+          "nomor": 8,
+          "label_id": "Angin Puyuh/Puting Beliung/Topan",
+          "label_en": "Typhoon Cyclone",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r601gk2",
+            "angin puyuh"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gunung_meletus",
+          "nomor": 9,
+          "label_id": "Gunung Meletus",
+          "label_en": "Volcanic Eruption",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r601hk2",
+            "gunung meletus",
+            "letusan gunung"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "karhutla",
+          "nomor": 10,
+          "label_id": "Kebakaran Hutan dan Lahan",
+          "label_en": "Forest and Land Fires",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r601ik2",
+            "kebakaran hutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kekeringan",
+          "nomor": 11,
+          "label_id": "Kekeringan",
+          "label_en": "Drought",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r601jk2",
+            "kekeringan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "abrasi",
+          "nomor": 12,
+          "label_id": "Abrasi",
+          "label_en": "Abration",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r601kk2",
+            "abrasi"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 13,
+          "label_id": "Tidak Ada Bencana Alam",
+          "label_en": "No Natural Disaster",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tanpa_bencana",
+            "tidak ada bencana"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "tanah_longsor",
+            "banjir",
+            "banjir_bandang",
+            "gempa_bumi",
+            "tsunami",
+            "gelombang_pasang"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13258.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "angin_puyuh",
+            "gunung_meletus",
+            "karhutla",
+            "kekeringan",
+            "abrasi",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u133c6.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Aktivitas yang Berpotensi Meningkatkan Emisi Gas Rumah Kaca Menurut Kecamatan, {tahun} 1",
+      "judul_en": "Number of Villages/Subdistricts with Activities that Have the Potential to Increase Greenhouse Gas Emissions by District, {tahun} 1",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Data mencerminkan kondisi selama lima tahun terakhir sebelum kegiatan Podes {tahun}.",
+      "catatan_en": "Note: 1 The data reflects conditions over the five years prior to the Podes {tahun} activity.",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "penggundulan_hutan",
+          "nomor": 2,
+          "label_id": "Penggundulan Hutan untuk Permukiman, Kebun, Tambang, dll",
+          "label_en": "Deforestation for Settlements, Plantations, Mines, etc.",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r603a",
+            "penggundulan hutan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pupuk_kimia",
+          "nomor": 3,
+          "label_id": "Peningkatan Penggunaan Pupuk Kimia dan Pestisida",
+          "label_en": "Increased Use of Chemical Fertilisers and Pesticides",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r603b",
+            "pupuk kimia"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bakar_sampah",
+          "nomor": 4,
+          "label_id": "Peningkatan Pembakaran dan Pembuangan Sampah di Tempat Ilegal",
+          "label_en": "Increased Burning and Disposal of Waste in Illegal Dumpsites",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "r603c",
+            "pembakaran",
+            "perilaku"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pabrik_industri",
+          "nomor": 5,
+          "label_id": "Peningkatan Jumlah Pabrik dan Industri",
+          "label_en": "Increase in the Number of Factories and Industries",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "r603d",
+            "jumlah pabrik"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kendaraan_roda4",
+          "nomor": 6,
+          "label_id": "Peningkatan Kepemilikan Kendaraan Bermotor Roda Empat atau Lebih",
+          "label_en": "Increase in Ownership of Motor Vehicles with Four or More Wheels",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "r603e",
+            "kendaraan",
+            "jumlah warga"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "penggundulan_hutan",
+            "pupuk_kimia",
+            "bakar_sampah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1b504.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "pabrik_industri",
+            "kendaraan_roda4"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1b63a.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.4",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Keberadaan Kejadian yang Dirasakan Penduduk Akibat Perubahan Iklim Menurut Kecamatan, {tahun} 1",
+      "judul_en": "Number of Villages/Subdistricts with Events Perceived by Residents as Resulting from Climate Change by District, {tahun} 1",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Data mencerminkan kondisi selama lima tahun terakhir sebelum kegiatan Podes {tahun}.",
+      "catatan_en": "Note: 1 The data reflects conditions over the five years prior to the Podes {tahun} activity.",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kelangkaan_air",
+          "nomor": 2,
+          "label_id": "Kelangkaan Air Akibat Kemarau Panjang",
+          "label_en": "Water Scarcity due to Prolonged Drought",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "kelangkaan_air",
+            "kelangkaan air"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sulit_bertani",
+          "nomor": 3,
+          "label_id": "Kesulitan Bertani/Melaut (Hama, Kemarau, Cuaca Ekstrem)",
+          "label_en": "Difficulty in Farming/Fishing (Pests, Drought, Extreme Weather)",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "sulit_bertani",
+            "kesulitan bertani"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hilang_matapencaharian",
+          "nomor": 4,
+          "label_id": "Kehilangan Mata Pencaharian yang Bergantung pada Alam",
+          "label_en": "Loss of Livelihoods Dependent on Nature",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "hilang_matapencaharian",
+            "kehilangan mata"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gangguan_kesehatan",
+          "nomor": 5,
+          "label_id": "Gangguan Kesehatan (Pneumonia, Malaria, DBD)",
+          "label_en": "Health Problems (Pneumonia, Malaria, Dengue)",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "gangguan_kesehatan",
+            "gangguan kesehatan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kerusakan_rumah",
+          "nomor": 6,
+          "label_id": "Kerusakan Rumah/Harta Benda Akibat Bencana Terkait Iklim",
+          "label_en": "Damage to Houses/Property due to Climate-Related Disasters",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "kerusakan_rumah",
+            "kerusakan rumah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "gagal_panen",
+          "nomor": 7,
+          "label_id": "Gagal Panen, Rusaknya Tanaman, atau Kematian Ternak Akibat Bencana Terkait Iklim",
+          "label_en": "Crop Failure or Livestock Death due to Climate-Related Disasters",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "gagal_panen",
+            "gagal panen"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kelangkaan_air",
+            "sulit_bertani",
+            "hilang_matapencaharian"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1b6e1.xml"
+        },
+        {
+          "index": 1,
+          "lanjutan": true,
+          "kolom_kunci": [
+            "gangguan_kesehatan",
+            "kerusakan_rumah",
+            "gagal_panen"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1b916.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.5",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Keberadaan Kejadian Perkelahian Massal, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and the Occurence of Mass Brawl, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Present",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Present",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah",
+            "total"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "ada",
+            "tidak_ada",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13450.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.6",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kejadian Perkelahian Massal Menurut Kecamatan dan Kebaradan Korban Meninggal dan Luka-Luka, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Incidents of Mass Brawl by District and the Presence of Fatalities and Injuries, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "meninggal_ada",
+          "nomor": 2,
+          "label_id": "Ada",
+          "label_en": "Present",
+          "grup_id": "Meninggal",
+          "grup_en": "Fatalities",
+          "lebar": 50.1,
+          "tipe": "int",
+          "alias_spss": [
+            "meninggal|ada",
+            "r1101c1|ada",
+            "r1001c1|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "meninggal_tidak",
+          "nomor": 3,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Present",
+          "grup_id": "Meninggal",
+          "grup_en": "Fatalities",
+          "lebar": 50.1,
+          "tipe": "int",
+          "alias_spss": [
+            "meninggal|tidak",
+            "r1101c1|tidak",
+            "r1001c1|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "meninggal_jml",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Meninggal",
+          "grup_en": "Fatalities",
+          "lebar": 50.1,
+          "tipe": "int",
+          "alias_spss": [
+            "meninggal|jumlah",
+            "r1101c1|jumlah",
+            "r1001c1|jumlah"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "luka_ada",
+          "nomor": 5,
+          "label_id": "Ada",
+          "label_en": "Present",
+          "grup_id": "Luka-Luka",
+          "grup_en": "Injuries",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "luka|ada",
+            "r1101c2|ada",
+            "r1001c2|ada"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "luka_tidak",
+          "nomor": 6,
+          "label_id": "Tidak Ada",
+          "label_en": "Not Present",
+          "grup_id": "Luka-Luka",
+          "grup_en": "Injuries",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "luka|tidak",
+            "r1101c2|tidak",
+            "r1001c2|tidak"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "luka_jml",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Luka-Luka",
+          "grup_en": "Injuries",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "luka|jumlah",
+            "r1101c2|jumlah",
+            "r1001c2|jumlah"
+          ],
+          "hitung": "jumlah_grup"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "meninggal_ada",
+            "meninggal_tidak",
+            "meninggal_jml",
+            "luka_ada",
+            "luka_tidak",
+            "luka_jml"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16ddf.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.7",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan dengan Kejadian Perkelahian Massal Menurut Kecamatan dan Inisiator Penyelesaiannya, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts with Incidents of Mass Brawl by District and Initiator of the Resolution, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "aparat_keamanan",
+          "nomor": 2,
+          "label_id": "Aparat Keamanan",
+          "label_en": "Security Forces",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_aparat_keamanan",
+            "aparat keamanan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "aparat_pemerintah",
+          "nomor": 3,
+          "label_id": "Aparat Pemerintah",
+          "label_en": "Government Official",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_aparat_pemerintah",
+            "aparat pemerintah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tokoh_masyarakat",
+          "nomor": 4,
+          "label_id": "Tokoh Masyarakat",
+          "label_en": "Community Figure",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_tokoh_masyarakat",
+            "tokoh masyarakat"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tokoh_agama",
+          "nomor": 5,
+          "label_id": "Tokoh Agama",
+          "label_en": "Religious Figure",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_tokoh_agama",
+            "tokoh agama"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "lainnya",
+          "nomor": 6,
+          "label_id": "Lainnya",
+          "label_en": "Others",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_lainnya",
+            "lainnya"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_ada",
+          "nomor": 7,
+          "label_id": "Tidak Ada Inisiator",
+          "label_en": "No Inisiator",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "inisiator_tidakada",
+            "tidak ada inisiator"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "aparat_keamanan",
+            "aparat_pemerintah",
+            "tokoh_masyarakat",
+            "tokoh_agama",
+            "lainnya",
+            "tidak_ada"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u16ece.xml"
+        }
+      ]
+    },
+    {
+      "id": "8.8",
+      "bab": 8,
+      "judul_id": "Banyaknya Desa/Kelurahan Menurut Kecamatan dan Jenis Upaya Warga Menjaga Keamanan Lingkungan, {tahun}",
+      "judul_en": "Number of Villages/Subdistricts by District and Type of Citizen’s Effort to Secure Community, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "pos_keamanan",
+          "nomor": 2,
+          "label_id": "Pembangunan/ Pemeliharaan Pos Keamanan Lingkungan",
+          "label_en": "Buliding/ Maintenance Security Post",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1103a",
+            "r1003a",
+            "pos keamanan",
+            "pembangunan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "regu_keamanan",
+          "nomor": 3,
+          "label_id": "Pembentukan/ Pengaturan Regu Keamanan",
+          "label_en": "Establishing Security Guard",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1103b",
+            "r1003b",
+            "regu keamanan",
+            "pembentukan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "hansip_linmas",
+          "nomor": 4,
+          "label_id": "Penambahan Jumlah Anggota Hansip/Linmas",
+          "label_en": "Raising Civil Defense/Civil Protection Personnel",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1103c",
+            "r1003c",
+            "hansip",
+            "penambahan"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pelaporan_tamu",
+          "nomor": 5,
+          "label_id": "Pelaporan Tamu Menginap Lebih dari 24 Jam",
+          "label_en": "Reporting Guests Staying More Than 24 Hours",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1103d",
+            "r1003d",
+            "pelaporan tamu"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "siskamling",
+          "nomor": 6,
+          "label_id": "Pengaktifan Sistem Keamanan Lingkungan dari Inisiatif Warga",
+          "label_en": "Activation of Security System from Citizen Initiative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 61.2,
+          "tipe": "int",
+          "alias_spss": [
+            "r1103e",
+            "r1003e",
+            "pengaktifan sistem"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "pos_keamanan",
+            "regu_keamanan",
+            "hansip_linmas",
+            "pelaporan_tamu",
+            "siskamling"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u17b52.xml"
+        }
+      ]
+    },
+    {
+      "id": "9.1",
+      "bab": 9,
+      "judul_id": "Banyaknya SD/MI Negeri dan Swasta Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Public and Private Elementary Schools by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "sd_negeri",
+          "nomor": 2,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SD",
+          "grup_en": "Elementary School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah sd negeri",
+            "r701ck2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sd_swasta",
+          "nomor": 3,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SD",
+          "grup_en": "Elementary School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah sd swasta",
+            "r701ck7",
+            "r701ck3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sd_jml",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SD",
+          "grup_en": "Elementary School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_sd"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "mi_negeri",
+          "nomor": 5,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "MI",
+          "grup_en": "Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah mi negeri",
+            "r701dk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "mi_swasta",
+          "nomor": 6,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "MI",
+          "grup_en": "Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah mi swasta",
+            "r701dk7",
+            "r701dk3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "mi_jml",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "MI",
+          "grup_en": "Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_mi"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "sdmi_negeri",
+          "nomor": 8,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SD/MI",
+          "grup_en": "Elementary School/Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "sdmi_negeri"
+          ],
+          "hitung": "sum:sd_negeri,mi_negeri"
+        },
+        {
+          "kunci": "sdmi_swasta",
+          "nomor": 9,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SD/MI",
+          "grup_en": "Elementary School/Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "sdmi_swasta"
+          ],
+          "hitung": "sum:sd_swasta,mi_swasta"
+        },
+        {
+          "kunci": "sdmi_jml",
+          "nomor": 10,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SD/MI",
+          "grup_en": "Elementary School/Madrasah Ibtidaiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_sdmi"
+          ],
+          "hitung": "sum:sd_negeri,sd_swasta,mi_negeri,mi_swasta"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "sd_negeri",
+            "sd_swasta",
+            "sd_jml",
+            "mi_negeri",
+            "mi_swasta",
+            "mi_jml",
+            "sdmi_negeri",
+            "sdmi_swasta",
+            "sdmi_jml"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13685.xml"
+        }
+      ]
+    },
+    {
+      "id": "9.2",
+      "bab": 9,
+      "judul_id": "Banyaknya SMP/MTs Negeri dan Swasta Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Public and Private Junior High Schools by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "smp_negeri",
+          "nomor": 2,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SMP",
+          "grup_en": "Junior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah smp negeri",
+            "r701ek2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smp_swasta",
+          "nomor": 3,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SMP",
+          "grup_en": "Junior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah smp swasta",
+            "r701ek7",
+            "r701ek3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smp_jml",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SMP",
+          "grup_en": "Junior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_smp"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "mts_negeri",
+          "nomor": 5,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "MTs",
+          "grup_en": "Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah mts negeri",
+            "r701fk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "mts_swasta",
+          "nomor": 6,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "MTs",
+          "grup_en": "Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah mts swasta",
+            "r701fk7",
+            "r701fk3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "mts_jml",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "MTs",
+          "grup_en": "Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_mts"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "smpmts_negeri",
+          "nomor": 8,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SMP/MTs",
+          "grup_en": "Junior High School/Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "smpmts_negeri"
+          ],
+          "hitung": "sum:smp_negeri,mts_negeri"
+        },
+        {
+          "kunci": "smpmts_swasta",
+          "nomor": 9,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SMP/MTs",
+          "grup_en": "Junior High School/Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "smpmts_swasta"
+          ],
+          "hitung": "sum:smp_swasta,mts_swasta"
+        },
+        {
+          "kunci": "smpmts_jml",
+          "nomor": 10,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SMP/MTs",
+          "grup_en": "Junior High School/Madrasah Tsanawiyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_smpmts"
+          ],
+          "hitung": "sum:smp_negeri,smp_swasta,mts_negeri,mts_swasta"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "smp_negeri",
+            "smp_swasta",
+            "smp_jml",
+            "mts_negeri",
+            "mts_swasta",
+            "mts_jml",
+            "smpmts_negeri",
+            "smpmts_swasta",
+            "smpmts_jml"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13893.xml"
+        }
+      ]
+    },
+    {
+      "id": "9.3",
+      "bab": 9,
+      "judul_id": "Banyaknya SMA/MA Negeri dan Swasta Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Public and Private Senior High Schools by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "sma_negeri",
+          "nomor": 2,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SMA",
+          "grup_en": "Senior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah sma negeri",
+            "r701gk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sma_swasta",
+          "nomor": 3,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SMA",
+          "grup_en": "Senior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah sma swasta",
+            "r701gk7",
+            "r701gk3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "sma_jml",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SMA",
+          "grup_en": "Senior High School",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_sma"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "ma_negeri",
+          "nomor": 5,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "MA",
+          "grup_en": "Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah ma negeri",
+            "r701hk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "ma_swasta",
+          "nomor": 6,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "MA",
+          "grup_en": "Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah ma swasta",
+            "r701hk7",
+            "r701hk3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "ma_jml",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "MA",
+          "grup_en": "Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_ma"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "smama_negeri",
+          "nomor": 8,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "SMA/MA",
+          "grup_en": "Senior High School/Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "smama_negeri"
+          ],
+          "hitung": "sum:sma_negeri,ma_negeri"
+        },
+        {
+          "kunci": "smama_swasta",
+          "nomor": 9,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "SMA/MA",
+          "grup_en": "Senior High School/Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "smama_swasta"
+          ],
+          "hitung": "sum:sma_swasta,ma_swasta"
+        },
+        {
+          "kunci": "smama_jml",
+          "nomor": 10,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "SMA/MA",
+          "grup_en": "Senior High School/Madrasah Aliyah",
+          "lebar": 35.7,
+          "tipe": "int",
+          "alias_spss": [
+            "total_smama"
+          ],
+          "hitung": "sum:sma_negeri,sma_swasta,ma_negeri,ma_swasta"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "sma_negeri",
+            "sma_swasta",
+            "sma_jml",
+            "ma_negeri",
+            "ma_swasta",
+            "ma_jml",
+            "smama_negeri",
+            "smama_swasta",
+            "smama_jml"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13930.xml"
+        }
+      ]
+    },
+    {
+      "id": "9.4",
+      "bab": 9,
+      "judul_id": "Banyaknya SMK Negeri dan Swasta Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Public and Private Vocational Schools by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "smk_negeri",
+          "nomor": 2,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah smk negeri",
+            "r701ik2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "smk_swasta",
+          "nomor": 3,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah smk swasta",
+            "r701ik7",
+            "r701ik3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "total_smk",
+            "jumlah"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "smk_negeri",
+            "smk_swasta",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13a2e.xml"
+        }
+      ]
+    },
+    {
+      "id": "9.5",
+      "bab": 9,
+      "judul_id": "Banyaknya Akademi/Perguruan Tinggi Negeri dan Swasta Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Public and Private Academy/University by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "pt_negeri",
+          "nomor": 2,
+          "label_id": "Negeri",
+          "label_en": "Public",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tinggi negeri",
+            "r701jk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pt_swasta",
+          "nomor": 3,
+          "label_id": "Swasta",
+          "label_en": "Private",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tinggi swasta",
+            "r701jk7",
+            "r701jk3"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "total_akademi_pt",
+            "jumlah"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "pt_negeri",
+            "pt_swasta",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13bb6.xml"
+        }
+      ]
+    },
+    {
+      "id": "10.1",
+      "bab": 10,
+      "judul_id": "Banyaknya Rumah Sakit, Klinik Utama, dan Balai Kesehatan Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Hospitals, Principal Clinics, and Health Centers by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "rs",
+          "nomor": 2,
+          "label_id": "Rumah Sakit",
+          "label_en": "Hospital",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "rumah sakit",
+            "r704ak2",
+            "r702ak2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "klinik_utama",
+          "nomor": 3,
+          "label_id": "Klinik Utama",
+          "label_en": "Principal Clinic",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "klinik utama",
+            "r704bk2",
+            "r702bk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "balai_kesehatan",
+          "nomor": 4,
+          "label_id": "Balai Kesehatan",
+          "label_en": "Health Center",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "balai kesehatan",
+            "r704ck2",
+            "r702ck2"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "rs",
+            "klinik_utama",
+            "balai_kesehatan"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13d56.xml"
+        }
+      ]
+    },
+    {
+      "id": "10.2",
+      "bab": 10,
+      "judul_id": "Banyaknya Puskesmas Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Community Health Centers by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "rawat_inap",
+          "nomor": 2,
+          "label_id": "Puskesmas dengan Rawat Inap",
+          "label_en": "Community Health Center with Inpatient Care",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 101.5,
+          "tipe": "int",
+          "alias_spss": [
+            "dengan rawat inap",
+            "r704dk2",
+            "r702dk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tanpa_rawat_inap",
+          "nomor": 3,
+          "label_id": "Puskesmas tanpa Rawat Inap",
+          "label_en": "Community Health Center without Inpatient Care",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 101.5,
+          "tipe": "int",
+          "alias_spss": [
+            "tanpa rawat inap",
+            "r704ek2",
+            "r702ek2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 101.5,
+          "tipe": "int",
+          "alias_spss": [
+            "total_puskesmas",
+            "jumlah"
+          ],
+          "hitung": "jumlah_baris"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "rawat_inap",
+            "tanpa_rawat_inap",
+            "jumlah"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13e43.xml"
+        }
+      ]
+    },
+    {
+      "id": "10.3",
+      "bab": 10,
+      "judul_id": "Banyaknya Klinik Pratama, Tempat Praktik Dokter, Tempat Praktik Bidan, dan Apotek Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Primary Clinics, Independent Physician Practices, Independent Midwife Practices, and Pharmacies by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "klinik_pratama",
+          "nomor": 2,
+          "label_id": "Klinik Pratama",
+          "label_en": "Primary Clinic",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "klinik pratama",
+            "r704gk2",
+            "r702gk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "praktik_dokter",
+          "nomor": 3,
+          "label_id": "Tempat Praktik Dokter",
+          "label_en": "Independent Physician Practice",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "praktik mandiri dokter",
+            "praktik dokter",
+            "r704hk2",
+            "r702hk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "praktik_bidan",
+          "nomor": 4,
+          "label_id": "Tempat Praktik Bidan",
+          "label_en": "Independent Midwife Practice",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "praktik mandiri bidan",
+            "praktik bidan",
+            "r704ik2",
+            "r702ik2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "apotek",
+          "nomor": 5,
+          "label_id": "Apotek",
+          "label_en": "Pharmacy",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "apotek",
+            "r704lk2",
+            "r702lk2"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "klinik_pratama",
+            "praktik_dokter",
+            "praktik_bidan",
+            "apotek"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u13f3b.xml"
+        }
+      ]
+    },
+    {
+      "id": "11.1",
+      "bab": 11,
+      "judul_id": "Banyaknya Kelompok Pertokoan dan Pasar Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Shopping Complexs And Markets by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kelompok_toko",
+          "nomor": 2,
+          "label_id": "Kelompok Pertokoan",
+          "label_en": "Shopping Complex",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.8,
+          "tipe": "int",
+          "alias_spss": [
+            "kelompok pertokoan",
+            "r1007ak2",
+            "r905ak2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_permanen",
+          "nomor": 3,
+          "label_id": "Pasar dengan Bangunan Permanen",
+          "label_en": "Market in Permanent Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.8,
+          "tipe": "int",
+          "alias_spss": [
+            "bangunan permanen",
+            "r1007bk2",
+            "r905bk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_semi",
+          "nomor": 4,
+          "label_id": "Pasar dengan Bangunan Semi Permanen",
+          "label_en": "Market in Semi Permanent Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.8,
+          "tipe": "int",
+          "alias_spss": [
+            "semi permanen",
+            "r1007ck2",
+            "r905ck2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "pasar_tanpa_bangunan",
+          "nomor": 5,
+          "label_id": "Pasar tanpa Bangunan",
+          "label_en": "Market wirhout Building",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.8,
+          "tipe": "int",
+          "alias_spss": [
+            "tanpa bangunan",
+            "r1007dk2",
+            "r905dk2"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kelompok_toko",
+            "pasar_permanen",
+            "pasar_semi",
+            "pasar_tanpa_bangunan"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u140ef.xml"
+        }
+      ]
+    },
+    {
+      "id": "11.2",
+      "bab": 11,
+      "judul_id": "Banyaknya Minimarket dan Restoran Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Minimarkets and Restaurants by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "minimarket",
+          "nomor": 2,
+          "label_id": "Minimarket/Swalayan/Supermarket",
+          "label_en": "Minimarket/Swalayan/Supermarket",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "minimarket",
+            "r1007ek2",
+            "r905ek2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "restoran",
+          "nomor": 3,
+          "label_id": "Restoran/Rumah Makan",
+          "label_en": "Restaurant/Food Stall",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "restoran",
+            "r1007fk2",
+            "r905fk2"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "minimarket",
+            "restoran"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1418a.xml"
+        }
+      ]
+    },
+    {
+      "id": "11.3",
+      "bab": 11,
+      "judul_id": "Banyaknya Hotel dan Penginapan Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Hotels and Lodgings by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "hotel",
+          "nomor": 2,
+          "label_id": "Hotel",
+          "label_en": "Hotel",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "hotel",
+            "r1007hk2",
+            "r905hk2"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "penginapan",
+          "nomor": 3,
+          "label_id": "Penginapan",
+          "label_en": "Lodging",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 153.1,
+          "tipe": "int",
+          "alias_spss": [
+            "penginapan",
+            "r1007ik2",
+            "r905ik2"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "hotel",
+            "penginapan"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1427f.xml"
+        }
+      ]
+    },
+    {
+      "id": "11.4",
+      "bab": 11,
+      "judul_id": "Banyaknya Lembaga Keuangan Bank Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Bank Facilities by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "bank_pemerintah",
+          "nomor": 2,
+          "label_id": "Bank Umum Pemerintah",
+          "label_en": "Government Bank",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "total_bankpemerintah",
+            "r902a1",
+            "bank umum pemerintah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bank_swasta",
+          "nomor": 3,
+          "label_id": "Bank Umum Swasta",
+          "label_en": "Private Bank",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "total_bankswasta",
+            "r902a2",
+            "bank umum swasta"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "bpr",
+          "nomor": 4,
+          "label_id": "Bank Perekonomian Rakyat",
+          "label_en": "Rural Bank",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 102.0,
+          "tipe": "int",
+          "alias_spss": [
+            "total_bpr",
+            "r902a3",
+            "bank perekonomian"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "bank_pemerintah",
+            "bank_swasta",
+            "bpr"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1436d.xml"
+        }
+      ]
+    },
+    {
+      "id": "11.5",
+      "bab": 11,
+      "judul_id": "Banyaknya Lembaga Keuangan Koperasi Menurut Kecamatan, {tahun}",
+      "judul_en": "Number of Cooperative by District, {tahun}",
+      "baris_total": true,
+      "catatan_id": "",
+      "catatan_en": "",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "kud",
+          "nomor": 2,
+          "label_id": "Kooperasi Unit Desa",
+          "label_en": "Village Cooperative Unit",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kud",
+            "unit desa",
+            "r1005b",
+            "r903a"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kopinkra",
+          "nomor": 3,
+          "label_id": "Koperasi Industri Kecil dan Kerajinan Rakyat",
+          "label_en": "Small Industry and Citizen Handicraft Cooperative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kopinkra",
+            "industri kecil",
+            "r1005c",
+            "r903b"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "kospin",
+          "nomor": 4,
+          "label_id": "Koperasi Simpan Pinjam",
+          "label_en": "Saving and Loan Cooperative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "kospin",
+            "simpan pinjam",
+            "r1005d",
+            "r903c"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "koperasi_lainnya",
+          "nomor": 5,
+          "label_id": "Koperasi Lainnya",
+          "label_en": "Other Cooperative",
+          "grup_id": "",
+          "grup_en": "",
+          "lebar": 76.5,
+          "tipe": "int",
+          "alias_spss": [
+            "lainnya",
+            "r1005e",
+            "r903d"
+          ],
+          "hitung": ""
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "kud",
+            "kopinkra",
+            "kospin",
+            "koperasi_lainnya"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u1445c.xml"
+        }
+      ]
+    },
+    {
+      "id": "lampiran_1",
+      "bab": 0,
+      "judul_id": "Realisasi Cakupan Pemutakhiran Data Perkembangan Desa {tahun} (Potensi Desa {tahun}) Menurut Kecamatan 1",
+      "judul_en": "Realisation of the Coverage of Village Development Data Update {tahun} (Village Potential {tahun}) by District 1",
+      "baris_total": true,
+      "catatan_id": "Catatan: 1 Cakupan yang dihitung adalah desa/kelurahan yang berstatus operasional",
+      "catatan_en": "Note: 1 The coverage calculated is villages/sub-districts with operational status.",
+      "khusus_desa": false,
+      "tahun_offset": 0,
+      "kolom": [
+        {
+          "kunci": "berhasil",
+          "nomor": 2,
+          "label_id": "Berhasil Dicacah",
+          "label_en": "Successfully Enumerated",
+          "grup_id": "Jumlah",
+          "grup_en": "Total",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "berhasil dicacah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "tidak_berhasil",
+          "nomor": 3,
+          "label_id": "Tidak Berhasil Dicacah",
+          "label_en": "Not Successfully Enumerated",
+          "grup_id": "Jumlah",
+          "grup_en": "Total",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "tidak berhasil dicacah"
+          ],
+          "hitung": ""
+        },
+        {
+          "kunci": "jumlah",
+          "nomor": 4,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Jumlah",
+          "grup_en": "Total",
+          "lebar": 51.0,
+          "tipe": "int",
+          "alias_spss": [
+            "jumlah"
+          ],
+          "hitung": "jumlah_grup"
+        },
+        {
+          "kunci": "persen_berhasil",
+          "nomor": 5,
+          "label_id": "Berhasil Dicacah",
+          "label_en": "Successfully Enumerated",
+          "grup_id": "Persentase (%)",
+          "grup_en": "Percentage (%)",
+          "lebar": 51.0,
+          "tipe": "persen",
+          "alias_spss": [
+            "persentase berhasil"
+          ],
+          "hitung": "persen_cakupan"
+        },
+        {
+          "kunci": "persen_tidak",
+          "nomor": 6,
+          "label_id": "Tidak Berhasil Dicacah",
+          "label_en": "Not Successfully Enumerated",
+          "grup_id": "Persentase (%)",
+          "grup_en": "Percentage (%)",
+          "lebar": 51.0,
+          "tipe": "persen",
+          "alias_spss": [
+            "persentase tidak"
+          ],
+          "hitung": "persen_tidak"
+        },
+        {
+          "kunci": "persen_total",
+          "nomor": 7,
+          "label_id": "Jumlah",
+          "label_en": "Total",
+          "grup_id": "Persentase (%)",
+          "grup_en": "Percentage (%)",
+          "lebar": 51.0,
+          "tipe": "persen",
+          "alias_spss": [
+            "persentase jumlah"
+          ],
+          "hitung": "persen_total"
+        }
+      ],
+      "panel": [
+        {
+          "index": 0,
+          "lanjutan": false,
+          "kolom_kunci": [
+            "berhasil",
+            "tidak_berhasil",
+            "jumlah",
+            "persen_berhasil",
+            "persen_tidak",
+            "persen_total"
+          ],
+          "lebar_kolom_kec": 96.4,
+          "story_idml": "Stories/Story_u174aa.xml"
+        }
+      ]
+    }
+  ]
+}

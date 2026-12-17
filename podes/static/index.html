@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otomasi Podes — BPS Kabupaten Belitung</title>
+<link rel="icon" type="image/svg+xml" href="/podes/static/favicon.svg?v=__V__">
+<link rel="stylesheet" href="/podes/static/fonts/fonts.css">
+<script>try{var t=localStorage.getItem('podes-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
+<link rel="stylesheet" href="/podes/static/css/podes.css?v=__V__">
+</head>
+<body>
+<div class="progres" id="progresAtas"></div>
+<div class="tirai-seret" id="tiraiSeret" hidden>
+  <div class="kotak-seret">
+    <b>Lepaskan berkas untuk mengunggah</b>
+    <span id="ketSeret">Excel mentah Podes (.xlsx), pasangan DBF (part-1.dbf &amp; part-2.dbf), atau hasil olahan SPSS (.xlsx)</span>
+  </div>
+</div>
+
+<main class="halaman">
+  <div class="tirai" aria-hidden="true"></div>
+  <nav id="navUtama">
+    <button class="merek" id="merek" type="button" aria-label="Beranda Otomasi Podes">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" class="aksen-bg"/>
+        <path d="M16 44V26l16-11 16 11v18a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2Z" fill="#FFF7EE"/>
+        <rect x="27" y="32" width="10" height="14" rx="2" class="aksen-bg"/>
+        <circle cx="32" cy="24" r="3.5" fill="#FECD64"/>
+      </svg>
+      <b>OTOMASI PODES</b>
+    </button>
+
+    <div class="tahap" id="tahap">
+      <button type="button" data-layar="data"><span class="mono">01</span>Data</button>
+      <button type="button" data-layar="desain"><span class="mono">02</span>Desain</button>
+      <button type="button" data-layar="susun"><span class="mono">03</span>Susun</button>
+    </div>
+
+    <div class="nav-kanan">
+      <div class="bungkus-latihan" id="pitaLatihan" hidden>
+        <button type="button" class="pil-latihan" id="tombolLatihan" aria-expanded="false">
+          <span class="titik-latihan" aria-hidden="true"></span>
+          <span>Latihan</span>
+        </button>
+        <div class="panel-latihan" id="panelLatihan" hidden role="dialog" aria-label="Pengaturan ruang latihan">
+          <div class="kepala-latihan">
+            <b>Ruang Latihan</b>
+            <span class="mono">Terpisah dari data asli</span>
+          </div>
+          <p class="ket-latihan">Data contoh di sini aman untuk uji coba dan tidak mengubah data asli. PDF yang disusun otomatis diberi cap air "LATIHAN".</p>
+          <div class="aksi-latihan">
+            <button type="button" class="pil kecil-pil" id="ulangLatihan">Ulang contoh</button>
+            <button type="button" class="pil kecil-pil hitam" id="keluarLatihan">Keluar latihan</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="chip-edisi mono" id="navEdisi" title="Ganti tahun edisi">2026</button>
+      <button type="button" class="tombol-ikon" id="tombolCariGlobal" title="Cari cepat (Ctrl+K)" aria-label="Cari cepat">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <button type="button" class="tombol-ikon" id="tombolTema" title="Ganti tema tampilan" aria-label="Ganti tema"></button>
+      <button type="button" class="pil kecil-pil" id="tombolPanduan" data-layar="panduan">Panduan</button>
+    </div>
+  </nav>
+
+  <!-- ======================= BERANDA ======================= -->
+  <section class="layar" id="layar-beranda">
+    <div class="beranda">
+      <div class="beranda-teks">
+        <span class="mono alis" id="berandaWilayah">BPS KABUPATEN BELITUNG</span>
+        <h1>Statistik Potensi Desa <span id="berandaEdisi">2026</span></h1>
+        <p class="beranda-sub">Olah data mentah atau Excel SPSS, siapkan bahan infografis Canva, lalu susun buku PDF siap cetak sekaligus paket Adobe InDesign (.idml) dalam tiga langkah.</p>
+
+        <ol class="langkah-beranda">
+          <li>
+            <button type="button" data-ke="data">
+              <span class="mono nomor-langkah">01</span>
+              <span>
+                <b>Unggah &amp; periksa data</b>
+                <small>Terima data mikro mentah (.xlsx / .dbf) ataupun Excel hasil olahan SPSS, lengkap dengan 11 Bab angka Infografis Canva</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-ke="desain">
+              <span class="mono nomor-langkah">02</span>
+              <span>
+                <b>Atur desain &amp; naskah</b>
+                <small>Sampul &amp; pembatas Bab Canva, Kuesioner PDF, Ringkasan Eksekutif otomatis, Kata Pengantar, Tim, Warna, &amp; template IDML</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-ke="susun">
+              <span class="mono nomor-langkah">03</span>
+              <span>
+                <b>Periksa &amp; susun publikasi</b>
+                <small>Pratinjau halaman buku berhadapan, susun PDF B5 langsung tanpa InDesign, paket .idml + Links, atau ekspor via InDesign</small>
+              </span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="tautan-beranda">
+          <button type="button" class="pil hitam" data-ke="data">Mulai dari 01 Data</button>
+          <button type="button" class="tautan" id="cobaLatihan">Coba dulu di mode latihan</button>
+          <button type="button" class="tautan" data-ke="panduan">Baca panduan singkat</button>
+        </div>
+      </div>
+
+      <div class="beranda-sampul">
+        <div class="kartu-sampul">
+          <img id="gambarSampulBeranda" src="/podes/api/desain/pratinjau/sampul_depan?lebar=480" alt="Pratinjau Sampul Depan Podes">
+          <div class="info-sampul">
+            <span class="mono" id="statBerandaProgres">0 / 62 tabel lengkap</span>
+            <span class="mono" id="statBerandaVersi">v2026.12.2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 01 DATA ======================= -->
+  <section class="layar" id="layar-data" hidden>
+    <div class="kepala">
+      <div>
+        <span class="mono alis">01 / DATA &amp; INFOGRAFIS</span>
+        <h2 id="judulData">Data Podes 2026</h2>
+        <div class="meta">
+          <span id="metaData">62 tabel utama + Lampiran 1 · 5 kecamatan</span>
+          <span class="titik"></span>
+          <span class="mono warna-aksen" id="specTerisi">0% lengkap</span>
+          <span class="titik"></span>
+          <button type="button" class="tautan" id="gantiEdisiBtn">Ganti edisi</button>
+        </div>
+      </div>
+      <div class="aksi-kepala">
+        <button type="button" class="pil" id="tombolEksporExcel">Unduh Excel 62 Tabel</button>
+        <label class="pil hitam" for="fileData" tabindex="0" role="button">
+          <svg class="ikon" viewBox="0 0 24 24"><path d="M12 15.5V4.5m-4.5 4.5L12 4.5l4.5 4.5M5.5 19.5h13"/></svg>
+          <span>Unggah Data Mentah / SPSS</span>
+        </label>
+        <input type="file" id="fileData" accept=".xlsx,.xlsm,.dbf" multiple hidden>
+      </div>
+    </div>
+
+    <div class="banner-impor" id="bannerImpor" hidden></div>
+
+    <div class="kerja-data">
+      <aside class="kolom-pohon">
+        <label class="cari-tabel">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="cariTabel" type="search" placeholder="Cari tabel atau bab..." autocomplete="off">
+        </label>
+        <button type="button" class="baris-infografis" id="pilihInfografis">
+          <span class="mono badge-info">CANVA</span>
+          <span>
+            <b>Angka Infografis Bab 1–11</b>
+            <small id="subInfografis">Siap salin ke pembatas bab</small>
+          </span>
+        </button>
+        <div class="pohon-bab" id="pohonBab"></div>
+      </aside>
+
+      <section class="kartu editor" id="panelDataKanan">
+        <!-- Mode: Editor Tabel -->
+        <div id="viewTabel">
+          <header class="editor-kepala">
+            <div>
+              <span class="mono kecil" id="edBab">—</span>
+              <h3 id="edJudul">Pilih tabel di sebelah kiri</h3>
+              <p class="ed-judul-en" id="edJudulEn"></p>
+            </div>
+            <div class="editor-kanan">
+              <span class="status-simpan mono" id="statusSimpan"><span class="led"></span><span>Tersimpan</span></span>
+              <div class="alat-kecil">
+                <button type="button" class="tombol-ikon" id="btnUndo" title="Urungkan (Ctrl+Z)" disabled>&#8630;</button>
+                <button type="button" class="tombol-ikon" id="btnRedo" title="Ulangi (Ctrl+Y)" disabled>&#8631;</button>
+                <button type="button" class="tombol-ikon" id="btnTabelPrev" title="Tabel sebelumnya">&#8249;</button>
+                <button type="button" class="tombol-ikon" id="btnTabelNext" title="Tabel berikutnya">&#8250;</button>
+              </div>
+              <div class="segmen" id="segModeTabel">
+                <button type="button" data-mode="isian" class="aktif">Isi angka</button>
+                <button type="button" data-mode="hasil">Format BPS</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="alat-editor">
+            <label class="cek-acuan"><input type="checkbox" id="cekAcuan"> Tampilkan angka acuan tahun lalu</label>
+            <span class="petunjuk-tempel mono">Dukung tempel blok Excel (Ctrl+V)</span>
+          </div>
+
+          <div class="wadah-grid" id="wadahGrid">
+            <div class="kosong-tengah">Pilih salah satu tabel di kiri atau unggah berkas Excel / DBF Podes.</div>
+          </div>
+
+          <footer class="editor-kaki">
+            <span class="mono" id="infoTabelKaki">—</span>
+            <span class="catatan-kaki" id="catatanTabelKaki"></span>
+          </footer>
+        </div>
+
+        <!-- Mode: Angka Infografis Bab 1-11 -->
+        <div id="viewInfografis" hidden>
+          <header class="editor-kepala">
+            <div>
+              <span class="mono kecil">BAHAN INFOGRAFIS CANVA BPS</span>
+              <h3>Ringkasan Angka Infografis Bab 1 – Bab 11</h3>
+              <p class="ed-judul-en" id="ketSumberInfografis">Klik "Salin Bab" untuk menempel angka ke desain Pembatas Bab di Canva.</p>
+            </div>
+            <div class="editor-kanan">
+              <button type="button" class="pil kecil-pil" id="salinSemuaInfografis">Salin semua 11 Bab</button>
+            </div>
+          </header>
+          <div class="grid-infografis" id="gridInfografis"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================= 02 DESAIN ======================= -->
+  <section class="layar" id="layar-desain" hidden>
+    <div class="kepala">
+      <div>
+        <span class="mono alis">02 / DESAIN &amp; NASKAH</span>
+        <h2 id="judulDesain">Desain Publikasi 2026</h2>
+        <div class="meta"><span>Semua aset bawaan sudah terpasang. Cukup ganti bagian yang berbeda di edisi tahun ini.</span></div>
+      </div>
+    </div>
+
+    <div class="segmen baris-subtab" id="subtabDesain">
+      <button type="button" data-tab="halaman" class="aktif">Halaman Desain</button>
+      <button type="button" data-tab="kuesioner">Kuesioner PDF</button>
+      <button type="button" data-tab="ringkasan">Ringkasan Eksekutif</button>
+      <button type="button" data-tab="pengantar">Kata Pengantar</button>
+      <button type="button" data-tab="tim">Tim &amp; Katalog</button>
+      <button type="button" data-tab="warna">Warna Tema</button>
+      <button type="button" data-tab="idml">Template IDML</button>
+    </div>
+
+    <div class="kerja-desain">
+      <div class="kolom-desain">
+        <!-- Tab 1: Halaman Desain -->
+        <section class="kartu tab-desain" data-tab="halaman">
+          <div class="kepala-kartu">
+            <div>
+              <h3>15 Slot Halaman Desain (Canva)</h3>
+              <p class="ket-kartu">Unggah PNG, JPG, atau 1 berkas PDF multi-halaman ukuran B5 (17,6 × 25 cm). Seret kartu ke kartu lain untuk menukar posisinya, atau klik untuk pratinjau.</p>
+            </div>
+            <label class="pil kecil-pil hitam" for="inputBanyakHalaman" tabindex="0">Unggah banyak / PDF</label>
+            <input type="file" id="inputBanyakHalaman" accept=".png,.jpg,.jpeg,.pdf" multiple hidden>
+          </div>
+          <div class="grid-slot" id="gridSlot"></div>
+        </section>
+
+        <!-- Tab 2: Kuesioner PDF -->
+        <section class="kartu tab-desain" data-tab="kuesioner" hidden>
+          <div class="kepala-kartu">
+            <div>
+              <h3>Lampiran 2 — Kuesioner Podes (PDF)</h3>
+              <p class="ket-kartu" id="ketKuesioner">Semua halaman PDF Kuesioner akan disisipkan otomatis ke dalam buku PDF dan jumlah halaman Katalog diperbarui otomatis.</p>
+            </div>
+            <div class="aksi-baris">
+              <label class="pil kecil-pil hitam" for="inputKuesioner" tabindex="0">Unggah PDF Kuesioner</label>
+              <input type="file" id="inputKuesioner" accept=".pdf" hidden>
+              <button type="button" class="tautan" id="hapusKuesioner" hidden>Kembalikan bawaan</button>
+            </div>
+          </div>
+
+          <div class="drop-kuesioner" id="dropKuesioner" tabindex="0" role="button" aria-label="Unggah PDF Kuesioner">
+            <b>Seret &amp; lepaskan berkas PDF Kuesioner di sini</b>
+            <span>atau klik kotak ini untuk memilih berkas <code>.pdf</code> kuesioner edisi terbaru (berapa pun jumlah halamannya)</span>
+          </div>
+
+          <div class="grid-kuesioner" id="gridKuesioner"></div>
+        </section>
+
+        <!-- Tab 2: Ringkasan Eksekutif -->
+        <section class="kartu tab-desain" data-tab="ringkasan" hidden>
+          <div class="kepala-kartu">
+            <div>
+              <h3>Ringkasan Eksekutif (ID &amp; EN)</h3>
+              <p class="ket-kartu" id="statusRingkasan">Tersusun otomatis dari angka 62 tabel aktif. Anda dapat menyunting teks atau mengembalikan ke otomatis kapan saja.</p>
+            </div>
+            <button type="button" class="tautan" id="btnResetRingkasan">Kembalikan ke otomatis</button>
+          </div>
+          <div class="bidang-form">
+            <label>
+              <span class="mono">Periode Pencacahan (ID)</span>
+              <input id="ringPeriodeId" type="text">
+            </label>
+            <label>
+              <span class="mono">Enumeration Period (EN)</span>
+              <input id="ringPeriodeEn" type="text">
+            </label>
+            <label class="penuh">
+              <span class="mono">Ringkasan Eksekutif (Bahasa Indonesia)</span>
+              <textarea id="ringTeksId" rows="11"></textarea>
+            </label>
+            <label class="penuh">
+              <span class="mono">Executive Summary (English)</span>
+              <textarea id="ringTeksEn" rows="11"></textarea>
+            </label>
+          </div>
+          <div class="aksi-bawah">
+            <button type="button" class="pil hitam" id="btnSimpanRingkasan">Simpan Ringkasan</button>
+          </div>
+        </section>
+
+        <!-- Tab 3: Kata Pengantar -->
+        <section class="kartu tab-desain" data-tab="pengantar" hidden>
+          <div class="kepala-kartu">
+            <div>
+              <h3>Kata Pengantar &amp; Preface</h3>
+              <p class="ket-kartu">Foto Kepala BPS opsional (PNG transparan) akan diletakkan simetris di kiri halaman Kata Pengantar dan dicerminkan di kanan halaman Preface.</p>
+            </div>
+          </div>
+          <div class="dua-aset">
+            <div class="aset-kecil">
+              <div class="papan-aset" id="prevFotoKepala"><span>Belum ada foto</span></div>
+              <div>
+                <b>Foto Kepala BPS</b>
+                <small>Opsional · PNG berlatar transparan</small>
+                <div class="aksi-baris">
+                  <label class="tautan">Unggah<input type="file" id="inputFotoKepala" accept=".png,.jpg,.jpeg" hidden></label>
+                  <button type="button" class="tautan" id="hapusFotoKepala" hidden>Hapus</button>
+                </div>
+              </div>
+            </div>
+            <div class="aset-kecil">
+              <div class="papan-aset" id="prevTtd"><span>Belum ada TTD</span></div>
+              <div>
+                <b>Tanda Tangan</b>
+                <small>Opsional · PNG berlatar transparan</small>
+                <div class="aksi-baris">
+                  <label class="tautan">Unggah<input type="file" id="inputTtd" accept=".png,.jpg,.jpeg" hidden></label>
+                  <button type="button" class="tautan" id="hapusTtd" hidden>Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bidang-form">
+            <label class="penuh"><span class="mono">Nama Kepala BPS</span><input id="pengNama" type="text"></label>
+            <label><span class="mono">Tempat</span><input id="pengTempat" type="text"></label>
+            <label><span class="mono">Bulan (ID)</span><input id="pengBulanId" type="text"></label>
+            <label><span class="mono">Month (EN)</span><input id="pengBulanEn" type="text"></label>
+            <label><span class="mono">Jabatan (ID)</span><textarea id="pengJabId" rows="2"></textarea></label>
+            <label class="penuh"><span class="mono">Position (EN)</span><textarea id="pengJabEn" rows="2"></textarea></label>
+            <label class="penuh"><span class="mono">Teks Kata Pengantar (ID) · token: {kabupaten}, {tahun}</span><textarea id="pengTeksId" rows="8"></textarea></label>
+            <label class="penuh"><span class="mono">Preface Text (EN) · tokens: {kabupaten_en}, {tahun}</span><textarea id="pengTeksEn" rows="8"></textarea></label>
+          </div>
+          <div class="aksi-bawah">
+            <button type="button" class="pil hitam" id="btnSimpanPengantar">Simpan Kata Pengantar</button>
+          </div>
+        </section>
+
+        <!-- Tab 4: Tim & Katalog -->
+        <section class="kartu tab-desain" data-tab="tim" hidden>
+          <h3>Tim Penyusun</h3>
+          <p class="ket-kartu">Pisahkan beberapa nama dengan titik koma ( ; ).</p>
+          <div class="bidang-form">
+            <label class="penuh"><span class="mono">Pengarah / Director</span><input id="timPengarah" type="text"></label>
+            <label class="penuh"><span class="mono">Penanggung Jawab / Person in Charge</span><input id="timPj" type="text"></label>
+            <label class="penuh"><span class="mono">Penyunting / Editors</span><input id="timPenyunting" type="text"></label>
+            <label class="penuh"><span class="mono">Pengolah Data / Data Processors</span><input id="timPengolah" type="text"></label>
+            <label class="penuh"><span class="mono">Penata Letak / Layout Designers</span><input id="timPenata" type="text"></label>
+          </div>
+          <div class="aksi-bawah">
+            <button type="button" class="pil hitam" id="btnSimpanTim">Simpan Tim Penyusun</button>
+          </div>
+
+          <hr class="pemisah">
+          <h3>Katalog Publikasi (Edisi <span id="katEdisiLabel">2026</span>)</h3>
+          <p class="ket-kartu">Volume dan 2 digit tahun nomor publikasi maju otomatis per edisi. Jumlah halaman (romawi+arab) dihitung otomatis saat menyusun PDF.</p>
+          <div class="bidang-form">
+            <label><span class="mono">Volume</span><input id="katVolume" type="number" min="1"></label>
+            <label><span class="mono">Nomor Publikasi</span><input id="katNomor" type="text"></label>
+            <label><span class="mono">Kode Katalog</span><input id="katKode" type="text"></label>
+            <label><span class="mono">ISSN</span><input id="katIssn" type="text"></label>
+            <label><span class="mono">Ukuran Buku</span><input id="katUkuran" type="text"></label>
+            <label><span class="mono">Sumber Ilustrasi</span><input id="katIlustrasi" type="text"></label>
+            <label class="penuh"><span class="mono">Penyusun (ID)</span><input id="katPenyusunId" type="text"></label>
+            <label class="penuh"><span class="mono">Drafter (EN)</span><input id="katPenyusunEn" type="text"></label>
+          </div>
+          <div class="aksi-bawah">
+            <button type="button" class="pil hitam" id="btnSimpanKatalog">Simpan Katalog</button>
+          </div>
+        </section>
+
+        <!-- Tab 5: Warna Tema -->
+        <section class="kartu tab-desain" data-tab="warna" hidden>
+          <div class="kepala-kartu">
+            <div>
+              <h3>Warna Tema Publikasi (PDF &amp; IDML)</h3>
+              <p class="ket-kartu">Pilih salah satu preset atau sesuaikan 5 peran warna secara individual. Perubahan langsung diterapkan pada PDF B5 maupun swatch Adobe InDesign.</p>
+            </div>
+            <button type="button" class="tautan" id="btnResetWarna">Kembalikan Oranye Podes</button>
+          </div>
+          <div class="grid-preset" id="gridPresetWarna"></div>
+          <div class="daftar-peran-warna" id="daftarPeranWarna"></div>
+          <div class="aksi-bawah">
+            <button type="button" class="pil hitam" id="btnSimpanWarna">Terapkan Warna</button>
+          </div>
+        </section>
+
+        <!-- Tab 6: Template IDML -->
+        <section class="kartu tab-desain" data-tab="idml" hidden>
+          <div class="kepala-kartu">
+            <div>
+              <h3>Template Adobe InDesign (.idml)</h3>
+              <p class="ket-kartu">Template resmi <i>Publikasi Podes 2026 - Kabko.idml</i> sudah tertanam sebagai bawaan. Jika BPS Pusat merilis template baru di tahun mendatang, unggah berkas .idml barunya di sini.</p>
+            </div>
+          </div>
+          <div class="kotak-info-idml">
+            <div>
+              <span class="mono kecil">TEMPLATE AKTIF</span>
+              <b id="namaTemplateIdml">Publikasi Podes 2026 - Kabko.idml</b>
+              <small id="statusTemplateIdml">Template bawaan aplikasi</small>
+            </div>
+            <div class="aksi-baris">
+              <label class="pil hitam kecil-pil" for="inputIdmlKustom" tabindex="0">Unggah .idml baru</label>
+              <input type="file" id="inputIdmlKustom" accept=".idml" hidden>
+              <button type="button" class="tautan" id="hapusIdmlKustom" hidden>Pakai bawaan</button>
+            </div>
+          </div>
+          <p class="catatan-teknis">Catatan: Penjelasan Teknis Umum &amp; Bab 1–11 menggunakan naskah baku BPS Pusat dari template dan otomatis menyesuaikan tahun &amp; wilayah.</p>
+        </section>
+      </div>
+
+      <aside class="kolom-pratinjau-desain">
+        <div class="kartu kartu-pratinjau-mini">
+          <span class="mono kecil" id="labelPratinjauDesain">PRATINJAU SAMPUL DEPAN</span>
+          <div class="bingkai-b5">
+            <img id="imgPratinjauDesain" src="/podes/api/desain/pratinjau/sampul_depan?lebar=480" alt="Pratinjau desain">
+          </div>
+          <div class="pratinjau-palet" id="pratinjauPaletMini"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= 03 SUSUN ======================= -->
+  <section class="layar" id="layar-susun" hidden>
+    <div class="kepala">
+      <div>
+        <span class="mono alis">03 / PERIKSA &amp; SUSUN PUBLIKASI</span>
+        <h2 id="judulSusun">Susun Publikasi 2026</h2>
+        <div class="meta"><span>Hasil disimpan otomatis di folder dokumen lokal komputer Anda.</span></div>
+      </div>
+      <div class="aksi-kepala">
+        <button type="button" class="pil" id="btnBukaFolder">Buka Folder Hasil</button>
+      </div>
+    </div>
+
+    <div class="kerja-susun">
+      <div class="kolom-susun-kiri">
+        <section class="kartu">
+          <h3>Daftar Periksa Sebelum Susun</h3>
+          <ul class="daftar-periksa" id="daftarPeriksa"></ul>
+        </section>
+
+        <section class="kartu">
+          <h3>Susun Berkas Publikasi</h3>
+          <label class="cek-acuan"><input type="checkbox" id="cekTandaiKosong"> Tandai sel kosong berwarna merah muda pada PDF pratinjau</label>
+          <div class="tombol-susun-grup">
+            <button type="button" class="pil hitam" id="btnSusunKeduanya">Susun PDF + IDML Sekaligus</button>
+            <button type="button" class="pil" id="btnSusunPdf">Susun PDF B5 Saja</button>
+            <button type="button" class="pil" id="btnSusunIdml">Buat Paket IDML Saja</button>
+            <button type="button" class="pil" id="btnEksporInDesign" hidden>Ekspor PDF lewat Adobe InDesign</button>
+          </div>
+          <div class="status-susun" id="statusSusun" hidden></div>
+          <div class="peringatan-susun" id="peringatanSusun" hidden></div>
+
+          <div class="kartu-unduh" id="kotakUnduh" hidden>
+            <span class="mono kecil">BERKAS SIAP UNDUH</span>
+            <div class="daftar-unduh" id="daftarUnduh"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="kartu panel-buku">
+        <div class="kepala-buku">
+          <div>
+            <span class="mono kecil" id="infoBukuHal">PRATINJAU BUKU B5</span>
+            <h3 id="judulBukuPratinjau">Belum ada PDF disusun</h3>
+          </div>
+          <div class="kontrol-buku" id="kontrolBuku" hidden>
+            <select id="lompatBab" aria-label="Lompat ke bagian"></select>
+            <button type="button" class="tombol-ikon" id="halPrev" title="Spread sebelumnya">&#8249;</button>
+            <span class="mono" id="nomorSpread">1 / 1</span>
+            <button type="button" class="tombol-ikon" id="halNext" title="Spread berikutnya">&#8250;</button>
+            <button type="button" class="pil kecil-pil" id="btnPerbesar">Perbesar</button>
+          </div>
+        </div>
+        <div class="panggung-spread" id="panggungSpread">
+          <div class="kosong-tengah">Klik <b>Susun PDF B5</b> atau <b>Susun PDF + IDML Sekaligus</b> untuk melihat pratinjau buku berhadapan di sini.</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ======================= PANDUAN ======================= -->
+  <section class="layar" id="layar-panduan" hidden>
+    <div class="kepala">
+      <div>
+        <span class="mono alis">PANDUAN RINGKAS</span>
+        <h2>Cara Memakai Otomasi Podes</h2>
+        <div class="meta"><span>Dari data mentah desa atau olahan SPSS hingga publikasi PDF &amp; paket InDesign siap cetak.</span></div>
+      </div>
+    </div>
+    <div class="kartu isi-panduan">
+      <h3>1. Unggah Data (Mentah atau Olahan SPSS)</h3>
+      <p>Buka tahap <b>01 Data</b> lalu seret atau unggah salah satu dari dua sumber berikut:</p>
+      <ul>
+        <li><b>Data mentah Podes (paling praktis):</b> berkas Excel multi-sheet (<code>part-1</code> &amp; <code>part-2</code>), Excel gabungan satu sheet, atau pilih bersamaan pasangan berkas DBF (<code>part-1.dbf</code> + <code>part-2.dbf</code>). Aplikasi otomatis menghitung seluruh 62 tabel, Lampiran 1, serta 100% angka Infografis Bab 1–11 tanpa perlu menjalankan SPSS.</li>
+        <li><b>Excel hasil olahan SPSS:</b> baik yang sudah dipisah 62 sheet maupun 1 sheet mentah langsung ekspor SPSS (<code>HASIL OLAHAN SPSS</code>).</li>
+      </ul>
+      <p>Semua data mikro yang diunggah diolah sementara di memori lalu langsung dibersihkan—tidak pernah ikut tersimpan ke berkas aplikasi.</p>
+
+      <h3>2. Salin Angka Infografis &amp; Perbarui Desain Canva</h3>
+      <p>Klik <b>Angka Infografis Bab 1–11</b> di kolom kiri tahap 01 Data untuk menyalin angka setiap bab ke desain pembatas Bab di Canva. Setelah diekspor dari Canva (PNG/JPG atau 1 PDF multi-halaman ukuran B5), unggah di tahap <b>02 Desain → Halaman &amp; Kuesioner</b>.</p>
+
+      <h3>3. Susun PDF Langsung &amp; Paket Adobe InDesign (.idml)</h3>
+      <p>Di tahap <b>03 Susun</b>, periksa daftar kesiapan, lalu pilih:</p>
+      <ul>
+        <li><b>Susun PDF B5:</b> menghasilkan buku B5 (17,6 × 25 cm) siap rilis tanpa perlu Adobe InDesign, lengkap dengan Daftar Isi, Daftar Tabel, Penjelasan Teknis 2 kolom, seluruh 62 tabel, dan seluruh halaman Kuesioner PDF.</li>
+        <li><b>Buat Paket IDML:</b> mengisi template resmi BPS <code>.idml</code> lengkap dengan folder <code>Links/</code> dan arsip <code>.zip</code> yang siap dibuka dan diedit lanjutan di Adobe InDesign.</li>
+        <li><b>Ekspor lewat Adobe InDesign:</b> muncul otomatis jika Adobe InDesign terpasang di komputer Anda.</li>
+      </ul>
+
+      <h3>4. Mengubah atau Menambah Tabel di Tahun Mendatang</h3>
+      <p>Daftar tabel, judul, susunan kolom, dan aturan agregasi data mentah tersimpan secara terpisah di berkas <code>template/katalog_podes.json</code> dan <code>template/skema_mentah.json</code>. Bila BPS Pusat mengubah daftar tabel atau variabel kuesioner di tahun berikutnya, cukup perbarui berkas katalog tersebut atau unggah template <code>.idml</code> baru di tahap 02 Desain.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Cari Cepat (Ctrl+K) -->
+<div class="modal-latar" id="modalCari" hidden>
+  <div class="modal-kotak">
+    <input id="inputCariGlobal" type="search" placeholder="Ketik nomor atau nama tabel (mis. 2.6, bencana, puskesmas, infografis)..." autocomplete="off">
+    <div class="hasil-cari-global" id="hasilCariGlobal"></div>
+  </div>
+</div>
+
+<!-- Modal Ganti Edisi -->
+<div class="modal-latar" id="modalEdisi" hidden>
+  <div class="modal-kotak kecil-modal">
+    <h3>Pilih atau Tambah Tahun Edisi</h3>
+    <div class="daftar-edisi" id="daftarEdisiModal"></div>
+    <div class="baris-tambah-edisi">
+      <input id="inputTahunBaru" type="number" min="2020" max="2099" placeholder="Tahun baru (mis. 2027)">
+      <button type="button" class="pil hitam kecil-pil" id="btnTambahEdisi">Pakai Tahun</button>
+    </div>
+    <div class="aksi-bawah"><button type="button" class="tautan" id="tutupModalEdisi">Tutup</button></div>
+  </div>
+</div>
+
+<!-- Modal Perbesar Halaman PDF -->
+<div class="modal-latar" id="modalZoom" hidden>
+  <div class="modal-zoom">
+    <div class="toolbar-zoom">
+      <span class="mono" id="labelZoom">Halaman 1</span>
+      <div class="aksi-baris">
+        <button type="button" class="pil kecil-pil" id="zoomPrev">&#8249; Sebelumnya</button>
+        <button type="button" class="pil kecil-pil" id="zoomNext">Berikutnya &#8250;</button>
+        <button type="button" class="pil hitam kecil-pil" id="tutupZoom">Tutup (Esc)</button>
+      </div>
+    </div>
+    <div class="isi-zoom"><img id="imgZoom" alt="Halaman diperbesar"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/podes/static/js/podes.js?v=__V__"></script>
+</body>
+</html>
