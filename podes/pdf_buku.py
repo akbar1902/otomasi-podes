@@ -1486,55 +1486,67 @@ class _PenyusunBuku:
         ftr_kanan_en: str | None = None,
         mode_bab: bool = False,
     ) -> None:
-        gutter = 16.0
-        col_w = (KONTEN_LEBAR - gutter) / 2.0
+        # Geometri presisi mengikuti publikasi resmi 2025 (lebar total ~405.3 pt, teks 174.2 pt/kolom)
+        gutter = 15.7
+        col_w = 194.8
         f_id, f_en = self.fonts["s_reg"], self.fonts["s_it"]
         uk = 10.0
         spasi = 15.0
-        indent_gantung = 19.8
+        indent_gantung = 20.6   # 78.0 - 56.7 = 21.3 -> nomor di +1.4, teks di +20.6 (lebar teks = 174.2 pt)
+        sub_pref_x = 24.5       # 81.2 - 56.7 (posisi huruf a., b., c.)
+        sub_indent = 42.5       # 99.2 - 56.7 (teks sub-poin rata gantung sejajar)
 
-        # Kelompokkan entri menjadi pasangan item bernomor (1 item + sub-item di bawahnya)
-        # agar nomor 1., 2., 3., ... sejajar horizontal antara kolom ID dan EN seperti publikasi resmi 2025!
-        def kelompok_item(daftar: list[dict], font: fitz.Font) -> list[list[tuple[str, str, float, bool, float]]]:
-            # Tiap kelompok berisi list of (pref_x0, teks, indent_x, is_last_of_parag, extra_after)
-            kelompok: list[list[tuple[str, str, float, bool, float]]] = []
+        # Ubah tiap entri (baik item bernomor 1., 2., ... maupun sub-poin a., b., c.)
+        # menjadi baris tersinkronisasi per entri antara kolom ID dan EN.
+        # Sub-poin a., b., c. memakai spasi rapat (gap=0.0) persis acuan 2025;
+        # jeda antar item bernomor adalah 14.0 pt (total dy = 29.0 pt).
+        def siapkan_entri(daftar: list[dict], font: fitz.Font) -> list[tuple[str, list[tuple[str, float, str, float, bool]]]]:
+            # list of (level, list of (pref, pref_x, teks, indent_x, is_last))
+            out: list[tuple[str, list[tuple[str, float, str, float, bool]]]] = []
             no_item = 0
             for ent in daftar:
                 lvl = ent.get("level", "item")
                 t = _subs_teks(ent.get("teks", ""), self.edisi, self.wil).strip()
                 if not t:
                     continue
-                if lvl == "item" or not kelompok:
+                m_sub = re.match(r"^([a-z]\.)\s+(.*)$", t)
+                if lvl == "sub" or m_sub:
+                    pref_s = m_sub.group(1) if m_sub else ""
+                    isi_s = m_sub.group(2) if m_sub else t
+                    w_sub = col_w - sub_indent
+                    brs = _bungkus(isi_s, font, uk, w_sub)
+                    baris_ent = [
+                        (pref_s if i == 0 else "", sub_pref_x, b, sub_indent, i == len(brs) - 1)
+                        for i, b in enumerate(brs)
+                    ]
+                    out.append(("sub", baris_ent))
+                else:
                     no_item += 1
                     pref = f"{no_item}."
                     w_isi = col_w - indent_gantung
                     brs = _bungkus(t, font, uk, w_isi)
-                    baris_grp = [
-                        (pref if i == 0 else "", b, indent_gantung, i == len(brs) - 1, 0.0)
+                    baris_ent = [
+                        (pref if i == 0 else "", 1.4, b, indent_gantung, i == len(brs) - 1)
                         for i, b in enumerate(brs)
                     ]
-                    kelompok.append(baris_grp)
-                else:
-                    ind_sub = indent_gantung + 10.0
-                    brs = _bungkus(t, font, uk, col_w - ind_sub)
-                    for i, b in enumerate(brs):
-                        kelompok[-1].append(("", b, ind_sub, i == len(brs) - 1, 3.0 if i == len(brs) - 1 else 0.0))
-            return kelompok
+                    out.append(("item", baris_ent))
+            return out
 
-        grp_id = kelompok_item(blok.get("id", []), f_id)
-        grp_en = kelompok_item(blok.get("en", []), f_en)
-        n_grp = max(len(grp_id), len(grp_en))
+        ent_id = siapkan_entri(blok.get("id", []), f_id)
+        ent_en = siapkan_entri(blok.get("en", []), f_en)
+        n_ent = max(len(ent_id), len(ent_en))
 
         judul_id_brs = _bungkus(judul_id, self.fonts["m_bold"], 12.0, col_w)
         judul_en_brs = _bungkus(judul_en, self.fonts["m_bold_it"], 12.0, col_w)
-        batas_bawah = Y_BAWAH - 6.0
+        # Acuan 2025: baseline baris terakhir di ~651.5 pt (y0=641.2)
+        batas_bawah = 656.0
 
         hal_ke = 0
         page: fitz.Page | None = None
         tw: _TulisHalaman | None = None
         x0 = MARGIN_DALAM
         x_en = x0 + col_w + gutter
-        y_cur = Y_ATAS + 14.0
+        y_cur = 84.0
 
         def buka_hal_pt() -> None:
             nonlocal hal_ke, page, tw, x0, x_en, y_cur
@@ -1556,23 +1568,27 @@ class _PenyusunBuku:
             x0, _ = self._x_konten(idx)
             x_en = x0 + col_w + gutter
             if hal_ke == 1:
-                y_j = 88.0 if not mode_bab else 84.0
+                y_j = 88.5 if not mode_bab else 88.5
                 for j_i, br in enumerate(judul_id_brs):
-                    tw.teks(x0, y_j + j_i * 14.5, br, self.fonts["m_bold"], 12.0, self.palet["aksen"], "tengah", col_w)
+                    tw.teks(x0, y_j + j_i * 14.4, br, self.fonts["m_bold"], 12.0, self.palet["aksen"], "tengah", col_w)
                 for j_i, br in enumerate(judul_en_brs):
-                    tw.teks(x_en, y_j + j_i * 14.5, br, self.fonts["m_bold_it"], 12.0, self.palet["aksen"], "tengah", col_w)
+                    tw.teks(x_en, y_j + j_i * 14.4, br, self.fonts["m_bold_it"], 12.0, self.palet["aksen"], "tengah", col_w)
                 n_j = max(len(judul_id_brs), len(judul_en_brs))
-                y_cur = y_j + n_j * 14.5 + 14.0
+                y_cur = y_j + n_j * 14.4 + (11.5 if not mode_bab else 9.0)
             else:
-                y_cur = 82.0
+                y_cur = 84.0
 
         buka_hal_pt()
 
-        for gi in range(n_grp):
-            lines_id = grp_id[gi] if gi < len(grp_id) else []
-            lines_en = grp_en[gi] if gi < len(grp_en) else []
-            # Jika sisa ruang tidak cukup minimal 2 baris untuk memulai item baru, pindah halaman dulu
-            if y_cur + spasi * 2.0 > batas_bawah:
+        for gi in range(n_ent):
+            lvl_id, lines_id = ent_id[gi] if gi < len(ent_id) else ("item", [])
+            lvl_en, lines_en = ent_en[gi] if gi < len(ent_en) else ("item", [])
+            lvl_cur = "sub" if (lvl_id == "sub" or lvl_en == "sub") else "item"
+            # Tambahkan jeda antar item bernomor SEBELUM item berikutnya (bukan setelah sub-poin a/b/c)
+            if gi > 0 and lvl_cur == "item":
+                y_cur += 14.0
+
+            if y_cur + spasi > batas_bawah:
                 buka_hal_pt()
 
             i_id = 0
@@ -1581,34 +1597,34 @@ class _PenyusunBuku:
                 y_id = y_cur
                 y_en = y_cur
                 assert tw is not None
-                while i_id < len(lines_id) and (y_id + spasi) <= batas_bawah:
-                    pref, t, ind, is_last, ext = lines_id[i_id]
+                while i_id < len(lines_id) and y_id <= batas_bawah:
+                    pref, pref_x, t, ind, is_last = lines_id[i_id]
                     if pref:
-                        tw.teks(x0 + 1.4, y_id, pref, f_id, uk, HITAM)
+                        tw.teks(x0 + pref_x, y_id, pref, f_id, uk, HITAM)
                     w_baris = col_w - ind
                     if not is_last:
                         tw.teks_justify(x0 + ind, y_id, t, f_id, uk, w_baris, HITAM)
                     else:
                         tw.teks(x0 + ind, y_id, t, f_id, uk, HITAM)
-                    y_id += spasi + ext
+                    y_id += spasi
                     i_id += 1
 
-                while i_en < len(lines_en) and (y_en + spasi) <= batas_bawah:
-                    pref, t, ind, is_last, ext = lines_en[i_en]
+                while i_en < len(lines_en) and y_en <= batas_bawah:
+                    pref, pref_x, t, ind, is_last = lines_en[i_en]
                     if pref:
-                        tw.teks(x_en + 1.4, y_en, pref, f_en, uk, HITAM)
+                        tw.teks(x_en + pref_x, y_en, pref, f_en, uk, HITAM)
                     w_baris = col_w - ind
                     if not is_last:
                         tw.teks_justify(x_en + ind, y_en, t, f_en, uk, w_baris, HITAM)
                     else:
                         tw.teks(x_en + ind, y_en, t, f_en, uk, HITAM)
-                    y_en += spasi + ext
+                    y_en += spasi
                     i_en += 1
 
                 if i_id < len(lines_id) or i_en < len(lines_en):
                     buka_hal_pt()
                 else:
-                    y_cur = max(y_id, y_en) + 12.0
+                    y_cur = max(y_id, y_en)
 
         if tw is not None and page is not None:
             tw.selesai()
