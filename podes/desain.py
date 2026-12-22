@@ -12,6 +12,7 @@ from pathlib import Path
 import pymupdf as fitz
 from PIL import Image
 
+from .dekorasi import TEMA_BAWAAN, TEMA_DEKORASI, TEMA_DEKORASI_MAP, normalisasi_tema, render_dekor_tema
 from .lokasi import TEMPLATE_BAWAAN
 
 SLOT_HALAMAN: tuple[tuple[str, str], ...] = (
@@ -33,7 +34,45 @@ SLOT_HALAMAN: tuple[tuple[str, str], ...] = (
 )
 
 SLOT_HALAMAN_KUNCI = {k for k, _ in SLOT_HALAMAN}
+SLOT_DEKOR: tuple[tuple[str, str, str], ...] = (
+    ("dekor_header", "Pita Atas Halaman", "Pita miring di tepi atas seluruh halaman isi (otomatis dicerminkan di halaman genap)."),
+    ("dekor_footer", "Siluet Bawah & Nomor Halaman", "Ilustrasi mini di samping lingkaran nomor halaman pada tepi bawah halaman isi."),
+    ("dekor_katalog", "Ilustrasi Atas Katalog", "Dekorasi ilustrasi di bagian atas Halaman Katalog (hal. ii)."),
+    ("dekor_tim", "Ilustrasi Bawah Tim Penyusun", "Dekorasi ilustrasi di bagian bawah halaman Tim Penyusun (hal. iii)."),
+    ("dekor_pengantar", "Tepi Samping Kata Pengantar", "Dekorasi vertikal di tepi kiri Kata Pengantar dan dicerminkan di tepi kanan Preface."),
+)
+SLOT_DEKOR_KUNCI = {k for k, _, _ in SLOT_DEKOR}
 SLOT_KHUSUS = {"kuesioner", "foto_kepala", "ttd", "idml_kustom"}
+
+PERAN_TIM_BAWAAN: tuple[tuple[str, str, str], ...] = (
+    ("pengarah", "Pengarah", "Director"),
+    ("penanggung_jawab", "Penanggung Jawab", "Person in Charge"),
+    ("penyunting", "Penyunting", "Editors"),
+    ("pengolah", "Pengolah Data, Penulis Naskah, dan Penerjemah", "Data Processors, Writers, and Translators"),
+    ("penata_letak", "Penata Letak", "Layouters"),
+)
+
+KOLOM_KATALOG_TEKS: tuple[str, ...] = (
+    "volume",
+    "nomor_publikasi",
+    "kode_katalog",
+    "issn",
+    "isbn",
+    "ukuran_buku",
+    "tanggal_terbit_id",
+    "tanggal_terbit_en",
+    "penyusun_id",
+    "penyusun_en",
+    "penyusun_naskah_id",
+    "penyusun_naskah_en",
+    "penyunting_id",
+    "penyunting_en",
+    "pembuat_kover_id",
+    "pembuat_kover_en",
+    "penerbit_id",
+    "penerbit_en",
+    "sumber_ilustrasi",
+)
 
 
 class GalatDesain(Exception):
@@ -108,7 +147,7 @@ class SimpananDesain:
         return None
 
     def _validasi_slot(self, slot: str) -> str:
-        if slot not in SLOT_HALAMAN_KUNCI and slot not in SLOT_KHUSUS:
+        if slot not in SLOT_HALAMAN_KUNCI and slot not in SLOT_DEKOR_KUNCI and slot not in SLOT_KHUSUS:
             raise GalatDesain(f"Slot desain tidak dikenal: {slot}")
         return slot
 
@@ -135,20 +174,55 @@ class SimpananDesain:
         vol_ac = int(b.get("volume_acuan", 2))
         no_ac = str(b.get("nomor_acuan", "19020.25019"))
         delta = edisi - th_ac
+        peny_id_b = b.get("penyusun_id", "Badan Pusat Statistik Kabupaten Belitung")
+        peny_en_b = b.get("penyusun_en", "BPS-Statistics of Belitung Regency")
         dasar = {
             "volume": max(1, vol_ac + delta),
             "nomor_publikasi": _majukan_nomor_publikasi(no_ac, th_ac, edisi),
             "kode_katalog": b.get("kode_katalog", "1105014.1902"),
             "issn": b.get("issn", "-"),
+            "isbn": b.get("isbn", ""),
             "ukuran_buku": b.get("ukuran_buku", "17,6 cm x 25 cm"),
-            "penyusun_id": b.get("penyusun_id", "Badan Pusat Statistik Kabupaten Belitung"),
-            "penyusun_en": b.get("penyusun_en", "BPS-Statistics of Belitung Regency"),
+            "tanggal_terbit_id": b.get("tanggal_terbit_id", ""),
+            "tanggal_terbit_en": b.get("tanggal_terbit_en", ""),
+            "penyusun_id": peny_id_b,
+            "penyusun_en": peny_en_b,
+            "penyusun_naskah_id": b.get("penyusun_naskah_id", peny_id_b),
+            "penyusun_naskah_en": b.get("penyusun_naskah_en", peny_en_b),
+            "penyunting_id": b.get("penyunting_id", peny_id_b),
+            "penyunting_en": b.get("penyunting_en", peny_en_b),
+            "pembuat_kover_id": b.get("pembuat_kover_id", peny_id_b),
+            "pembuat_kover_en": b.get("pembuat_kover_en", peny_en_b),
+            "penerbit_id": b.get("penerbit_id", ""),
+            "penerbit_en": b.get("penerbit_en", ""),
             "sumber_ilustrasi": b.get("sumber_ilustrasi", "canva.com, freepik.com, unsplash.com"),
         }
         mentah = self._baca_mentah()
         kustom_ed = mentah.get("katalog_per_edisi", {}).get(str(edisi), {})
-        dasar.update({k: v for k, v in kustom_ed.items() if v is not None})
+        if isinstance(kustom_ed, dict):
+            for kunci_lama, turunan in (
+                ("penyusun_id", ("penyusun_naskah_id", "penyunting_id", "pembuat_kover_id")),
+                ("penyusun_en", ("penyusun_naskah_en", "penyunting_en", "pembuat_kover_en")),
+            ):
+                if kunci_lama in kustom_ed and kustom_ed[kunci_lama] is not None:
+                    for t_k in turunan:
+                        if t_k not in kustom_ed:
+                            dasar[t_k] = kustom_ed[kunci_lama]
+            dasar.update({k: v for k, v in kustom_ed.items() if v is not None})
         return dasar
+
+    def tema_dekorasi(self) -> str:
+        return normalisasi_tema(self._baca_mentah().get("tema_dekorasi", TEMA_BAWAAN))
+
+    def simpan_tema_dekorasi(self, tema_id: str) -> str:
+        tid = (tema_id or "").strip().lower()
+        if tid not in TEMA_DEKORASI_MAP:
+            raise GalatDesain(f"Template dekorasi tidak dikenal: {tema_id}")
+        with self._kunci:
+            m = self._baca_mentah()
+            m["tema_dekorasi"] = tid
+            self._simpan_mentah(m)
+        return tid
 
     def baca(self, edisi: int) -> dict:
         bawaan = self._muat_bawaan()
@@ -162,6 +236,20 @@ class SimpananDesain:
             halaman[kode] = {
                 "kode": kode,
                 "label": label,
+                "kustom": pk is not None,
+                "ada": aktif is not None,
+                "nama": aktif.name if aktif else "",
+            }
+
+        dekorasi = {}
+        for kode, label, ket in SLOT_DEKOR:
+            pk = self._cari_kustom_slot(kode)
+            pb = self._cari_bawaan_slot(kode)
+            aktif = pk or pb
+            dekorasi[kode] = {
+                "kode": kode,
+                "label": label,
+                "ket": ket,
                 "kustom": pk is not None,
                 "ada": aktif is not None,
                 "nama": aktif.name if aktif else "",
@@ -184,15 +272,46 @@ class SimpananDesain:
             "nama": mentah.get("nama_idml_kustom", pidml.name) if pidml_k else (pidml.name if pidml else ""),
         }
 
-        pengantar = dict(bawaan.get("pengantar", {}))
-        pengantar.update(mentah.get("pengantar", {}))
-        tim = dict(bawaan.get("tim", {}))
-        tim.update(mentah.get("tim", {}))
+        pengantar_bawaan = dict(bawaan.get("pengantar", {}))
+        pengantar_ovr = mentah.get("pengantar", {}) if isinstance(mentah.get("pengantar"), dict) else {}
+        pengantar = dict(pengantar_bawaan)
+        pengantar.update(pengantar_ovr)
+
+        tim_bawaan = dict(bawaan.get("tim", {}))
+        tim_ovr = mentah.get("tim", {}) if isinstance(mentah.get("tim"), dict) else {}
+        tim = dict(tim_bawaan)
+        tim.update(tim_ovr)
+        peran_kustom = tim_ovr.get("peran_kustom")
+        if isinstance(peran_kustom, list) and peran_kustom:
+            peran_aktif = [
+                {
+                    "judul_id": str(pr.get("judul_id", "")).strip(),
+                    "judul_en": str(pr.get("judul_en", "")).strip(),
+                    "nama": str(pr.get("nama", "")).strip(),
+                }
+                for pr in peran_kustom
+                if isinstance(pr, dict) and (str(pr.get("judul_id", "")).strip() or str(pr.get("judul_en", "")).strip() or str(pr.get("nama", "")).strip())
+            ]
+            tim["peran_kustom"] = peran_aktif
+            tim["peran_aktif"] = peran_aktif
+            tim["kustom_peran"] = True
+        else:
+            tim["peran_aktif"] = [
+                {"kunci": k, "judul_id": j_id, "judul_en": j_en, "nama": str(tim.get(k, ""))}
+                for k, j_id, j_en in PERAN_TIM_BAWAAN
+            ]
+            tim["kustom_peran"] = False
+
+        kat_ovr = mentah.get("katalog_per_edisi", {}).get(str(edisi), {})
 
         return {
             "edisi": edisi,
             "halaman": halaman,
             "urutan_halaman": [k for k, _ in SLOT_HALAMAN],
+            "dekorasi": dekorasi,
+            "daftar_dekor": [{"kode": k, "label": lbl, "ket": ket} for k, lbl, ket in SLOT_DEKOR],
+            "tema_dekorasi": self.tema_dekorasi(),
+            "daftar_tema_dekor": list(TEMA_DEKORASI),
             "kuesioner": kuesioner,
             "foto_kepala": {
                 "ada": self.path_aset("foto_kepala") is not None,
@@ -200,13 +319,17 @@ class SimpananDesain:
             },
             "ttd": {"ada": self._cari_kustom_slot("ttd") is not None},
             "pengantar": pengantar,
+            "pengantar_disunting": bool(pengantar_ovr),
             "tim": tim,
+            "tim_disunting": bool(tim_ovr),
+            "peran_tim_bawaan": [{"kunci": k, "judul_id": j_id, "judul_en": j_en} for k, j_id, j_en in PERAN_TIM_BAWAAN],
             "katalog": self.baca_katalog_edisi(edisi),
+            "katalog_disunting": bool(isinstance(kat_ovr, dict) and kat_ovr),
             "idml": idml_info,
         }
 
     def simpan_slot(self, slot: str, nama_file: str, isi: bytes) -> dict:
-        if slot not in SLOT_HALAMAN_KUNCI and slot not in SLOT_KHUSUS:
+        if slot not in SLOT_HALAMAN_KUNCI and slot not in SLOT_DEKOR_KUNCI and slot not in SLOT_KHUSUS:
             raise GalatDesain(f"Slot desain tidak dikenal: {slot}")
         ext = Path(nama_file).suffix.lower()
         if slot == "kuesioner":
@@ -390,20 +513,72 @@ class SimpananDesain:
                 raise GalatDesain("Tahun edisi wajib diisi untuk menyimpan Katalog.")
             per_ed = m.setdefault("katalog_per_edisi", {})
             ent = per_ed.setdefault(str(edisi), {})
-            for k in ("volume", "nomor_publikasi", "kode_katalog", "issn", "ukuran_buku", "penyusun_id", "penyusun_en", "sumber_ilustrasi"):
+            for k in KOLOM_KATALOG_TEKS:
                 if k in data:
-                    ent[k] = int(data[k]) if k == "volume" and str(data[k]).isdigit() else str(data[k]).strip()
+                    ent[k] = int(data[k]) if k == "volume" and str(data[k]).isdigit() else str(data[k] if data[k] is not None else "").strip()
             self._simpan_mentah(m)
             return self.baca_katalog_edisi(edisi)
 
         blok = m.setdefault(bagian, {})
+        if bagian == "tim" and "peran_kustom" in data:
+            raw_pk = data.get("peran_kustom")
+            if raw_pk is None:
+                blok.pop("peran_kustom", None)
+            elif isinstance(raw_pk, list):
+                bersih_pk = []
+                for pr in raw_pk:
+                    if not isinstance(pr, dict):
+                        continue
+                    j_id = str(pr.get("judul_id", "")).strip()
+                    j_en = str(pr.get("judul_en", "")).strip()
+                    nama = str(pr.get("nama", "")).strip()
+                    if j_id or j_en or nama:
+                        bersih_pk.append({"judul_id": j_id, "judul_en": j_en, "nama": nama})
+                blok["peran_kustom"] = bersih_pk
+            else:
+                raise GalatDesain("Daftar peran_kustom harus berupa array.")
         for k, v in data.items():
+            if bagian == "tim" and k in ("peran_kustom", "peran_aktif", "kustom_peran"):
+                continue
             blok[k] = str(v) if v is not None else ""
         self._simpan_mentah(m)
         return blok
 
-    def render_pratinjau_slot(self, slot: str, lebar: int = 420, halaman: int = 1) -> bytes | None:
+    def kembalikan_teks(self, bagian: str, edisi: int | None = None) -> dict:
+        if bagian not in ("pengantar", "tim", "katalog"):
+            raise GalatDesain(f"Bagian teks desain tidak dikenal: {bagian}")
+        m = self._baca_mentah()
+        if bagian == "katalog":
+            if edisi is None:
+                raise GalatDesain("Tahun edisi wajib diisi untuk mereset Katalog.")
+            per_ed = m.get("katalog_per_edisi", {})
+            if isinstance(per_ed, dict) and str(edisi) in per_ed:
+                del per_ed[str(edisi)]
+                if not per_ed:
+                    m.pop("katalog_per_edisi", None)
+                self._simpan_mentah(m)
+            return self.baca_katalog_edisi(edisi)
+        if bagian in m:
+            m.pop(bagian, None)
+            self._simpan_mentah(m)
+        return self.baca(edisi or 2026).get(bagian, {})
+
+    def render_pratinjau_slot(
+        self,
+        slot: str,
+        lebar: int = 420,
+        halaman: int = 1,
+        palet_hex: dict[str, str] | None = None,
+    ) -> bytes | None:
         with self._kunci:
+            if slot in SLOT_DEKOR_KUNCI and self._cari_kustom_slot(slot) is None:
+                raw_tema = render_dekor_tema(self.tema_dekorasi(), slot, palet_hex=palet_hex, skala=2.0)
+                if raw_tema:
+                    with Image.open(io.BytesIO(raw_tema)) as im:
+                        im.thumbnail((lebar, int(lebar * 1.6)))
+                        buf = io.BytesIO()
+                        im.save(buf, format="PNG")
+                        return buf.getvalue()
             p = self.path_aset(slot)
             if p is None or not p.exists():
                 return None

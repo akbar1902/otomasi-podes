@@ -42,8 +42,14 @@ class TestIdml(unittest.TestCase):
             self.assertTrue(res["zip"].exists())
             self.assertTrue((res["links"] / "Cover 1 Podes 2026.png").exists())
             self.assertTrue((res["links"] / "HEADER PODES 2026.png").exists())
+            self.assertTrue((res["fonts"] / "Montserrat-Bold.ttf").exists())
+            with zipfile.ZipFile(res["zip"]) as zpkg:
+                self.assertIn("Document fonts/Montserrat-Bold.ttf", zpkg.namelist())
 
             with zipfile.ZipFile(res["idml"]) as zf:
+                fonts_xml = zf.read("Resources/Fonts.xml").decode("utf-8")
+                self.assertIn('PostScriptName="Montserrat-Bold"', fonts_xml)
+                self.assertNotIn('PostScriptName="MontserratRoman-Bold"', fonts_xml)
                 # Syarat Adobe IDML: mimetype harus entri pertama & tidak dikompresi
                 infos = zf.infolist()
                 self.assertEqual(infos[0].filename, "mimetype")

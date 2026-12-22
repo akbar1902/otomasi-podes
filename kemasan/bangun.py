@@ -30,20 +30,33 @@ KATA_TERLARANG = ("podes2026_desa", "gabungan")
 
 
 def buat_ikon(tujuan: Path) -> Path:
-    """Bangun kemasan/ikon.ico multi-resolusi (16..256 px) beridentitas oranye Podes."""
+    """Bangun kemasan/ikon.ico multi-resolusi (16..256 px) — P1 Klaster Desa."""
     tujuan.parent.mkdir(parents=True, exist_ok=True)
-    sz = 256
+    skala = 4  # supersampling 1024 -> 256 agar tepi mulus
+    sz = 256 * skala
     im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    # Latar persegi membulat oranye-terakota Podes
-    dr.rounded_rectangle((8, 8, sz - 8, sz - 8), radius=54, fill=(216, 106, 26, 255))
-    # Siluet rumah/desa putih hangat
-    dr.polygon([(56, 114), (128, 56), (200, 114)], fill=(255, 247, 238, 255))
-    dr.rounded_rectangle((68, 108, 188, 198), radius=14, fill=(255, 247, 238, 255))
-    # Pintu & titik matahari kuning amber
-    dr.rounded_rectangle((108, 134, 148, 198), radius=8, fill=(216, 106, 26, 255))
-    dr.ellipse((114, 86, 142, 114), fill=(251, 175, 37, 255))
-    im.save(tujuan, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    # Latar squircle obsidian (#141413) selaras Otomasi KCDA
+    dr.rounded_rectangle((0, 0, sz - 1, sz - 1), radius=int(57.6 * skala), fill=(20, 20, 19, 255))
+    # Transformasi simbol 0.72x terpusat (128, 128)
+    def t(x: float, y: float) -> tuple[float, float]:
+        return ((128 + (x - 128) * 0.72) * skala, (128 + (y - 128) * 0.72) * skala)
+
+    def kotak(x: float, y: float, w: float, h: float, r: float, warna: tuple[int, int, int, int]) -> None:
+        x0, y0 = t(x, y)
+        x1, y1 = t(x + w, y + h)
+        dr.rounded_rectangle((x0, y0, x1, y1), radius=int(r * 0.72 * skala), fill=warna)
+
+    kertas = (252, 252, 251, 255)
+    terakota = (224, 114, 36, 255)
+    kotak(34, 34, 84, 84, 22, kertas)
+    kotak(34, 138, 84, 84, 22, kertas)
+    kotak(138, 138, 84, 84, 22, kertas)
+    cx0, cy0 = t(180 - 43, 76 - 43)
+    cx1, cy1 = t(180 + 43, 76 + 43)
+    dr.ellipse((cx0, cy0, cx1, cy1), fill=terakota)
+    im256 = im.resize((256, 256), Image.Resampling.LANCZOS)
+    im256.save(tujuan, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     return tujuan
 
 

@@ -16,6 +16,10 @@ def _fmt(val: int | float | None) -> str:
     return f"{_n(val):,}".replace(",", ".")
 
 
+def _vs_en(val: int) -> str:
+    return f"{_fmt(val)} {'village/subdistrict' if val == 1 else 'villages/subdistricts'}"
+
+
 def _rangkai_daftar_id(bagian: list[str]) -> str:
     if not bagian:
         return ""
@@ -83,13 +87,13 @@ class SimpananRingkasan:
         jml_wil = _n(t11.get("jumlah"))
         jml_desa, jml_kel, jml_upt = _n(t11.get("desa")), _n(t11.get("kelurahan")), _n(t11.get("upt_spt"))
         komp_id = [f"{_fmt(jml_desa)} desa"]
-        komp_en = [f"{_fmt(jml_desa)} villages"]
+        komp_en = [f"{_fmt(jml_desa)} {'village' if jml_desa == 1 else 'villages'}"]
         if jml_kel > 0:
             komp_id.append(f"{_fmt(jml_kel)} kelurahan")
-            komp_en.append(f"{_fmt(jml_kel)} subdistricts")
+            komp_en.append(f"{_fmt(jml_kel)} {'subdistrict' if jml_kel == 1 else 'subdistricts'}")
         if jml_upt > 0:
             komp_id.append(f"{_fmt(jml_upt)} UPT/SPT")
-            komp_en.append(f"{_fmt(jml_upt)} transmigration settlement units (UPT/SPT)")
+            komp_en.append(f"{_fmt(jml_upt)} transmigration settlement {'unit' if jml_upt == 1 else 'units'} (UPT/SPT)")
 
         p1_id = (
             f"Badan Pusat Statistik {kab_id} telah melaksanakan Pemutakhiran Data Perkembangan Desa {edisi} "
@@ -130,9 +134,9 @@ class SimpananRingkasan:
             f"desa/kelurahan yang sebagian besar masyarakatnya bekerja di bidang industri."
         )
         p3_en = (
-            f"The results of Podes {edisi} show that the majority of residents in {_fmt(pert)} villages/subdistricts "
-            f"in {kab_en} work in agriculture. In addition, there are {_fmt(jasa)} villages/subdistricts where most "
-            f"residents work in services, and {_fmt(ind)} villages/subdistricts in manufacturing."
+            f"The results of Podes {edisi} show that the majority of residents in {_vs_en(pert)} "
+            f"in {kab_en} work in agriculture. In addition, there are {_vs_en(jasa)} where most "
+            f"residents work in services, and {_vs_en(ind)} in manufacturing."
         )
 
         # Paragraf 4: Produk unggulan, perkreditan, telekomunikasi
@@ -152,8 +156,8 @@ class SimpananRingkasan:
                 f"telah terjangkau sinyal internet 5G/4G/LTE."
             )
             tel_en = (
-                f"There are {_fmt(ada_sinyal)} villages/subdistricts with cellular phone signals "
-                f"({_fmt(sinyal_lemah)} with weak signals), and {_fmt(sinyal_4g)} villages/subdistricts "
+                f"There are {_vs_en(ada_sinyal)} with cellular phone signals "
+                f"({_fmt(sinyal_lemah)} with weak signals), and {_vs_en(sinyal_4g)} "
                 f"have 5G/4G/LTE mobile internet signals."
             )
 
@@ -166,11 +170,11 @@ class SimpananRingkasan:
             f"Kredit Usaha Kecil (KUK). {tel_id}"
         )
         p4_en = (
-            f"Regarding economic potential, {_fmt(unggul)} villages/subdistricts in {kab_en} have leading goods "
+            f"Regarding economic potential, {_vs_en(unggul)} in {kab_en} have leading goods "
             f"products. Economic growth is also supported by credit facilities and telecommunication networks. "
-            f"Podes {edisi} shows that residents in {_fmt(kur)} villages/subdistricts received People's Business "
-            f"Credit (KUR), {_fmt(kube)} villages/subdistricts received Joint Business Group Credit (KUBE), and "
-            f"{_fmt(kuk)} villages/subdistricts received Small Business Credit (KUK). {tel_en}"
+            f"Podes {edisi} shows that residents in {_vs_en(kur)} received People's Business "
+            f"Credit (KUR), {_vs_en(kube)} received Joint Business Group Credit (KUBE), and "
+            f"{_vs_en(kuk)} received Small Business Credit (KUK). {tel_en}"
         )
 
         # Paragraf 5: Pencemaran & bencana alam
@@ -180,7 +184,7 @@ class SimpananRingkasan:
         for cnt, nid, nen in ((p_air, "pencemaran air", "water pollution"), (p_tnh, "pencemaran tanah", "soil pollution"), (p_udr, "pencemaran udara", "air pollution")):
             if cnt > 0:
                 ada_penc_id.append(f"{_fmt(cnt)} desa/kelurahan terjadi {nid}")
-                ada_penc_en.append(f"{_fmt(cnt)} villages/subdistricts experienced {nen}")
+                ada_penc_en.append(f"{_vs_en(cnt)} experienced {nen}")
             else:
                 nol_penc_id.append(nid)
                 nol_penc_en.append(nen)
@@ -208,7 +212,7 @@ class SimpananRingkasan:
         benc_aktif = sorted([( _n(t82.get(k)), nid, nen) for k, nid, nen in bencana_map if _n(t82.get(k)) > 0], key=lambda x: -x[0])
         if benc_aktif:
             b_id = _rangkai_daftar_id([f"{_fmt(c)} desa/kelurahan mengalami {nid}" for c, nid, _ in benc_aktif[:4]])
-            b_en = _rangkai_daftar_en([f"{_fmt(c)} villages/subdistricts experienced {nen}" for c, _, nen in benc_aktif[:4]])
+            b_en = _rangkai_daftar_en([f"{_vs_en(c)} experienced {nen}" for c, _, nen in benc_aktif[:4]])
             benc_kal_id = f"Selain pencemaran, selama periode Januari {edisi - 1} hingga Mei {edisi} tercatat {b_id}."
             benc_kal_en = f"In addition to pollution, during January {edisi - 1} to May {edisi}, {b_en}."
         else:

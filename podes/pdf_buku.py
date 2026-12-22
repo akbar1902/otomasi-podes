@@ -13,9 +13,11 @@ import pymupdf as fitz
 from PIL import Image, ImageOps
 
 from .data import GudangData
+from .dekorasi import info_tema, normalisasi_tema, render_dekor_tema, warnai_ornamen_raster
 from .desain import SimpananDesain
 from .katalog import Bab, Katalog, Kolom, PanelTabel, Tabel
 from .lokasi import TEMPLATE_BAWAAN
+from .naskah import LABEL_BAWAAN, SimpananNaskah
 from .ringkasan import SimpananRingkasan
 from .warna import SimpananWarna, hex_ke_rgb, warna_teks_kontras
 
@@ -186,45 +188,8 @@ def _superskrip_catatan(teks: str) -> str:
 
 
 def _ornamen_berwarna(nama_berkas: str, hex_aksen: str, flip_x: bool = False, rot180: bool = False) -> bytes | None:
-    """Muat PNG ornamen resmi BPS Podes dan sesuaikan rona warnanya bila tema bukan oranye bawaan."""
-    kunci = (nama_berkas, hex_aksen.upper(), flip_x, rot180)
-    if kunci in _ORNAMEN_CACHE:
-        return _ORNAMEN_CACHE[kunci]
-    p = TEMPLATE_BAWAAN / "aset_bawaan" / nama_berkas
-    if not p.exists():
-        return None
-    try:
-        with Image.open(p) as src:
-            im = src.convert("RGBA")
-        if hex_aksen.upper() != "#F89039":
-            tr, tg, tb = hex_ke_rgb(hex_aksen)
-            h_target, s_target, _ = colorsys.rgb_to_hsv(tr, tg, tb)
-            h_ref, s_ref, _ = colorsys.rgb_to_hsv(0.973, 0.565, 0.224)
-            dh = h_target - h_ref
-            skala_s = (s_target / max(s_ref, 0.01)) if s_target < 0.95 else 1.0
-            px = im.load()
-            w_im, h_im = im.size
-            for yy in range(h_im):
-                for xx in range(w_im):
-                    r, g, b, a = px[xx, yy]
-                    if a == 0:
-                        continue
-                    h0, s0, v0 = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-                    h1 = (h0 + dh) % 1.0
-                    s1 = max(0.0, min(1.0, s0 * skala_s))
-                    r1, g1, b1 = colorsys.hsv_to_rgb(h1, s1, v0)
-                    px[xx, yy] = (int(round(r1 * 255)), int(round(g1 * 255)), int(round(b1 * 255)), a)
-        if flip_x:
-            im = ImageOps.mirror(im)
-        if rot180:
-            im = im.rotate(180)
-        buf = io.BytesIO()
-        im.save(buf, format="PNG")
-        raw = buf.getvalue()
-        _ORNAMEN_CACHE[kunci] = raw
-        return raw
-    except Exception:
-        return None
+    """Muat PNG ornamen resmi BPS Podes dan sesuaikan rona/kecerahan sesuai Warna Tema."""
+    return warnai_ornamen_raster(nama_berkas, hex_aksen, flip_x=flip_x, rot180=rot180)
 
 
 def _gambar_ikon_bab(page: fitz.Page, x: float, y: float, warna: tuple[float, float, float]) -> None:
@@ -423,6 +388,15 @@ class _PenyusunBuku:
         latihan: bool = False,
         tandai_kosong: bool = False,
         progres_cb: Callable[[int, str], None] | None = None,
+        naskah: SimpananNaskah | None = None,
+        muat_semua_tabel: bool = True,
+        draf_info_desain: dict | None = None,
+        draf_ringkasan: dict | None = None,
+        draf_penjelasan_bagian: tuple[str, dict] | None = None,
+        draf_pustaka: list[str] | None = None,
+        draf_label: dict | None = None,
+        draf_bab: tuple[int, dict] | None = None,
+        draf_tabel: tuple[str, dict] | None = None,
     ):
         self.gudang = gudang
         self.desain = desain
@@ -432,28 +406,42 @@ class _PenyusunBuku:
         self.latihan = latihan
         self.tandai_kosong = tandai_kosong
         self.progres_cb = progres_cb
+        self.naskah = naskah
 
-        self.katalog: Katalog = gudang.katalog
+        self.katalog: Katalog = naskah.katalog_efektif() if naskah is not None else gudang.katalog
         self.wil = gudang.wilayah(edisi)
-        self.info_desain = desain.baca(edisi)
-        self.teks_ringkasan = ringkasan.ambil(edisi)
+        self.info_desain = draf_info_desain if draf_info_desain is not None else desain.baca(edisi)
+        self.tema_dekor = normalisasi_tema(self.info_desain.get("tema_dekorasi"))
+        self.info_tema_dekor = info_tema(self.tema_dekor)
+        self.teks_ringkasan = draf_ringkasan if draf_ringkasan is not None else ringkasan.ambil(edisi)
         self.palet_hex = warna.baca()
         self.palet = {k: hex_ke_rgb(v) for k, v in self.palet_hex.items()}
         self.teks_header = warna_teks_kontras(self.palet_hex["header"])
         self.teks_subtotal = warna_teks_kontras(self.palet_hex["sub_total"])
         self.fonts = _muat_font()
-        self.penjelasan = _muat_penjelasan()
+        self.penjelasan = naskah.penjelasan_efektif() if naskah is not None else _muat_penjelasan()
+        if draf_penjelasan_bagian is not None:
+            bag_d, blok_d = draf_penjelasan_bagian
+            self.penjelasan[bag_d] = blok_d
+        self._draf_pustaka = draf_pustaka
+        self.label = naskah.label_baku()["nilai"] if naskah is not None else dict(LABEL_BAWAAN)
+        if draf_label is not None:
+            self.label = {**self.label, **{k: str(v) for k, v in draf_label.items() if k in LABEL_BAWAAN and v is not None}}
+        self._draf_bab = draf_bab
+        self._draf_tabel = draf_tabel
 
-        # Pre-ambil data semua 63 tabel sekali saja
+        # Pre-ambil data semua 63 tabel sekali saja (dilewati pada pratinjau cepat 1 bagian)
         self.data_tabel: dict[str, dict] = {}
         self.sel_kosong_total = 0
-        for t in self.katalog.tabel:
-            d = gudang.ambil_tabel(edisi, t.id)
-            self.data_tabel[t.id] = d
-            if t.id != "lampiran_1":
-                self.sel_kosong_total += d["kosong"]
+        if muat_semua_tabel:
+            for t in self.katalog.tabel:
+                d = gudang.ambil_tabel(edisi, t.id)
+                self.data_tabel[t.id] = d
+                if t.id != "lampiran_1":
+                    self.sel_kosong_total += d["kosong"]
 
         self._cache_aset_bytes: dict[str, tuple[str, bytes]] = {}
+        self._cache_dekor_kustom: dict[tuple[str, bool, bool], bytes] = {}
         self._kues_path = desain.path_aset("kuesioner")
         self._tulis_aktif = True
 
@@ -552,6 +540,80 @@ class _PenyusunBuku:
         else:
             _gambar_kapsul_sudut(page, sudut_cadangan, self.palet["aksen"], self.palet["header"], skala=skala_cadangan)
 
+    def _tempel_dekor(
+        self,
+        page: fitz.Page,
+        slot: str,
+        rect: fitz.Rect,
+        flip_x: bool = False,
+        rot180: bool = False,
+    ) -> bool:
+        """Tempel dekorasi pinggir resmi 2026 atau unggahan kustom pengguna.
+
+        Unggahan kustom dirender apa adanya tanpa pergeseran rona warna tema;
+        aset bawaan otomatis menyesuaikan Warna Tema sambil menjaga area abu-abu netral.
+        """
+        if not self._tulis_aktif:
+            return True
+        kustom = self.desain._cari_kustom_slot(slot)
+        if kustom is not None and kustom.exists():
+            kunci = (slot, flip_x, rot180)
+            raw = self._cache_dekor_kustom.get(kunci)
+            if raw is None:
+                try:
+                    if kustom.suffix.lower() == ".pdf":
+                        src = fitz.open(kustom)
+                        try:
+                            if len(src) == 0:
+                                return False
+                            pix = src[0].get_pixmap(matrix=fitz.Matrix(3.0, 3.0), alpha=True)
+                            raw_base = pix.tobytes("png")
+                        finally:
+                            src.close()
+                        if flip_x or rot180:
+                            with Image.open(io.BytesIO(raw_base)) as im0:
+                                im = im0.convert("RGBA")
+                            if flip_x:
+                                im = ImageOps.mirror(im)
+                            if rot180:
+                                im = im.rotate(180)
+                            buf = io.BytesIO()
+                            im.save(buf, format="PNG")
+                            raw = buf.getvalue()
+                        else:
+                            raw = raw_base
+                    elif not flip_x and not rot180:
+                        raw = kustom.read_bytes()
+                    else:
+                        with Image.open(kustom) as im0:
+                            im = im0.convert("RGBA")
+                        if flip_x:
+                            im = ImageOps.mirror(im)
+                        if rot180:
+                            im = im.rotate(180)
+                        buf = io.BytesIO()
+                        im.save(buf, format="PNG")
+                        raw = buf.getvalue()
+                    self._cache_dekor_kustom[kunci] = raw
+                except Exception:
+                    raw = None
+            if raw:
+                page.insert_image(rect, stream=raw, keep_proportion=False)
+                return True
+            return False
+
+        raw = render_dekor_tema(self.tema_dekor, slot, self.palet_hex, flip_x=flip_x, skala=2.5)
+        if raw and rot180:
+            with Image.open(io.BytesIO(raw)) as im0:
+                im = im0.convert("RGBA").rotate(180)
+            buf = io.BytesIO()
+            im.save(buf, format="PNG")
+            raw = buf.getvalue()
+        if raw:
+            page.insert_image(rect, stream=raw, keep_proportion=False)
+            return True
+        return False
+
     def _hiasan_halaman(
         self,
         page: fitz.Page,
@@ -561,6 +623,8 @@ class _PenyusunBuku:
         header_kanan_id: str = "",
         footer_kanan_en: str = "",
         mode_bab: bool = False,
+        tampil_pita_atas: bool = True,
+        tampil_siluet_bawah: bool = True,
     ) -> None:
         if not self._tulis_aktif:
             return
@@ -568,39 +632,114 @@ class _PenyusunBuku:
         aksen = self.palet["aksen"]
         kab_id_u = self.wil.get("nama_kab_lengkap", "KABUPATEN BELITUNG").upper()
         kab_en_u = self.wil.get("nama_kab_en", "BELITUNG REGENCY").upper()
-        hdr_kiri = f"STATISTIK POTENSI DESA {kab_id_u} {self.edisi}"
-        ftr_kiri = f"VILLAGE POTENTIAL STATISTICS OF {kab_en_u} {self.edisi}"
+        hdr_kiri = _subs_teks(self.label.get("header_id", ""), self.edisi, self.wil).strip() or f"STATISTIK POTENSI DESA {kab_id_u} {self.edisi}"
+        ftr_kiri = _subs_teks(self.label.get("footer_en", ""), self.edisi, self.wil).strip() or f"VILLAGE POTENTIAL STATISTICS OF {kab_en_u} {self.edisi}"
 
-        # Ornamen sudut resmi 2025 (331x331 -> 79.4 x 79.4 pt di pojok luar atas)
-        if ganjil:
-            self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(419.5, 0.0, LEBAR_B5, 79.4), "kanan_atas", flip_x=False)
-        else:
-            self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(0.0, 0.0, 79.4, 79.4), "kiri_atas", flip_x=True)
+        kustom_hdr = self.desain._cari_kustom_slot("dekor_header") is not None
+        kustom_ftr = self.desain._cari_kustom_slot("dekor_footer") is not None
 
-        # Pil nomor halaman di sudut luar-bawah (rect 63.4 x 23.1 pt dengan ujung dalam membulat)
+        # Mode khusus Resmi BPS 2025 (kapsul sudut + pil nomor halaman tepi)
+        if self.tema_dekor == "bps_2025" and not kustom_hdr and not kustom_ftr:
+            if tampil_pita_atas:
+                if ganjil:
+                    self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(LEBAR_B5 - 64.0, 0.0, LEBAR_B5, 64.0), "kanan_atas", flip_x=False, skala_cadangan=0.82)
+                else:
+                    self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(0.0, 0.0, 64.0, 64.0), "kiri_atas", flip_x=True, skala_cadangan=0.82)
+            sh = page.new_shape()
+            if not ganjil:
+                sh.draw_rect(fitz.Rect(0, 673.3, 51.8, 696.4))
+                sh.finish(color=None, fill=aksen)
+                sh.draw_circle((51.8, 684.85), 11.55)
+                sh.finish(color=None, fill=aksen)
+                sh.commit()
+                tw.teks(0, 688.0, label_hal, self.fonts["m_bold"], 9.0, PUTIH, "tengah", 63.4)
+                if mode_bab:
+                    _gambar_ikon_bab(page, 60.0, 32.8, aksen)
+                    tw.teks(85.5, 45.2, hdr_kiri, self.fonts["m_semi"], 8.0, aksen, "kiri")
+                    tw.teks(70.0, 688.0, ftr_kiri, self.fonts["m_semi_it"], 8.0, aksen, "kiri")
+            else:
+                sh.draw_rect(fitz.Rect(LEBAR_B5 - 51.8, 673.3, LEBAR_B5, 696.4))
+                sh.finish(color=None, fill=aksen)
+                sh.draw_circle((LEBAR_B5 - 51.8, 684.85), 11.55)
+                sh.finish(color=None, fill=aksen)
+                sh.commit()
+                tw.teks(LEBAR_B5 - 63.4, 688.0, label_hal, self.fonts["m_bold"], 9.0, PUTIH, "tengah", 63.4)
+                if mode_bab:
+                    _gambar_ikon_bab(page, 416.5, 32.8, aksen)
+                    tw.teks(413.5, 45.2, header_kanan_id.upper(), self.fonts["m_semi"], 8.0, aksen, "kanan")
+                    tw.teks(LEBAR_B5 - 70.0, 688.0, footer_kanan_en.upper(), self.fonts["m_semi_it"], 8.0, aksen, "kanan")
+            return
+
+        # Pita atas sesuai tema aktif (bps_2026 memakai bleed -20..37; tema vektor & kustom 0..34)
+        if tampil_pita_atas:
+            rect_hdr = fitz.Rect(0.0, -20.0, LEBAR_B5, 37.0) if (self.tema_dekor == "bps_2026" and not kustom_hdr) else fitz.Rect(0.0, 0.0, LEBAR_B5, 34.0)
+            if not self._tempel_dekor(page, "dekor_header", rect_hdr, flip_x=(not ganjil)):
+                if ganjil:
+                    self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(419.5, 0.0, LEBAR_B5, 79.4), "kanan_atas", flip_x=False)
+                else:
+                    self._tempel_ornamen(page, "ornamen_sudut.png", fitz.Rect(0.0, 0.0, 79.4, 79.4), "kiri_atas", flip_x=True)
+
+        # Dekorasi bawah + lencana nomor halaman (lingkaran / kotak / kapsul mengikuti gaya tema)
+        gaya_no = self.info_tema_dekor.get("gaya_nomor", "lingkaran")
+        w_lbl_86 = _lebar_teks(label_hal, self.fonts["m_bold"], 8.6)
+        uk_hal = 8.6 if w_lbl_86 <= 16.5 else max(6.4, 8.6 * (16.5 / w_lbl_86))
+        y_hal = 675.7 + uk_hal * 0.36
         sh = page.new_shape()
-        if not ganjil:
-            sh.draw_rect(fitz.Rect(0, 673.3, 51.8, 696.4))
-            sh.finish(color=None, fill=aksen)
-            sh.draw_circle((51.8, 684.85), 11.55)
-            sh.finish(color=None, fill=aksen)
-            sh.commit()
-            tw.teks(0, 688.0, label_hal, self.fonts["m_bold"], 9.0, PUTIH, "tengah", 63.4)
-            if mode_bab:
-                _gambar_ikon_bab(page, 51.0, 32.8, aksen)
-                tw.teks(76.5, 45.2, hdr_kiri, self.fonts["m_semi"], 8.0, aksen, "kiri")
-                tw.teks(70.0, 688.0, ftr_kiri, self.fonts["m_semi_it"], 8.0, aksen, "kiri")
+        cx_no = 453.2 if ganjil else 47.8
+        if ganjil:
+            if tampil_siluet_bawah:
+                self._tempel_dekor(page, "dekor_footer", fitz.Rect(339.1, 660.2, 449.1, 686.0), flip_x=False)
         else:
-            sh.draw_rect(fitz.Rect(LEBAR_B5 - 51.8, 673.3, LEBAR_B5, 696.4))
-            sh.finish(color=None, fill=aksen)
-            sh.draw_circle((LEBAR_B5 - 51.8, 684.85), 11.55)
+            if tampil_siluet_bawah:
+                self._tempel_dekor(page, "dekor_footer", fitz.Rect(51.8, 660.2, 161.8, 686.0), flip_x=True)
+
+        if gaya_no == "kotak_bulat":
+            sh.draw_rect(fitz.Rect(cx_no - 9.9, 665.8, cx_no + 9.9, 685.6))
             sh.finish(color=None, fill=aksen)
             sh.commit()
-            tw.teks(LEBAR_B5 - 63.4, 688.0, label_hal, self.fonts["m_bold"], 9.0, PUTIH, "tengah", 63.4)
+            tw.teks(cx_no - 9.9, y_hal, label_hal, self.fonts["m_bold"], uk_hal, PUTIH, "tengah", 19.8)
+        elif gaya_no == "kapsul":
+            sh.draw_rect(fitz.Rect(cx_no - 7.5, 666.8, cx_no + 7.5, 684.6))
+            sh.finish(color=None, fill=aksen)
+            sh.draw_circle((cx_no - 7.5, 675.7), 8.9)
+            sh.finish(color=None, fill=aksen)
+            sh.draw_circle((cx_no + 7.5, 675.7), 8.9)
+            sh.finish(color=None, fill=aksen)
+            sh.commit()
+            tw.teks(cx_no - 9.9, y_hal, label_hal, self.fonts["m_bold"], uk_hal, PUTIH, "tengah", 19.8)
+        elif gaya_no == "bingkai":
+            sh.draw_rect(fitz.Rect(cx_no - 11.4, 664.3, cx_no + 11.4, 687.1))
+            sh.finish(color=aksen, width=1.25, fill=PUTIH)
+            sh.draw_rect(fitz.Rect(cx_no - 8.4, 667.3, cx_no + 8.4, 684.1))
+            sh.finish(color=None, fill=aksen)
+            sh.commit()
+            uk_b = min(uk_hal, 8.2)
+            tw.teks(cx_no - 8.4, 675.7 + uk_b * 0.36, label_hal, self.fonts["m_bold"], uk_b, PUTIH, "tengah", 16.8)
+        elif gaya_no == "garis":
+            px = 459.0 if ganjil else 40.0
+            sh.draw_rect(fitz.Rect(px - (2.2 if ganjil else 0.0), 667.7, px + (0.0 if ganjil else 2.2), 683.7))
+            sh.finish(color=None, fill=aksen)
+            sh.commit()
+            if ganjil:
+                tw.teks(px - 8.5, 675.7 + 9.8 * 0.36, label_hal, self.fonts["m_bold"], 9.8, aksen, "kanan")
+            else:
+                tw.teks(px + 8.5, 675.7 + 9.8 * 0.36, label_hal, self.fonts["m_bold"], 9.8, aksen, "kiri")
+        else:
+            sh.draw_circle((cx_no, 675.7), 9.9)
+            sh.finish(color=None, fill=aksen)
+            sh.commit()
+            tw.teks(cx_no - 9.9, y_hal, label_hal, self.fonts["m_bold"], uk_hal, PUTIH, "tengah", 19.8)
+
+        if ganjil:
+            if mode_bab and (header_kanan_id or footer_kanan_en):
+                if header_kanan_id:
+                    tw.teks(56.7, 675.5, header_kanan_id.upper(), self.fonts["m_semi"], 6.2, aksen, "kiri")
+                if footer_kanan_en:
+                    tw.teks(56.7, 683.8, footer_kanan_en.upper(), self.fonts["m_semi_it"], 6.2, aksen, "kiri")
+        else:
             if mode_bab:
-                _gambar_ikon_bab(page, 425.5, 32.8, aksen)
-                tw.teks(422.5, 45.2, header_kanan_id.upper(), self.fonts["m_semi"], 8.0, aksen, "kanan")
-                tw.teks(LEBAR_B5 - 70.0, 688.0, footer_kanan_en.upper(), self.fonts["m_semi_it"], 8.0, aksen, "kanan")
+                tw.teks(442.2, 675.5, hdr_kiri, self.fonts["m_semi"], 6.2, aksen, "kanan")
+                tw.teks(442.2, 683.8, ftr_kiri, self.fonts["m_semi_it"], 6.2, aksen, "kanan")
 
     def _susun_sekali(self, toc_in: dict | None, tulis_akhir: bool) -> tuple[fitz.Document, dict]:
         self._tulis_aktif = tulis_akhir
@@ -798,7 +937,13 @@ class _PenyusunBuku:
         arab_ak = (toc_in or {}).get("arab_akhir", 150)
         jml_hal_str = f"{rom_ak}+{arab_ak} Halaman/Pages"
 
-        self._tempel_ornamen(page, "ornamen_katalog.png", fitz.Rect(215.5, -0.4, LEBAR_B5, 282.9), "kanan_atas", skala_cadangan=1.35)
+        kustom_kat = self.desain._cari_kustom_slot("dekor_katalog") is not None
+        if self.tema_dekor == "bps_2025" and not kustom_kat:
+            self._tempel_ornamen(page, "ornamen_katalog.png", fitz.Rect(215.5, -0.4, LEBAR_B5, 282.9), "kanan_atas", skala_cadangan=1.35)
+        else:
+            rect_kat = fitz.Rect(117.2, 20.8, LEBAR_B5, 164.0) if (self.tema_dekor == "bps_2026" and not kustom_kat) else fitz.Rect(0.0, 0.0, LEBAR_B5, 168.0)
+            if not self._tempel_dekor(page, "dekor_katalog", rect_kat):
+                self._tempel_ornamen(page, "ornamen_katalog.png", fitz.Rect(215.5, -0.4, LEBAR_B5, 282.9), "kanan_atas", skala_cadangan=1.35)
 
         tw = self._buat_tw(page)
         y = 300.0
@@ -826,15 +971,33 @@ class _PenyusunBuku:
 
         baris_inline("Katalog", "Catalogue", kat.get("kode_katalog", "1105014.1902"))
         baris_inline("ISSN", "", kat.get("issn", "-"))
-        baris_inline("Nomor Publikasi", "Publication Number", kat.get("nomor_publikasi", ""), 20.0)
+        isbn_val = str(kat.get("isbn", "") or "").strip()
+        ada_isbn = bool(isbn_val and isbn_val != "-")
+        if ada_isbn:
+            baris_inline("ISBN", "", isbn_val)
+        tgl_id = str(kat.get("tanggal_terbit_id", "") or "").strip()
+        tgl_en = str(kat.get("tanggal_terbit_en", "") or "").strip()
+        ada_tgl = bool(tgl_id or tgl_en)
+        baris_inline("Nomor Publikasi", "Publication Number", kat.get("nomor_publikasi", ""), 16.0 if (ada_isbn or ada_tgl) else 20.0)
         baris_inline("Ukuran Buku", "Book Size", kat.get("ukuran_buku", "17,6 cm x 25 cm"))
-        baris_inline("Jumlah Halaman", "Number of Pages", jml_hal_str, 20.0)
+        baris_inline("Jumlah Halaman", "Number of Pages", jml_hal_str, 16.0 if (ada_isbn or ada_tgl) else 20.0)
+        if ada_tgl:
+            tgl_tampil = f"{tgl_id} / {tgl_en}" if (tgl_id and tgl_en) else (tgl_id or tgl_en)
+            baris_inline("Tanggal Terbit", "Release Date", tgl_tampil, 15.0)
+
+        def_id = f"Badan Pusat Statistik {kab_id}"
+        def_en = f"BPS-Statistics of {kab_en}"
+        peny_def_id = kat.get("penyusun_id") or def_id
+        peny_def_en = kat.get("penyusun_en") or def_en
+        penerbit_id = str(kat.get("penerbit_id", "") or "").strip() or f"©Badan Pusat Statistik {kab_id}"
+        penerbit_en = str(kat.get("penerbit_en", "") or "").strip() or def_en
+        jeda_blok = 7.0 if (ada_isbn or ada_tgl) else 9.5
 
         blok_info = [
-            ("Penyusun Naskah", "Manuscript Drafter", "", kat.get("penyusun_id", f"Badan Pusat Statistik {kab_id}"), kat.get("penyusun_en", f"BPS-Statistics of {kab_en}")),
-            ("Penyunting", "Editor", ":", kat.get("penyusun_id", f"Badan Pusat Statistik {kab_id}"), kat.get("penyusun_en", f"BPS-Statistics of {kab_en}")),
-            ("Pembuat Kover", "Cover Designer", ":", kat.get("penyusun_id", f"Badan Pusat Statistik {kab_id}"), kat.get("penyusun_en", f"BPS-Statistics of {kab_en}")),
-            ("Diterbitkan oleh", "Published by", ":", f"©Badan Pusat Statistik {kab_id}", f"BPS-Statistics of {kab_en}"),
+            ("Penyusun Naskah", "Manuscript Drafter", "", str(kat.get("penyusun_naskah_id") or peny_def_id), str(kat.get("penyusun_naskah_en") or peny_def_en)),
+            ("Penyunting", "Editor", ":", str(kat.get("penyunting_id") or peny_def_id), str(kat.get("penyunting_en") or peny_def_en)),
+            ("Pembuat Kover", "Cover Designer", ":", str(kat.get("pembuat_kover_id") or peny_def_id), str(kat.get("pembuat_kover_en") or peny_def_en)),
+            ("Diterbitkan oleh", "Published by", ":", penerbit_id, penerbit_en),
             ("Sumber Ilustrasi", "Illustration Source", ":", kat.get("sumber_ilustrasi", "canva.com, freepik.com, unsplash.com"), ""),
         ]
         for j_id, j_en, tanda, v_id, v_en in blok_info:
@@ -850,17 +1013,11 @@ class _PenyusunBuku:
             if v_en:
                 tw.teks(x0, y, v_en, self.fonts["s_it"], 8.0, HITAM)
                 y += 10.2
-            y += 9.5
+            y += jeda_blok
 
-        y += 12.0
-        izin_id = (
-            "Dilarang mereproduksi dan/atau menggandakan sebagian atau seluruh isi buku ini untuk tujuan komersial "
-            f"tanpa izin tertulis dari Badan Pusat Statistik {kab_id}."
-        )
-        izin_en = (
-            "It is prohibited to reproduce and/or duplicate part or all of this book for commercial purposes "
-            f"without written permission from BPS-Statistics of {kab_en}."
-        )
+        y += 8.0 if (ada_isbn or ada_tgl) else 12.0
+        izin_id = _subs_teks(self.label.get("larangan_id") or LABEL_BAWAAN["larangan_id"], self.edisi, self.wil)
+        izin_en = _subs_teks(self.label.get("larangan_en") or LABEL_BAWAAN["larangan_en"], self.edisi, self.wil)
         brs_id = _bungkus(izin_id, self.fonts["s_reg"], 8.0, w)
         for bi, br in enumerate(brs_id):
             if bi < len(brs_id) - 1:
@@ -887,11 +1044,18 @@ class _PenyusunBuku:
         kab_id = self.wil.get("nama_kab_lengkap", "Kabupaten Belitung")
         kab_en = self.wil.get("nama_kab_en", "Belitung Regency")
 
-        self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(0.0, -0.4, 141.7, 141.2), "kiri_atas", flip_x=True, skala_cadangan=1.05)
-        self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(357.2, 567.0, LEBAR_B5, TINGGI_B5), "kanan_bawah", flip_x=True, rot180=True, skala_cadangan=1.05)
+        kustom_tim = self.desain._cari_kustom_slot("dekor_tim") is not None
+        if self.tema_dekor == "bps_2025" and not kustom_tim:
+            self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(0.0, -0.4, 141.7, 141.2), "kiri_atas", flip_x=True, skala_cadangan=1.05)
+            self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(357.2, 567.0, LEBAR_B5, TINGGI_B5), "kanan_bawah", flip_x=True, rot180=True, skala_cadangan=1.05)
+        else:
+            rect_tim = fitz.Rect(0.0, 486.5, LEBAR_B5, 681.9) if (self.tema_dekor == "bps_2026" and not kustom_tim) else fitz.Rect(0.0, TINGGI_B5 - 195.0, LEBAR_B5, TINGGI_B5)
+            if not self._tempel_dekor(page, "dekor_tim", rect_tim):
+                self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(0.0, -0.4, 141.7, 141.2), "kiri_atas", flip_x=True, skala_cadangan=1.05)
+                self._tempel_ornamen(page, "ornamen_tim.png", fitz.Rect(357.2, 567.0, LEBAR_B5, TINGGI_B5), "kanan_bawah", flip_x=True, rot180=True, skala_cadangan=1.05)
 
         tw = self._buat_tw(page)
-        y = 136.0
+        y = 104.0
         tw.teks(x0, y, "Tim Penyusun", self.fonts["m_bold"], 32, self.palet["aksen"], "tengah", w)
         y += 28.0
         tw.teks(x0, y, "Compilers", self.fonts["m_bold_it"], 21, self.palet["aksen"], "tengah", w)
@@ -903,30 +1067,42 @@ class _PenyusunBuku:
         tw.teks(x0, y, f"Volume {kat.get('volume', 3)}, {self.edisi}", self.fonts["s_reg"], 9.0, HITAM, "tengah", w)
         y += 23.0
 
-        peran_list = [
-            ("Pengarah", "Director", tim.get("pengarah", "")),
-            ("Penanggung Jawab", "Person in Charge", tim.get("penanggung_jawab", "")),
-            ("Penyunting", "Editor", tim.get("penyunting", "")),
-            ("Pengolah Data, Penulis Naskah, dan Penerjemah", "Data Processors, Writers, and Translators", tim.get("pengolah", "")),
-            ("Penata Letak", "Layouters", tim.get("penata_letak", "")),
-        ]
+        peran_aktif = tim.get("peran_aktif")
+        if isinstance(peran_aktif, list) and peran_aktif:
+            peran_list = [(str(p.get("judul_id", "")), str(p.get("judul_en", "")), str(p.get("nama", ""))) for p in peran_aktif]
+        else:
+            peran_list = [
+                ("Pengarah", "Director", tim.get("pengarah", "")),
+                ("Penanggung Jawab", "Person in Charge", tim.get("penanggung_jawab", "")),
+                ("Penyunting", "Editors", tim.get("penyunting", "")),
+                ("Pengolah Data, Penulis Naskah, dan Penerjemah", "Data Processors, Writers, and Translators", tim.get("pengolah", "")),
+                ("Penata Letak", "Layouters", tim.get("penata_letak", "")),
+            ]
+        jeda_peran = 18.0 if len(peran_list) <= 5 else (13.0 if len(peran_list) <= 7 else 9.5)
         for j_id, j_en, isi in peran_list:
             # Inline Bold ID/Italic EN terpusat dalam 1 baris (sesuai publikasi resmi 2025)
             w_id = _lebar_teks(j_id, self.fonts["s_bold"], 9.0)
-            w_sl = _lebar_teks("/", self.fonts["s_bold"], 9.0)
-            w_en = _lebar_teks(j_en, self.fonts["s_it"], 9.0)
+            w_sl = _lebar_teks("/", self.fonts["s_bold"], 9.0) if (j_id and j_en) else 0.0
+            w_en = _lebar_teks(j_en, self.fonts["s_it"], 9.0) if j_en else 0.0
             tot_j = w_id + w_sl + w_en
             if tot_j <= w:
                 cx = x0 + (w - tot_j) / 2.0
-                tw.teks(cx, y, j_id, self.fonts["s_bold"], 9.0, HITAM)
-                tw.teks(cx + w_id, y, "/", self.fonts["s_bold"], 9.0, HITAM)
-                tw.teks(cx + w_id + w_sl, y, j_en, self.fonts["s_it"], 9.0, HITAM)
+                if j_id:
+                    tw.teks(cx, y, j_id, self.fonts["s_bold"], 9.0, HITAM)
+                    cx += w_id
+                if j_id and j_en:
+                    tw.teks(cx, y, "/", self.fonts["s_bold"], 9.0, HITAM)
+                    cx += w_sl
+                if j_en:
+                    tw.teks(cx, y, j_en, self.fonts["s_it"], 9.0, HITAM)
                 y += 11.5
             else:
-                tw.teks(x0, y, j_id + "/", self.fonts["s_bold"], 9.0, HITAM, "tengah", w)
-                y += 11.0
-                tw.teks(x0, y, j_en, self.fonts["s_it"], 9.0, HITAM, "tengah", w)
-                y += 11.5
+                if j_id:
+                    tw.teks(x0, y, j_id + ("/" if j_en else ""), self.fonts["s_bold"], 9.0, HITAM, "tengah", w)
+                    y += 11.0
+                if j_en:
+                    tw.teks(x0, y, j_en, self.fonts["s_it"], 9.0, HITAM, "tengah", w)
+                    y += 11.5
             nama_list = [n.strip() for n in re.split(r"[;\n]+", isi or "") if n.strip()]
             if not nama_list:
                 nama_list = ["-"]
@@ -934,7 +1110,7 @@ class _PenyusunBuku:
             for br in _bungkus(baris_gabung, self.fonts["s_reg"], 9.0, w - 12.0):
                 tw.teks(x0, y, br, self.fonts["s_reg"], 9.0, HITAM, "tengah", w)
                 y += 11.5
-            y += 20.0
+            y += jeda_peran
 
         tw.selesai()
 
@@ -942,18 +1118,52 @@ class _PenyusunBuku:
         peng = self.info_desain["pengantar"]
         is_id = bahasa == "id"
 
-        # Garis pita kuning-emas penuh di tepi dalam (kiri untuk Pengantar, kanan untuk Preface)
+        # Dekorasi samping Kata Pengantar / Preface mengikuti tema dekorasi aktif
+        kustom_peng = self.desain._cari_kustom_slot("dekor_pengantar") is not None
         if self._tulis_aktif:
-            sh_side = page.new_shape()
-            if is_id:
-                sh_side.draw_rect(fitz.Rect(0, 0, 44.4, TINGGI_B5))
+            if self.tema_dekor == "bps_2025" and not kustom_peng:
+                sh_side = page.new_shape()
+                if is_id:
+                    sh_side.draw_rect(fitz.Rect(0, 0, 44.4, TINGGI_B5))
+                else:
+                    sh_side.draw_rect(fitz.Rect(LEBAR_B5 - 44.4, 0, LEBAR_B5, TINGGI_B5))
+                sh_side.finish(color=None, fill=self.palet["header"])
+                sh_side.commit()
+            elif self.tema_dekor == "bps_2026" and not kustom_peng:
+                sh_side = page.new_shape()
+                if is_id:
+                    sh_side.draw_rect(fitz.Rect(0, 0, 18.4, TINGGI_B5))
+                else:
+                    sh_side.draw_rect(fitz.Rect(LEBAR_B5 - 18.4, 0, LEBAR_B5, TINGGI_B5))
+                sh_side.finish(color=None, fill=self.palet["aksen"])
+                sh_side.commit()
+                if is_id:
+                    self._tempel_dekor(page, "dekor_pengantar", fitz.Rect(-1.0, 0.0, 160.2, 461.1), flip_x=False)
+                else:
+                    self._tempel_dekor(page, "dekor_pengantar", fitz.Rect(338.9, 0.0, 499.9, 461.1), flip_x=True)
             else:
-                sh_side.draw_rect(fitz.Rect(LEBAR_B5 - 44.4, 0, LEBAR_B5, TINGGI_B5))
-            sh_side.finish(color=None, fill=self.palet["header"])
-            sh_side.commit()
+                sh_side = page.new_shape()
+                if is_id:
+                    sh_side.draw_rect(fitz.Rect(0, 0, 14.0, TINGGI_B5))
+                else:
+                    sh_side.draw_rect(fitz.Rect(LEBAR_B5 - 14.0, 0, LEBAR_B5, TINGGI_B5))
+                sh_side.finish(color=None, fill=self.palet["aksen"])
+                sh_side.commit()
+                if is_id:
+                    self._tempel_dekor(page, "dekor_pengantar", fitz.Rect(0.0, 0.0, 64.0, 461.1), flip_x=False)
+                else:
+                    self._tempel_dekor(page, "dekor_pengantar", fitz.Rect(LEBAR_B5 - 64.0, 0.0, LEBAR_B5, 461.1), flip_x=True)
 
         tw = self._buat_tw(page)
-        self._hiasan_halaman(page, tw, idx, label_hal, mode_bab=False)
+        self._hiasan_halaman(
+            page,
+            tw,
+            idx,
+            label_hal,
+            mode_bab=False,
+            tampil_pita_atas=False,
+            tampil_siluet_bawah=False,
+        )
 
         x0 = 78.0 if is_id else 39.0
         x1 = 461.7 if is_id else 422.7
@@ -1429,8 +1639,8 @@ class _PenyusunBuku:
             ("1.", j1_id, j1_en, str(hl.get("lampiran_1", 999))),
             (
                 "2.",
-                f"Kuesioner Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi})",
-                f"Questionnaire of Village Development Data Update {self.edisi} (Village Potential {self.edisi})",
+                _subs_teks(self.label.get("lampiran_2_id") or LABEL_BAWAAN["lampiran_2_id"], self.edisi, self.wil),
+                _subs_teks(self.label.get("lampiran_2_en") or LABEL_BAWAAN["lampiran_2_en"], self.edisi, self.wil),
                 str(hl.get("lampiran_2", 999)),
             ),
         ]
@@ -1569,11 +1779,13 @@ class _PenyusunBuku:
             x_en = x0 + col_w + gutter
             if hal_ke == 1:
                 y_j = 88.5 if not mode_bab else 88.5
-                for j_i, br in enumerate(judul_id_brs):
-                    tw.teks(x0, y_j + j_i * 14.4, br, self.fonts["m_bold"], 12.0, self.palet["aksen"], "tengah", col_w)
-                for j_i, br in enumerate(judul_en_brs):
-                    tw.teks(x_en, y_j + j_i * 14.4, br, self.fonts["m_bold_it"], 12.0, self.palet["aksen"], "tengah", col_w)
                 n_j = max(len(judul_id_brs), len(judul_en_brs))
+                off_id = (n_j - len(judul_id_brs)) * 7.2
+                off_en = (n_j - len(judul_en_brs)) * 7.2
+                for j_i, br in enumerate(judul_id_brs):
+                    tw.teks(x0, y_j + off_id + j_i * 14.4, br, self.fonts["m_bold"], 12.0, self.palet["aksen"], "tengah", col_w)
+                for j_i, br in enumerate(judul_en_brs):
+                    tw.teks(x_en, y_j + off_en + j_i * 14.4, br, self.fonts["m_bold_it"], 12.0, self.palet["aksen"], "tengah", col_w)
                 y_cur = y_j + n_j * 14.4 + (11.5 if not mode_bab else 9.0)
             else:
                 y_cur = 84.0
@@ -1663,7 +1875,7 @@ class _PenyusunBuku:
                 self._tambah_watermark(st["page"])
             p, idx, lbl = halaman_baru("lampiran", judul_hal)
             tw = self._buat_tw(p)
-            self._hiasan_halaman(p, tw, idx, lbl, mode_bab=False)
+            self._hiasan_halaman(p, tw, idx, lbl, "LAMPIRAN", "APPENDIX", mode_bab=True)
             st.update({"page": p, "tw": tw, "idx": idx, "lbl": lbl, "y": 82.0})
 
         hal_tmp: dict[str, int] = {}
@@ -2007,12 +2219,18 @@ class _PenyusunBuku:
         # 6. Catatan kaki (hanya bila tabel memiliki catatan, indentasi gantung & rata kiri-kanan)
         if tampil_catatan and (tabel.catatan_id or tabel.catatan_en):
             y += 12.0
-            ind_cat = 29.0
+            lbl_c_id = (self.label.get("catatan_id") or "Catatan:").strip() or "Catatan:"
+            lbl_c_en = (self.label.get("catatan_en") or "Note:").strip() or "Note:"
+            ind_cat = max(
+                29.0,
+                _lebar_teks(lbl_c_id, self.fonts["s_reg"], 6.5) + 5.0,
+                _lebar_teks(lbl_c_en, self.fonts["s_it"], 6.5) + 5.0,
+            )
             w_cat = w_tot - ind_cat
             if tabel.catatan_id:
                 teks_c = _superskrip_catatan(_subs_teks(tabel.catatan_id, self.edisi, self.wil))
-                teks_c = re.sub(r"^Catatan:\s*", "", teks_c, flags=re.I)
-                tw.teks(x0, y, "Catatan:", self.fonts["s_reg"], 6.5, HITAM)
+                teks_c = re.sub(r"^(?:Catatan|Note):\s*", "", teks_c, flags=re.I)
+                tw.teks(x0, y, lbl_c_id, self.fonts["s_reg"], 6.5, HITAM)
                 brs_c = _bungkus(teks_c, self.fonts["s_reg"], 6.5, w_cat)
                 for bi, br in enumerate(brs_c):
                     if bi < len(brs_c) - 1:
@@ -2023,8 +2241,8 @@ class _PenyusunBuku:
             if tabel.catatan_en:
                 y += 3.0
                 teks_e = _superskrip_catatan(_subs_teks(tabel.catatan_en, self.edisi, self.wil))
-                teks_e = re.sub(r"^Note:\s*", "", teks_e, flags=re.I)
-                tw.teks(x0, y, "Note:", self.fonts["s_it"], 6.5, HITAM)
+                teks_e = re.sub(r"^(?:Catatan|Note):\s*", "", teks_e, flags=re.I)
+                tw.teks(x0, y, lbl_c_en, self.fonts["s_it"], 6.5, HITAM)
                 brs_e = _bungkus(teks_e, self.fonts["s_it"], 6.5, w_cat)
                 for bi, br in enumerate(brs_e):
                     if bi < len(brs_e) - 1:
@@ -2041,7 +2259,7 @@ class _PenyusunBuku:
     def _gambar_daftar_pustaka(self, halaman_baru: Callable) -> None:
         page, idx, lbl = halaman_baru("daftar_pustaka", "Daftar Pustaka")
         tw = self._buat_tw(page)
-        self._hiasan_halaman(page, tw, idx, lbl, mode_bab=False)
+        self._hiasan_halaman(page, tw, idx, lbl, "DAFTAR PUSTAKA", "BIBLIOGRAPHY", mode_bab=True)
         x0, x1 = self._x_konten(idx)
         w = x1 - x0
         y = 108.0
@@ -2050,17 +2268,22 @@ class _PenyusunBuku:
         tw.teks(x0, y, "Bibliography", self.fonts["m_bold_it"], 21, self.palet["aksen"])
         y += 42.0
 
-        dp_list = self.penjelasan.get("daftar_pustaka", {}).get("id", [])
-        if not dp_list:
-            dp_list = [
-                f"Direktorat Statistik Ketahanan Sosial. {self.edisi}. Buku 1: Pedoman Kepala BPS Provinsi dan Kabupaten/Kota Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi}). Jakarta: Badan Pusat Statistik.",
-                f"Direktorat Statistik Ketahanan Sosial. {self.edisi}. Buku 3: Pedoman Konsep dan Definisi Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi}). Jakarta: Badan Pusat Statistik.",
-            ]
-        items: list[str] = []
-        for raw in dp_list:
-            t = _subs_teks(raw, self.edisi, self.wil)
-            bagian = re.split(r"(?<=\.)\s+(?=Direktorat Statistik)", t)
-            items.extend(b.strip() for b in bagian if b.strip())
+        if self._draf_pustaka is not None:
+            items = [_subs_teks(str(raw), self.edisi, self.wil) for raw in self._draf_pustaka if str(raw).strip()]
+        elif self.naskah is not None:
+            items = [_subs_teks(raw, self.edisi, self.wil) for raw in self.naskah.daftar_pustaka()["entri"]]
+        else:
+            dp_list = self.penjelasan.get("daftar_pustaka", {}).get("id", [])
+            if not dp_list:
+                dp_list = [
+                    f"Direktorat Statistik Ketahanan Sosial. {self.edisi}. Buku 1: Pedoman Kepala BPS Provinsi dan Kabupaten/Kota Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi}). Jakarta: Badan Pusat Statistik.",
+                    f"Direktorat Statistik Ketahanan Sosial. {self.edisi}. Buku 3: Pedoman Konsep dan Definisi Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi}). Jakarta: Badan Pusat Statistik.",
+                ]
+            items = []
+            for raw in dp_list:
+                t = _subs_teks(raw, self.edisi, self.wil)
+                bagian = re.split(r"(?<=\.)\s+(?=Direktorat Statistik)", t)
+                items.extend(b.strip() for b in bagian if b.strip())
 
         uk = 10.0
         ind = 42.5
@@ -2115,7 +2338,7 @@ class _PenyusunBuku:
             page, idx, lbl = halaman_baru("kuesioner", "Lampiran 2 — Kuesioner")
             hal_lampiran["lampiran_2"] = int(lbl)
             tw = self._buat_tw(page)
-            self._hiasan_halaman(page, tw, idx, lbl, mode_bab=False)
+            self._hiasan_halaman(page, tw, idx, lbl, "LAMPIRAN", "APPENDIX", mode_bab=True)
             x0, x1 = self._x_konten(idx)
             tw.teks(x0, 120, f"Lampiran 2: Kuesioner Podes {self.edisi} belum diunggah.", self.fonts["s_reg"], 10, ABU)
             tw.selesai()
@@ -2129,7 +2352,7 @@ class _PenyusunBuku:
                 if ki == 0:
                     hal_lampiran["lampiran_2"] = int(lbl)
                 tw = self._buat_tw(page)
-                self._hiasan_halaman(page, tw, idx, lbl, mode_bab=False)
+                self._hiasan_halaman(page, tw, idx, lbl, "LAMPIRAN", "APPENDIX", mode_bab=True)
                 x0, x1 = self._x_konten(idx)
                 y_mulai = 74.0
                 if ki == 0:
@@ -2147,10 +2370,12 @@ class _PenyusunBuku:
                     tw.teks(x0, y0_k + 10.2, "Appendix", self.fonts["s_bold_it"], 8.0, HITAM)
                     tw.teks(x_no, y0_k + 5.4, "2.", self.fonts["s_bold"], 8.0, HITAM)
                     y_j = y0_k
-                    for br in _bungkus(f"Kuesioner Pemutakhiran Data Perkembangan Desa {self.edisi} (Potensi Desa {self.edisi})", self.fonts["s_bold"], 8.0, lebar_j):
+                    j_kues_id = _subs_teks(self.label.get("lampiran_2_id") or LABEL_BAWAAN["lampiran_2_id"], self.edisi, self.wil)
+                    j_kues_en = _subs_teks(self.label.get("lampiran_2_en") or LABEL_BAWAAN["lampiran_2_en"], self.edisi, self.wil)
+                    for br in _bungkus(j_kues_id, self.fonts["s_bold"], 8.0, lebar_j):
                         tw.teks(x_j, y_j, br, self.fonts["s_bold"], 8.0, HITAM)
                         y_j += 9.4
-                    for br in _bungkus(f"Questionnaire of Village Development Data Update {self.edisi} (Village Potential {self.edisi})", self.fonts["s_bold_it"], 8.0, lebar_j):
+                    for br in _bungkus(j_kues_en, self.fonts["s_bold_it"], 8.0, lebar_j):
                         tw.teks(x_j, y_j, br, self.fonts["s_bold_it"], 8.0, HITAM)
                         y_j += 9.4
                     y_mulai = max(y0_k + 24.0, y_j + 6.0)
@@ -2206,6 +2431,7 @@ def susun_pdf(
     latihan: bool = False,
     tandai_kosong: bool = False,
     progres_cb: Callable[[int, str], None] | None = None,
+    naskah: SimpananNaskah | None = None,
 ) -> dict:
     """Susun publikasi buku B5 PDF lengkap 2-lintas tanpa Adobe InDesign."""
     penyusun = _PenyusunBuku(
@@ -2217,6 +2443,7 @@ def susun_pdf(
         latihan=latihan,
         tandai_kosong=tandai_kosong,
         progres_cb=progres_cb,
+        naskah=naskah,
     )
     return penyusun.bangun(Path(tujuan))
 
@@ -2230,5 +2457,220 @@ def render_halaman_png(pdf_path: Path, nomor_hal_1based: int, dpi: int = 120) ->
         page = doc[nomor_hal_1based - 1]
         skala = dpi / 72.0
         return page.get_pixmap(matrix=fitz.Matrix(skala, skala), alpha=False).tobytes("png")
+    finally:
+        doc.close()
+
+
+def pratinjau_bagian_png(
+    gudang: GudangData,
+    desain: SimpananDesain,
+    ringkasan: SimpananRingkasan,
+    warna: SimpananWarna,
+    naskah: SimpananNaskah,
+    edisi: int,
+    bagian: str,
+    sub: str = "",
+    halaman: int = 1,
+    lebar: int = 520,
+    draf: dict | None = None,
+) -> tuple[bytes, int, int, str]:
+    """Render pratinjau B5 langsung untuk 1 bagian naskah/desain (mendukung draf belum tersimpan).
+
+    Mengembalikan (png_bytes, total_halaman, halaman_aktif_1based, label_halaman).
+    """
+    from dataclasses import replace as _replace
+
+    bag = (bagian or "penjelasan").strip().lower()
+    sub_clean = (sub or "").strip()
+    draf_d = draf if isinstance(draf, dict) else {}
+
+    info_desain = desain.baca(edisi)
+    teks_ringkasan = ringkasan.ambil(edisi)
+    draf_pen: tuple[str, dict] | None = None
+    draf_pustaka: list[str] | None = None
+    draf_label: dict | None = None
+
+    if bag == "pengantar" and draf_d:
+        pg = dict(info_desain.get("pengantar", {}))
+        for k in ("nama_kepala", "tempat", "bulan_id", "bulan_en", "jabatan_id", "jabatan_en", "teks_id", "teks_en"):
+            if k in draf_d and draf_d[k] is not None:
+                pg[k] = str(draf_d[k])
+        info_desain = {**info_desain, "pengantar": pg}
+    elif bag == "tim" and draf_d and isinstance(draf_d.get("peran_kustom"), list):
+        tim = dict(info_desain.get("tim", {}))
+        tim["peran_aktif"] = [
+            {
+                "judul_id": str(pr.get("judul_id", "")).strip(),
+                "judul_en": str(pr.get("judul_en", "")).strip(),
+                "nama": str(pr.get("nama", "")).strip(),
+            }
+            for pr in draf_d["peran_kustom"]
+            if isinstance(pr, dict)
+            and (str(pr.get("judul_id", "")).strip() or str(pr.get("judul_en", "")).strip() or str(pr.get("nama", "")).strip())
+        ]
+        info_desain = {**info_desain, "tim": tim}
+    elif bag == "katalog" and draf_d:
+        kat = dict(info_desain.get("katalog", {}))
+        for k, v in draf_d.items():
+            if v is not None:
+                kat[k] = int(v) if k == "volume" and str(v).isdigit() else str(v)
+        info_desain = {**info_desain, "katalog": kat}
+    elif bag == "ringkasan" and draf_d:
+        teks_ringkasan = {
+            **teks_ringkasan,
+            "id": str(draf_d.get("id", teks_ringkasan.get("id", ""))),
+            "en": str(draf_d.get("en", teks_ringkasan.get("en", ""))),
+        }
+    elif bag == "penjelasan" and draf_d:
+        target_bag = sub_clean if (sub_clean == "umum" or sub_clean.startswith("bab")) else "umum"
+        items_id = draf_d.get("id")
+        items_en = draf_d.get("en")
+        if isinstance(items_id, list) and isinstance(items_en, list):
+            draf_pen = (target_bag, {"id": items_id, "en": items_en})
+    elif bag == "pustaka" and draf_d and isinstance(draf_d.get("entri"), list):
+        draf_pustaka = [str(x) for x in draf_d["entri"]]
+    elif bag == "label" and draf_d:
+        src_lbl = draf_d.get("nilai") if isinstance(draf_d.get("nilai"), dict) else draf_d
+        draf_label = dict(src_lbl)
+
+    penyusun = _PenyusunBuku(
+        gudang=gudang,
+        desain=desain,
+        ringkasan=ringkasan,
+        warna=warna,
+        edisi=edisi,
+        latihan=False,
+        tandai_kosong=False,
+        naskah=naskah,
+        muat_semua_tabel=False,
+        draf_info_desain=info_desain,
+        draf_ringkasan=teks_ringkasan,
+        draf_penjelasan_bagian=draf_pen,
+        draf_pustaka=draf_pustaka,
+        draf_label=draf_label,
+    )
+    penyusun._tulis_aktif = True
+    doc = fitz.open()
+    label_list: list[str] = []
+
+    def buat_hal(jenis: str, judul: str = "", idx_fisik_paksa: int | None = None, lbl_paksa: str | None = None):
+        p = doc.new_page(width=LEBAR_B5, height=TINGGI_B5)
+        idx = idx_fisik_paksa if idx_fisik_paksa is not None else len(doc)
+        lbl = lbl_paksa if lbl_paksa is not None else str(len(doc))
+        label_list.append(judul or lbl)
+        return p, idx, lbl
+
+    try:
+        if bag == "katalog":
+            p, idx, _ = buat_hal("katalog", "Halaman Katalog", idx_fisik_paksa=4, lbl_paksa="ii")
+            penyusun._gambar_katalog(p, idx, None)
+        elif bag == "tim":
+            p, idx, _ = buat_hal("tim", "Tim Penyusun", idx_fisik_paksa=5, lbl_paksa="iii")
+            penyusun._gambar_tim(p, idx)
+        elif bag == "pengantar":
+            p1, idx1, lbl1 = buat_hal("pengantar", "Kata Pengantar (ID)", idx_fisik_paksa=7, lbl_paksa="v")
+            penyusun._gambar_pengantar(p1, idx1, lbl1, bahasa="id")
+            p2, idx2, lbl2 = buat_hal("pengantar", "Preface (EN)", idx_fisik_paksa=8, lbl_paksa="vi")
+            penyusun._gambar_pengantar(p2, idx2, lbl2, bahasa="en")
+        elif bag == "ringkasan":
+            penyusun._gambar_ringkasan(lambda j, jud="": buat_hal(j, f"Ringkasan Eksekutif (ID)"), "id")
+            penyusun._gambar_ringkasan(lambda j, jud="": buat_hal(j, f"Executive Summary (EN)"), "en")
+        elif bag == "pustaka":
+            penyusun._gambar_daftar_pustaka(lambda j, jud="": buat_hal(j, "Daftar Pustaka"))
+        elif bag == "lampiran_2":
+            penyusun._gambar_kuesioner(lambda j, jud="": buat_hal(j, jud or "Lampiran 2"), {})
+        elif bag == "tabel":
+            tid = sub_clean if sub_clean in penyusun.katalog.tabel_per_id else "1.1"
+            t_obj = penyusun.katalog.tabel_per_id[tid]
+            if draf_d:
+                kol_draf = draf_d.get("kolom") if isinstance(draf_d.get("kolom"), dict) else {}
+                kol_baru = []
+                for k in t_obj.kolom:
+                    ko = kol_draf.get(k.kunci)
+                    if isinstance(ko, dict):
+                        kol_baru.append(
+                            _replace(
+                                k,
+                                label_id=str(ko.get("label_id", k.label_id)),
+                                label_en=str(ko.get("label_en", k.label_en)),
+                                grup_id=str(ko.get("grup_id", k.grup_id)),
+                                grup_en=str(ko.get("grup_en", k.grup_en)),
+                            )
+                        )
+                    else:
+                        kol_baru.append(k)
+                t_obj = _replace(
+                    t_obj,
+                    judul_id=str(draf_d.get("judul_id", t_obj.judul_id)),
+                    judul_en=str(draf_d.get("judul_en", t_obj.judul_en)),
+                    catatan_id=str(draf_d.get("catatan_id", t_obj.catatan_id)),
+                    catatan_en=str(draf_d.get("catatan_en", t_obj.catatan_en)),
+                    kolom=tuple(kol_baru),
+                )
+            penyusun.data_tabel[tid] = gudang.ambil_tabel(edisi, tid)
+            bab_obj = penyusun.katalog.bab_per_nomor.get(t_obj.bab)
+            st = {"page": None, "tw": None, "idx": 0, "lbl": "", "y": Y_BAWAH + 100}
+
+            def buka_tbl(judul_hal: str) -> None:
+                if st["tw"] is not None:
+                    st["tw"].selesai()
+                p_t, idx_t, lbl_t = buat_hal("tabel", judul_hal)
+                tw_t = penyusun._buat_tw(p_t)
+                penyusun._hiasan_halaman(
+                    p_t,
+                    tw_t,
+                    idx_t,
+                    lbl_t,
+                    bab_obj.judul_id if bab_obj else "LAMPIRAN",
+                    bab_obj.judul_en if bab_obj else "APPENDIX",
+                    mode_bab=True,
+                )
+                st.update({"page": p_t, "tw": tw_t, "idx": idx_t, "lbl": lbl_t, "y": 82.0})
+
+            awalan_id = "Lampiran" if tid == "lampiran_1" else None
+            awalan_en = "Appendix" if tid == "lampiran_1" else None
+            nomor_kh = "1." if tid == "lampiran_1" else None
+            penyusun._render_satu_tabel(t_obj, st, buka_tbl, {}, awalan_id=awalan_id, awalan_en=awalan_en, nomor_khusus=nomor_kh)
+            if st["tw"] is not None:
+                st["tw"].selesai()
+        else:  # penjelasan (umum | bab1..bab11)
+            target_bag = sub_clean if (sub_clean == "umum" or sub_clean.startswith("bab")) else "umum"
+            blok_pt = penyusun.penjelasan.get(target_bag, {"id": [], "en": []})
+            if target_bag == "umum":
+                penyusun._gambar_penjelasan_2kolom(
+                    lambda j, jud="": buat_hal(j, "Penjelasan Teknis Umum"),
+                    f"Penjelasan Teknis\nPemutakhiran Data\nPerkembangan Desa {edisi}\n(Potensi Desa {edisi})",
+                    f"Technical Notes on\nVillage Development\nData Update {edisi}\n(Village Potential {edisi})",
+                    blok_pt,
+                    jenis="penjelasan",
+                    mode_bab=False,
+                )
+            else:
+                no_bab = int(target_bag[3:]) if target_bag[3:].isdigit() else 1
+                bab_obj = penyusun.katalog.bab_per_nomor.get(no_bab)
+                j_id = bab_obj.judul_id if bab_obj else f"Bab {no_bab}"
+                j_en = bab_obj.judul_en if bab_obj else f"Chapter {no_bab}"
+                penyusun._gambar_penjelasan_2kolom(
+                    lambda j, jud="": buat_hal(j, f"Penjelasan Bab {no_bab}"),
+                    f"Penjelasan Teknis\n{j_id}",
+                    f"Technical Notes\n{j_en}",
+                    blok_pt,
+                    jenis="penjelasan_bab",
+                    hdr_kanan_id=j_id,
+                    ftr_kanan_en=j_en,
+                    mode_bab=True,
+                )
+
+        total = len(doc)
+        if total == 0:
+            doc.new_page(width=LEBAR_B5, height=TINGGI_B5)
+            total = 1
+            label_list.append("Kosong")
+        hal_idx = max(1, min(total, int(halaman)))
+        page = doc[hal_idx - 1]
+        skala = max(160, min(1100, int(lebar))) / max(1.0, page.rect.width)
+        png = page.get_pixmap(matrix=fitz.Matrix(skala, skala), alpha=False).tobytes("png")
+        lbl_aktif = label_list[hal_idx - 1] if hal_idx - 1 < len(label_list) else str(hal_idx)
+        return png, total, hal_idx, lbl_aktif
     finally:
         doc.close()

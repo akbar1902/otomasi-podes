@@ -102,7 +102,7 @@ def warna_teks_kontras(hex_bg: str) -> tuple[float, float, float]:
     """Kembalikan warna teks gelap (#231F20) atau putih agar kontras terjaga di latar tabel."""
     r, g, b = hex_ke_rgb(hex_bg)
     luminans = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    return (0.137, 0.122, 0.125) if luminans >= 0.42 else (1.0, 1.0, 1.0)
+    return (0.137, 0.122, 0.125) if luminans >= 0.50 else (1.0, 1.0, 1.0)
 
 
 class SimpananWarna:

@@ -16,6 +16,7 @@ EDISI_BAWAAN = 2026
 
 from . import lokasi
 from .data import GudangData
+from .dekorasi import TEMA_DEKORASI_MAP, render_pratinjau_halaman_tema
 from .desain import SLOT_HALAMAN, GalatDesain, SimpananDesain
 from .excel_spss import baca_excel_spss, ekspor_excel_olahan
 from .idml import susun_idml
@@ -23,9 +24,10 @@ from .indesign import ekspor_indesign, indesign_tersedia
 from .infografis import SimpananInfografis
 from .katalog import muat_katalog
 from .mentah import GalatMentah, deteksi_mentah, olah_mentah
-from .pdf_buku import render_halaman_png, susun_pdf
+from .naskah import GalatNaskah, SimpananNaskah
+from .pdf_buku import pratinjau_bagian_png, render_halaman_png, susun_pdf
 from .ringkasan import SimpananRingkasan
-from .warna import LABEL_PERAN, PALET_BAWAAN, PERAN, PRESET_WARNA, SimpananWarna, turunkan
+from .warna import LABEL_PERAN, PALET_BAWAAN, PERAN, PRESET_WARNA, SimpananWarna, norm_hex, turunkan
 
 bp = Blueprint("podes", __name__, url_prefix="/podes", static_folder=str(lokasi.STATIC), static_url_path="/static")
 
@@ -56,6 +58,11 @@ def penyimpan_ringkasan(g: GudangData | None = None) -> SimpananRingkasan:
 def penyimpan_infografis(g: GudangData | None = None) -> SimpananInfografis:
     gd = g or gudang()
     return SimpananInfografis(_dir_ruang(), gd)
+
+
+def penyimpan_naskah(g: GudangData | None = None) -> SimpananNaskah:
+    gd = g or gudang()
+    return SimpananNaskah(_dir_ruang(), gd.katalog)
 
 
 def _edisi_req(g: GudangData) -> int:
@@ -242,10 +249,15 @@ def api_latihan():
 # ------------------------------------------------------------------ KATALOG & TABEL DATA
 @bp.get("/api/katalog")
 def api_katalog():
-    kat = muat_katalog()
+    sn = penyimpan_naskah()
+    kat = sn.katalog_efektif()
+    t_ovr = sn.daftar_override_tabel_id()
     return jsonify(
         wilayah_bawaan=kat.wilayah_bawaan,
-        bab=[asdict(b) for b in kat.bab],
+        bab=[
+            {**asdict(b), "disunting": sn.ambil_bab_info(b.nomor)["disunting"]}
+            for b in kat.bab
+        ],
         tabel=[
             {
                 "id": t.id,
@@ -257,6 +269,7 @@ def api_katalog():
                 "catatan_en": t.catatan_en,
                 "khusus_desa": t.khusus_desa,
                 "tahun_offset": t.tahun_offset,
+                "disunting": t.id in t_ovr,
                 "kolom": [asdict(k) for k in t.kolom],
                 "panel": [asdict(p) for p in t.panel],
             }
@@ -268,10 +281,11 @@ def api_katalog():
 @bp.get("/api/tabel/<tabel_id>")
 def api_ambil_tabel(tabel_id: str):
     g = gudang()
+    sn = penyimpan_naskah(g)
     edisi = _edisi_req(g)
     if tabel_id not in g.katalog.tabel_per_id:
         return jsonify(galat=f"Tabel '{tabel_id}' tidak ditemukan."), 404
-    t = g.katalog.tabel_per_id[tabel_id]
+    t = sn.tabel_efektif(g.katalog.tabel_per_id[tabel_id])
     data = g.ambil_tabel(edisi, tabel_id)
     data["meta"] = {
         "id": t.id,
@@ -282,6 +296,7 @@ def api_ambil_tabel(tabel_id: str):
         "catatan_en": t.catatan_en,
         "khusus_desa": t.khusus_desa,
         "tahun_offset": t.tahun_offset,
+        "disunting_teks": tabel_id in sn.daftar_override_tabel_id(),
         "kolom": [asdict(k) for k in t.kolom],
         "panel": [asdict(p) for p in t.panel],
     }
@@ -519,13 +534,313 @@ def api_simpan_teks_desain(bagian: str):
     return jsonify(ok=True, desain=sd.baca(edisi))
 
 
+@bp.post("/api/desain/teks/<bagian>/kembalikan")
+def api_kembalikan_teks_desain(bagian: str):
+    body = request.get_json(silent=True) or {}
+    g = gudang()
+    try:
+        edisi = _parse_int_opt(body.get("edisi"), _edisi_req(g), "edisi")
+    except ValueError as exc:
+        return jsonify(galat=str(exc)), 400
+    sd = penyimpan_desain()
+    try:
+        sd.kembalikan_teks(bagian, edisi=edisi)
+    except GalatDesain as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, desain=sd.baca(edisi))
+
+
+# ------------------------------------------------------------------ NASKAH FLEKSIBEL & CARI/GANTI GLOBAL
+@bp.get("/api/naskah")
+def api_naskah_ringkasan():
+    return jsonify(penyimpan_naskah().ringkasan_naskah())
+
+
+@bp.get("/api/naskah/penjelasan/<bagian>")
+def api_naskah_ambil_penjelasan(bagian: str):
+    try:
+        return jsonify(penyimpan_naskah().ambil_penjelasan(bagian))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+
+
+@bp.post("/api/naskah/penjelasan/<bagian>")
+def api_naskah_simpan_penjelasan(bagian: str):
+    body = request.get_json(silent=True) or {}
+    try:
+        res = penyimpan_naskah().simpan_penjelasan(bagian, body.get("id", []), body.get("en", []))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, penjelasan=res)
+
+
+@bp.post("/api/naskah/penjelasan/<bagian>/kembalikan")
+def api_naskah_reset_penjelasan(bagian: str):
+    try:
+        res = penyimpan_naskah().kembalikan_penjelasan(bagian)
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, penjelasan=res)
+
+
+@bp.get("/api/naskah/pustaka")
+def api_naskah_ambil_pustaka():
+    return jsonify(penyimpan_naskah().daftar_pustaka())
+
+
+@bp.post("/api/naskah/pustaka")
+def api_naskah_simpan_pustaka():
+    body = request.get_json(silent=True) or {}
+    try:
+        res = penyimpan_naskah().simpan_daftar_pustaka(body.get("entri", []))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, daftar_pustaka=res)
+
+
+@bp.post("/api/naskah/pustaka/kembalikan")
+def api_naskah_reset_pustaka():
+    return jsonify(ok=True, daftar_pustaka=penyimpan_naskah().kembalikan_daftar_pustaka())
+
+
+@bp.get("/api/naskah/label")
+def api_naskah_ambil_label():
+    return jsonify(penyimpan_naskah().label_baku())
+
+
+@bp.post("/api/naskah/label")
+def api_naskah_simpan_label():
+    body = request.get_json(silent=True) or {}
+    try:
+        res = penyimpan_naskah().simpan_label(body.get("nilai", body))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, label=res)
+
+
+@bp.post("/api/naskah/label/kembalikan")
+def api_naskah_reset_label():
+    return jsonify(ok=True, label=penyimpan_naskah().kembalikan_label())
+
+
+@bp.get("/api/naskah/bab/<int:nomor>")
+def api_naskah_ambil_bab(nomor: int):
+    try:
+        return jsonify(penyimpan_naskah().ambil_bab_info(nomor))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 404
+
+
+@bp.post("/api/naskah/bab/<int:nomor>")
+def api_naskah_simpan_bab(nomor: int):
+    body = request.get_json(silent=True) or {}
+    try:
+        res = penyimpan_naskah().simpan_bab(nomor, body.get("judul_id"), body.get("judul_en"))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, bab=res)
+
+
+@bp.post("/api/naskah/bab/<int:nomor>/kembalikan")
+def api_naskah_reset_bab(nomor: int):
+    try:
+        res = penyimpan_naskah().kembalikan_bab(nomor)
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, bab=res)
+
+
+@bp.get("/api/naskah/tabel/<tabel_id>")
+def api_naskah_ambil_tabel(tabel_id: str):
+    try:
+        return jsonify(penyimpan_naskah().ambil_tabel_teks(tabel_id))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 404
+
+
+@bp.post("/api/naskah/tabel/<tabel_id>")
+def api_naskah_simpan_tabel(tabel_id: str):
+    body = request.get_json(silent=True) or {}
+    try:
+        res = penyimpan_naskah().simpan_tabel_teks(tabel_id, body)
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, tabel=res)
+
+
+@bp.post("/api/naskah/tabel/<tabel_id>/kembalikan")
+def api_naskah_reset_tabel(tabel_id: str):
+    try:
+        res = penyimpan_naskah().kembalikan_tabel_teks(tabel_id)
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, tabel=res)
+
+
+@bp.post("/api/naskah/cari")
+def api_naskah_cari():
+    body = request.get_json(silent=True) or {}
+    g = gudang()
+    try:
+        edisi = _parse_int_opt(body.get("edisi"), _edisi_req(g), "edisi")
+    except ValueError as exc:
+        return jsonify(galat=str(exc)), 400
+    res = penyimpan_naskah(g).cari_global(
+        str(body.get("kata", "")),
+        penyimpan_desain(),
+        penyimpan_ringkasan(g),
+        edisi,
+        peka_huruf=bool(body.get("peka_huruf", False)),
+        bagian=str(body.get("bagian", "semua")),
+    )
+    return jsonify(res)
+
+
+@bp.post("/api/naskah/ganti")
+def api_naskah_ganti():
+    body = request.get_json(silent=True) or {}
+    g = gudang()
+    try:
+        edisi = _parse_int_opt(body.get("edisi"), _edisi_req(g), "edisi")
+        pilih = body.get("pilih_id")
+        res = penyimpan_naskah(g).ganti_global(
+            str(body.get("cari", "")),
+            str(body.get("ganti", "")),
+            penyimpan_desain(),
+            penyimpan_ringkasan(g),
+            edisi,
+            peka_huruf=bool(body.get("peka_huruf", False)),
+            bagian=str(body.get("bagian", "semua")),
+            pilih_id=pilih if isinstance(pilih, list) else None,
+        )
+    except (GalatNaskah, ValueError) as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(res)
+
+
+@bp.post("/api/naskah/ganti/urungkan")
+def api_naskah_urung_ganti():
+    g = gudang()
+    try:
+        res = penyimpan_naskah(g).urungkan_ganti_terakhir(penyimpan_desain(), penyimpan_ringkasan(g))
+    except GalatNaskah as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(res)
+
+
+def _palet_dari_query() -> dict[str, str]:
+    palet = penyimpan_warna().baca()
+    for p in PERAN:
+        v = request.args.get(p)
+        if v:
+            try:
+                palet[p] = norm_hex(v)
+            except ValueError:
+                pass
+    return palet
+
+
+@bp.post("/api/desain/tema-dekorasi")
+def api_simpan_tema_dekorasi():
+    body = request.get_json(silent=True) or {}
+    g = gudang()
+    try:
+        edisi = _parse_int_opt(body.get("edisi"), _edisi_req(g), "edisi")
+    except ValueError as exc:
+        return jsonify(galat=str(exc)), 400
+    sd = penyimpan_desain()
+    try:
+        tema = sd.simpan_tema_dekorasi(str(body.get("tema", "")))
+    except GalatDesain as exc:
+        return jsonify(galat=str(exc)), 400
+    return jsonify(ok=True, tema_dekorasi=tema, desain=sd.baca(edisi))
+
+
+@bp.get("/api/desain/pratinjau-tema/<tema>")
+def api_pratinjau_tema(tema: str):
+    tid = (tema or "").strip().lower()
+    if tid not in TEMA_DEKORASI_MAP:
+        return jsonify(galat=f"Template dekorasi tidak dikenal: {tema}"), 400
+    try:
+        lebar = _parse_int_opt(request.args.get("lebar"), 340, "lebar")
+    except ValueError as exc:
+        return jsonify(galat=str(exc)), 400
+    jenis = (request.args.get("jenis") or "tabel").strip().lower()
+    if jenis not in ("tabel", "katalog", "tim", "pengantar"):
+        jenis = "tabel"
+    kustom_aset: dict[str, bytes] | None = None
+    if request.args.get("kustom") == "1":
+        sd = penyimpan_desain()
+        kustom_aset = {}
+        for sl in ("dekor_header", "dekor_footer", "dekor_katalog", "dekor_tim", "dekor_pengantar"):
+            pk = sd._cari_kustom_slot(sl)
+            if pk and pk.exists():
+                png_k = sd.render_pratinjau_slot(sl, lebar=900)
+                if png_k:
+                    kustom_aset[sl] = png_k
+    png = render_pratinjau_halaman_tema(
+        tid,
+        _palet_dari_query(),
+        lebar=max(140, min(720, lebar)),
+        jenis=jenis,
+        kustom_aset=kustom_aset,
+    )
+    return Response(png, mimetype="image/png", headers={"Cache-Control": "no-cache"})
+
+
+@bp.post("/api/desain/pratinjau-naskah")
+def api_pratinjau_naskah():
+    body = request.get_json(silent=True) or {}
+    g = gudang()
+    try:
+        edisi = _parse_int_opt(body.get("edisi"), _edisi_req(g), "edisi")
+        hal = _parse_int_opt(body.get("halaman"), 1, "halaman")
+        lebar = _parse_int_opt(body.get("lebar"), 520, "lebar")
+    except ValueError as exc:
+        return jsonify(galat=str(exc)), 400
+    bagian = str(body.get("bagian", "penjelasan"))
+    sub = str(body.get("sub", ""))
+    draf = body.get("draf") if isinstance(body.get("draf"), dict) else None
+    try:
+        png, total, hal_aktif, lbl_aktif = pratinjau_bagian_png(
+            gudang=g,
+            desain=penyimpan_desain(),
+            ringkasan=penyimpan_ringkasan(g),
+            warna=penyimpan_warna(),
+            naskah=penyimpan_naskah(g),
+            edisi=edisi,
+            bagian=bagian,
+            sub=sub,
+            halaman=max(1, hal),
+            lebar=max(200, min(1000, lebar)),
+            draf=draf,
+        )
+    except Exception as exc:
+        return jsonify(galat=f"Gagal membuat pratinjau: {exc}"), 500
+    return Response(
+        png,
+        mimetype="image/png",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Total-Halaman": str(total),
+            "X-Halaman-Aktif": str(hal_aktif),
+            "X-Label-Halaman": lbl_aktif.encode("latin1", "ignore").decode("latin1"),
+        },
+    )
+
+
 @bp.get("/api/desain/pratinjau/<slot>")
 def api_pratinjau_slot(slot: str):
     sd = penyimpan_desain()
     try:
         lebar = _parse_int_opt(request.args.get("lebar"), 420, "lebar")
         halaman = _parse_int_opt(request.args.get("halaman"), 1, "halaman")
-        png = sd.render_pratinjau_slot(slot, lebar=max(120, min(900, lebar)), halaman=max(1, halaman))
+        png = sd.render_pratinjau_slot(
+            slot,
+            lebar=max(120, min(900, lebar)),
+            halaman=max(1, halaman),
+            palet_hex=_palet_dari_query(),
+        )
     except (GalatDesain, ValueError) as exc:
         return jsonify(galat=str(exc)), 400
     if png is None:
@@ -649,6 +964,7 @@ def api_susun():
     sd = penyimpan_desain()
     sr = penyimpan_ringkasan(g)
     sw = penyimpan_warna()
+    sn = penyimpan_naskah(g)
     meta = _baca_meta_hasil(edisi)
 
     if mode in ("pdf", "keduanya"):
@@ -662,6 +978,7 @@ def api_susun():
             p_pdf,
             latihan=lokasi.latihan_aktif(),
             tandai_kosong=tandai_kosong,
+            naskah=sn,
         )
         meta["jumlah_halaman"] = info_pdf["jumlah_halaman"]
         meta["romawi_akhir"] = info_pdf["romawi_akhir"]
@@ -675,7 +992,7 @@ def api_susun():
 
     if mode in ("idml", "keduanya"):
         p_idml_dir = fh / f"InDesign_{slug}_{edisi}"
-        info_idml = susun_idml(g, sd, sr, sw, edisi, p_idml_dir)
+        info_idml = susun_idml(g, sd, sr, sw, edisi, p_idml_dir, naskah=sn)
         meta["tabel_terisi"] = info_idml["tabel_terisi"]
         meta["peringatan_idml"] = info_idml["peringatan"]
 
@@ -696,7 +1013,7 @@ def api_ekspor_indesign():
     fh = lokasi.folder_hasil(edisi)
     p_idml_dir = fh / f"InDesign_{slug}_{edisi}"
     # Selalu perbarui paket .idml sebelum ekspor InDesign agar suntingan terbaru ikut terekspor
-    info_idml = susun_idml(g, penyimpan_desain(), penyimpan_ringkasan(g), penyimpan_warna(), edisi, p_idml_dir)
+    info_idml = susun_idml(g, penyimpan_desain(), penyimpan_ringkasan(g), penyimpan_warna(), edisi, p_idml_dir, naskah=penyimpan_naskah(g))
     p_idml = info_idml["idml"]
     p_pdf = fh / f"Statistik_Potensi_Desa_{slug}_{edisi}_InDesign.pdf"
     p_indd = p_idml_dir / f"Statistik_Potensi_Desa_{slug}_{edisi}.indd"

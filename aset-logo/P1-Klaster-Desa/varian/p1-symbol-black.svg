@@ -1,0 +1,7 @@
+<svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Otomasi Podes</title>
+  
+  <rect x="34" y="34" width="84" height="84" rx="22" fill="#000000"/>
+  <rect x="34" y="138" width="84" height="84" rx="22" fill="#000000"/>
+  <rect x="138" y="138" width="84" height="84" rx="22" fill="#000000"/>
+  <circle cx="180" cy="76" r="43" fill="#000000"/>
+</svg>

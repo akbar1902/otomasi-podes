@@ -158,6 +158,33 @@ class TestApi(unittest.TestCase):
             12,
         )
 
+    def test_api_tema_dekorasi_dan_pratinjau_warna_langsung(self):
+        r_d = self.client.get("/podes/api/desain")
+        self.assertEqual(r_d.status_code, 200)
+        d_json = r_d.get_json()
+        self.assertEqual(d_json["tema_dekorasi"], "bps_2026")
+        self.assertGreaterEqual(len(d_json["daftar_tema_dekor"]), 12)
+
+        r_set = self.client.post("/podes/api/desain/tema-dekorasi", json={"tema": "pesisir_belitung"})
+        self.assertEqual(r_set.status_code, 200)
+        self.assertEqual(r_set.get_json()["tema_dekorasi"], "pesisir_belitung")
+
+        r_bad = self.client.post("/podes/api/desain/tema-dekorasi", json={"tema": "tidak_valid"})
+        self.assertEqual(r_bad.status_code, 400)
+
+        r_prev_o = self.client.get("/podes/api/desain/pratinjau-tema/pesisir_belitung?lebar=220&aksen=%23F89039")
+        r_prev_b = self.client.get("/podes/api/desain/pratinjau-tema/pesisir_belitung?lebar=220&aksen=%230066A4")
+        self.assertEqual(r_prev_o.status_code, 200)
+        self.assertEqual(r_prev_b.status_code, 200)
+        self.assertTrue(r_prev_o.data.startswith(b"\x89PNG"))
+        self.assertNotEqual(r_prev_o.data, r_prev_b.data)
+
+        for jns in ("katalog", "tim", "pengantar"):
+            rj = self.client.get(f"/podes/api/desain/pratinjau-tema/pesisir_belitung?lebar=220&jenis={jns}&kustom=1")
+            self.assertEqual(rj.status_code, 200)
+            self.assertTrue(rj.data.startswith(b"\x89PNG"))
+            self.assertNotEqual(rj.data, r_prev_o.data)
+
 
 if __name__ == "__main__":
     unittest.main()

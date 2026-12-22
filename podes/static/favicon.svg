@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#D86A1A"/>
-  <path d="M16 44V26l16-11 16 11v18a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2Z" fill="#FFF7EE"/>
-  <rect x="27" y="32" width="10" height="14" rx="2" fill="#D86A1A"/>
-  <circle cx="32" cy="24" r="3.5" fill="#FBAF25"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Otomasi Podes</title>
+  <rect x="3" y="3" width="250" height="250" rx="56" fill="#F7F6F2" stroke="#E2E0D8" stroke-width="2.5"/>
+  <g transform="translate(128 128) scale(0.72) translate(-128 -128)">
+    <rect x="32" y="32" width="82" height="82" rx="20" fill="#141413"/>
+    <rect x="32" y="142" width="82" height="82" rx="20" fill="#141413"/>
+    <rect x="142" y="142" width="82" height="82" rx="20" fill="#141413"/>
+    <circle cx="183" cy="73" r="42" fill="#C95B12"/>
+  </g>
 </svg>

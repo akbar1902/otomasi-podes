@@ -45,7 +45,7 @@
       },
       {
         "level": "item",
-        "teks": "The Village Development Data Update {tahun} (Village Potential {tahun}) is carried out to achieve the following objectives: (1) to serve as data source to update the BPS “Master File Desa’ (Village Master File); (2) to provide the data on the existence and development of the potential of villages/subdistricts include social, economy, and facilities and infrastructures aspect; (3) to provide the data for village classification typology; (4) to provide data for the preparation of the Geographical Difficulty Index, which is used as one of the bases for village fund allocation; (5) to serve as a data source for updating statistical area map; (6) to provide main data for compilation of small area statistics; (7) to provide data for compilation of various analyses such as identification and determining disadvantaged village, context variables in the PMT, identification of disaster prone village, and identification of the village with geographical difficulties; (8) to provide the data used for calculating the village development/progress index."
+        "teks": "The Village Development Data Update {tahun} (Village Potential {tahun}) is carried out to achieve the following objectives: (1) to serve as data source to update the BPS “Master File Desa” (Village Master File); (2) to provide the data on the existence and development of the potential of villages/subdistricts include social, economy, and facilities and infrastructures aspect; (3) to provide the data for village classification typology; (4) to provide data for the preparation of the Geographical Difficulty Index, which is used as one of the bases for village fund allocation; (5) to serve as a data source for updating statistical area map; (6) to provide main data for compilation of small area statistics; (7) to provide data for compilation of various analyses such as identification and determining disadvantaged village, context variables in the PMT, identification of disaster prone village, and identification of the village with geographical difficulties; (8) to provide the data used for calculating the village development/progress index."
       },
       {
         "level": "item",
@@ -61,7 +61,7 @@
       },
       {
         "level": "item",
-        "teks": "Data collection of Podes {tahun} carried out through direct interviews by trained enumerators with relevant respondents in the enumeration area and review of relevant documents. The enumerators are BPS regency/city employees or partners that have passed Podes enumeration training. Meanwhile, the selected respondents are several people who have the knowledge, authority, and responsibility towards the target area of enumeration. The progress of data collection is reported and monitored directly through and are presented in real time on the dashboard web."
+        "teks": "Data collection of Podes {tahun} carried out through direct interviews by trained enumerators with relevant respondents in the enumeration area and review of relevant documents. The enumerators are BPS regency/city employees or partners that have passed Podes enumeration training. Meanwhile, the selected respondents are several people who have the knowledge, authority, and responsibility towards the target area of enumeration. The progress of data collection is reported and monitored directly in real time on the web dashboard."
       },
       {
         "level": "item",
@@ -85,7 +85,7 @@
       },
       {
         "level": "item",
-        "teks": "Kelurahan adalah pembagian wilayah administrasi di Indonesia di bawah kecamatan. Kelurahan dipimpin oleh seorang kepala kelurahan yang disebut lurah selaku perangkat kecamatan dan bertanggungjawab kepada camat. Lurah diangkat oleh bupati/walikota atas usul sekretaris daerah dari pegawai negeri sipil yang memenuhi persyaratan sesuai dengan ketentuan peraturan perundang-undangan (Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintah Daerah)"
+        "teks": "Kelurahan adalah pembagian wilayah administrasi di Indonesia di bawah kecamatan. Kelurahan dipimpin oleh seorang kepala kelurahan yang disebut lurah selaku perangkat kecamatan dan bertanggungjawab kepada camat. Lurah diangkat oleh bupati/walikota atas usul sekretaris daerah dari pegawai negeri sipil yang memenuhi persyaratan sesuai dengan ketentuan peraturan perundang-undangan (Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintah Daerah)."
       },
       {
         "level": "item",
@@ -97,7 +97,7 @@
       },
       {
         "level": "item",
-        "teks": "Nagari adalah kesatuan masyarakat hukum adat yang memiliki batas-batas wilayah tertentu, dan berwenang untuk mengatur dan mengurus kepentingan masyarakat setempat berdasarkan filosofi adat Minangkabau (Adat Basandi Syarak, Syarak Basandi Kitabullah) dan atau berdasarkan asal-usul dan adat-istiadat setempat dalam wilayah Provinsi Sumatera Barat (Peraturan Daerah provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Catatan: nagari dapat dilihat datanya pada publikasi nasional dan publikasi Provinsi Sumatera Barat."
+        "teks": "Nagari adalah kesatuan masyarakat hukum adat yang memiliki batas-batas wilayah tertentu, dan berwenang untuk mengatur dan mengurus kepentingan masyarakat setempat berdasarkan filosofi adat Minangkabau (Adat Basandi Syarak, Syarak Basandi Kitabullah) dan atau berdasarkan asal-usul dan adat-istiadat setempat dalam wilayah Provinsi Sumatera Barat (Peraturan Daerah Provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Catatan: nagari dapat dilihat datanya pada publikasi nasional dan publikasi Provinsi Sumatera Barat."
       },
       {
         "level": "item",
@@ -191,7 +191,7 @@
       },
       {
         "level": "item",
-        "teks": "Nagari is customary law community units that have certain territorial boundaries, and are authorized to regulate and manage the interests of its own local community based on the Minangkabau traditional philosophy (Adat Basandi Syarak, Syarak Basandi Kitabullah) or based on local origins and customs in the West Sumatra Province (Peraturan Daerah provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Note: the data of nagari is found in the national publications and the publication of Province of Sumatra Barat."
+        "teks": "Nagari is customary law community units that have certain territorial boundaries, and are authorized to regulate and manage the interests of its own local community based on the Minangkabau traditional philosophy (Adat Basandi Syarak, Syarak Basandi Kitabullah) or based on local origins and customs in the West Sumatra Province (Peraturan Daerah Provinsi Sumatera Barat No. 7 Tahun 2018 tentang Nagari). Note: the data of nagari is found in the national publications and the publication of Province of Sumatra Barat."
       },
       {
         "level": "item",
@@ -235,7 +235,7 @@
       },
       {
         "level": "item",
-        "teks": "The type of commodity/agriculture subsector,"
+        "teks": "The type of commodity/agriculture subsector:"
       },
       {
         "level": "sub",
@@ -299,7 +299,7 @@
       },
       {
         "level": "item",
-        "teks": "Pelestarian fungsi lingkungan hidup adalah upaya memelihara kelangsungan daya dukung dan daya tampung lingkungan hidup melalui serangkaian kegiatan yang sistematis dan terpadu, seperti perencanaan, pemanfaatan, pengendalian, pemeliharaan, pengawasan, dan penegakan hukum (Undang-Undang Nomor 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup)"
+        "teks": "Pelestarian fungsi lingkungan hidup adalah upaya memelihara kelangsungan daya dukung dan daya tampung lingkungan hidup melalui serangkaian kegiatan yang sistematis dan terpadu, seperti perencanaan, pemanfaatan, pengendalian, pemeliharaan, pengawasan, dan penegakan hukum (Undang-Undang Nomor 32 Tahun 2009 tentang Perlindungan dan Pengelolaan Lingkungan Hidup)."
       },
       {
         "level": "item",
@@ -409,7 +409,7 @@
       },
       {
         "level": "item",
-        "teks": "New energy is energy derived from new energy sources. Renewable energy sources are energy sources generated from sustainable energy resources if properly managed, including geothermal, wind, bioenergy, sunlight, water and waterfalls, as well as the movement and temperature differences of the ocean floor. (Law No. 30/2007 concerning Energy)"
+        "teks": "New energy is energy derived from new energy sources. Renewable energy sources are energy sources generated from sustainable energy resources if properly managed, including geothermal, wind, bioenergy, sunlight, water and waterfalls, as well as the movement and temperature differences of the ocean floor (Law No. 30/2007 concerning Energy)."
       },
       {
         "level": "item",
@@ -1023,7 +1023,7 @@
       },
       {
         "level": "item",
-        "teks": "Tokoh agama adalah orang yang memiliki kharisma dalam agama dan menjadi panutan orang-orang sekitar. Contoh: ulama/ustadz, pendeta, dan sebagainya"
+        "teks": "Tokoh agama adalah orang yang memiliki kharisma dalam agama dan menjadi panutan orang-orang sekitar. Contoh: ulama/ustadz, pendeta, dan sebagainya."
       }
     ],
     "en": [
