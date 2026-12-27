@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otomasi Podes — BPS Kabupaten Belitung</title>
 <link rel="icon" type="image/svg+xml" href="/podes/static/favicon.svg?v=__V__">
+<script>try{var t=localStorage.getItem('podes-tema');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-tema',t);}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.style.backgroundColor='#121210';}}catch(e){}</script>
 <link rel="stylesheet" href="/podes/static/fonts/fonts.css">
-<script>try{var t=localStorage.getItem('podes-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <link rel="stylesheet" href="/podes/static/css/podes.css?v=__V__">
 </head>
 <body>
-<div class="progres" id="progresAtas"></div>
+<div class="progres" id="progresAtas" aria-hidden="true"></div>
 <div class="tirai-seret" id="tiraiSeret" hidden>
   <div class="kotak-seret">
-    <b>Lepaskan berkas untuk mengunggah</b>
-    <span id="ketSeret">Excel mentah, pasangan DBF, atau hasil olahan SPSS</span>
+    <span class="ikon-seret" data-ikon="unggah" data-ikon-sz="24"></span>
+    <b>Lepaskan berkas di sini</b>
+    <span id="ketSeret">Excel mentah, pasangan DBF, atau olahan SPSS</span>
   </div>
 </div>
 
-<div class="bingkai-app">
-  <header class="topbar" id="navUtama">
-    <button class="merek" id="merek" type="button" aria-label="Beranda Otomasi Podes">
+<div class="bingkai-app" id="bingkaiApp">
+  <!-- Bilah ringkas khusus layar sempit (< 960px) -->
+  <header class="bar-kecil" aria-label="Navigasi ringkas">
+    <button type="button" class="tombol-ikon" id="btnToggleDrawer" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebarApp">
+      <span data-ikon="menu" data-ikon-sz="18"></span>
+    </button>
+    <button type="button" class="merek merek-kecil" data-ke="beranda" aria-label="Beranda Otomasi Podes">
       <svg viewBox="0 0 256 256" aria-hidden="true">
         <rect x="32" y="32" width="82" height="82" rx="20" class="tinta-bg"/>
         <rect x="32" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
@@ -29,269 +34,349 @@
       </svg>
       <span>Otomasi Podes</span>
     </button>
-
-    <nav class="tahap" id="tahap" aria-label="Tahapan kerja">
-      <button type="button" data-layar="data"><span class="no-step">1</span>Data</button>
-      <button type="button" data-layar="desain"><span class="no-step">2</span>Desain &amp; Teks</button>
-      <button type="button" data-layar="susun"><span class="no-step">3</span>Susun Buku</button>
-    </nav>
-
-    <div class="nav-kanan">
-      <div class="bungkus-latihan" id="pitaLatihan" hidden>
-        <button type="button" class="pil-latihan" id="tombolLatihan" aria-expanded="false">
-          <span class="titik-latihan" aria-hidden="true"></span>
-          <span>Latihan</span>
-        </button>
-        <div class="panel-latihan" id="panelLatihan" hidden role="dialog" aria-label="Pengaturan ruang latihan">
-          <div class="kepala-latihan">
-            <b>Ruang Latihan</b>
-            <span class="teks-redup-kecil">Data terpisah</span>
-          </div>
-          <p class="ket-latihan">Data contoh di sini aman untuk uji coba dan tidak mengubah data asli. PDF otomatis diberi cap air LATIHAN.</p>
-          <div class="aksi-latihan">
-            <button type="button" class="tombol kecil" id="ulangLatihan">Ulang contoh</button>
-            <button type="button" class="tombol kecil utama" id="keluarLatihan">Keluar</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="chip-edisi" id="navEdisi" title="Ganti tahun edisi">2026</button>
-      <button type="button" class="tombol-ikon" id="tombolCariGlobal" title="Cari tabel (Ctrl+K)" aria-label="Cari cepat">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <div class="bar-kecil-kanan">
+      <button type="button" class="chip-edisi" id="navEdisiKecil" title="Ganti tahun edisi">2026</button>
+      <button type="button" class="tombol-ikon" id="tombolCariKecil" aria-label="Cari cepat" title="Cari cepat (Ctrl+K)">
+        <span data-ikon="cari" data-ikon-sz="17"></span>
       </button>
-      <button type="button" class="tombol-ikon" id="tombolTema" title="Ganti tema tampilan" aria-label="Ganti tema"></button>
-      <button type="button" class="tautan-nav" id="tombolPanduan" data-layar="panduan">Panduan</button>
     </div>
   </header>
+  <div class="tirai-drawer" id="tiraiDrawer" hidden></div>
 
-  <main class="ruang-utama">
-    <!-- ======================= BERANDA ======================= -->
-    <section class="layar" id="layar-beranda">
-      <div class="beranda">
-        <div class="beranda-kiri">
-          <p class="konteks-hal" id="berandaWilayah">BPS Kabupaten Belitung</p>
-          <h1>Statistik Potensi Desa <span id="berandaEdisi">2026</span></h1>
-          <p class="beranda-sub">Susun publikasi tahunan dari data mentah atau Excel SPSS menjadi buku PDF B5 siap cetak dan paket Adobe InDesign.</p>
+  <!-- ======================= SIDEBAR KIRI MENYATU ======================= -->
+  <aside class="sidebar" id="sidebarApp" aria-label="Navigasi utama">
+    <div class="sidebar-kepala">
+      <button class="merek" id="merek" type="button" aria-label="Beranda Otomasi Podes">
+        <svg viewBox="0 0 256 256" aria-hidden="true">
+          <rect x="32" y="32" width="82" height="82" rx="20" class="tinta-bg"/>
+          <rect x="32" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
+          <rect x="142" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
+          <circle cx="183" cy="73" r="42" class="aksen-bg"/>
+        </svg>
+        <span>Podes</span>
+      </button>
 
-          <ol class="daftar-alur">
-            <li>
-              <button type="button" data-ke="data">
-                <span class="angka-alur">1</span>
-                <div>
-                  <b>Siapkan data</b>
-                  <span>Unggah data mentah atau hasil SPSS, periksa tabel, lalu salin angka infografis</span>
-                </div>
-                <svg class="panah-alur" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-              </button>
-            </li>
-            <li>
-              <button type="button" data-ke="desain">
-                <span class="angka-alur">2</span>
-                <div>
-                  <b>Atur desain &amp; teks</b>
-                  <span>Ganti sampul, warna, foto kepala, serta edit kalimat langsung dengan pratinjau halaman</span>
-                </div>
-                <svg class="panah-alur" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-              </button>
-            </li>
-            <li>
-              <button type="button" data-ke="susun">
-                <span class="angka-alur">3</span>
-                <div>
-                  <b>Susun buku</b>
-                  <span>Periksa kesiapan, tinjau halaman berhadapan, lalu unduh PDF atau paket IDML</span>
-                </div>
-                <svg class="panah-alur" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-              </button>
-            </li>
-          </ol>
-
-          <div class="aksi-beranda">
-            <button type="button" class="tombol utama" data-ke="data">Mulai dari Data</button>
-            <button type="button" class="tautan" id="cobaLatihan">Coba mode latihan</button>
-            <button type="button" class="tautan" data-ke="panduan">Baca panduan</button>
-          </div>
-        </div>
-
-        <div class="beranda-kanan">
-          <div class="bingkai-sampul-hero">
-            <img id="gambarSampulBeranda" src="/podes/api/desain/pratinjau/sampul_depan?lebar=560" alt="Sampul Depan Podes">
-          </div>
-          <div class="meta-sampul-hero">
-            <span id="statBerandaVersi">v2026.12.3</span>
-          </div>
-        </div>
+      <div class="sidebar-kepala-kanan">
+        <button type="button" class="chip-edisi" id="navEdisi" title="Ganti tahun edisi">2026</button>
+        <button type="button" class="tombol-ikon" id="tombolCariGlobal" title="Cari cepat (Ctrl+K)" aria-label="Cari cepat">
+          <span data-ikon="cari" data-ikon-sz="17"></span>
+        </button>
       </div>
-    </section>
+    </div>
 
-    <!-- ======================= 1. DATA ======================= -->
-    <section class="layar" id="layar-data" hidden>
-      <div class="kepala-hal">
-        <div class="kepala-judul">
-          <h2 id="judulData">Data Podes 2026</h2>
-          <div class="meta-baris">
-            <span id="metaData">62 tabel utama + Lampiran 1</span>
-            <span class="pemisah-titik">·</span>
-            <span class="warna-aksen" id="specTerisi">0/62 lengkap</span>
-            <span class="pemisah-titik">·</span>
-            <button type="button" class="tautan" id="gantiEdisiBtn">Ganti tahun</button>
-          </div>
-        </div>
-        <div class="aksi-baris">
-          <button type="button" class="tombol" id="tombolEksporExcel">Unduh Excel</button>
-          <label class="tombol utama" for="fileData" tabindex="0" role="button">
-            <svg class="ikon" viewBox="0 0 24 24"><path d="M12 15.5V4.5m-4.5 4.5L12 4.5l4.5 4.5M5.5 19.5h13"/></svg>
-            <span>Unggah Data</span>
-          </label>
-          <input type="file" id="fileData" accept=".xlsx,.xlsm,.dbf" multiple hidden>
-        </div>
-      </div>
+    <!-- Pengalih mode segmen cekung ala Tessera -->
+    <nav class="segmen-mode" id="segMode" aria-label="Ruang kerja">
+      <button type="button" data-layar="beranda" class="aktif" aria-current="page" aria-label="Beranda" title="Beranda">
+        <span class="ikon-slot" data-ikon="beranda" data-ikon-sz="17"></span>
+        <span class="label-mode">Beranda</span>
+      </button>
+      <button type="button" data-layar="data" aria-label="Data" title="Data">
+        <span class="ikon-slot" data-ikon="data" data-ikon-sz="17"></span>
+        <span class="label-mode">Data</span>
+      </button>
+      <button type="button" data-layar="desain" aria-label="Desain" title="Desain & Teks">
+        <span class="ikon-slot" data-ikon="desain" data-ikon-sz="17"></span>
+        <span class="label-mode">Desain</span>
+      </button>
+      <button type="button" data-layar="susun" aria-label="Susun buku" title="Susun Buku">
+        <span class="ikon-slot" data-ikon="susun" data-ikon-sz="17"></span>
+        <span class="label-mode">Susun</span>
+      </button>
+    </nav>
 
-      <div class="banner-impor" id="bannerImpor" hidden></div>
-
-      <div class="tata-data">
-        <aside class="panel-samping-data">
-          <label class="input-cari">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-            <input id="cariTabel" type="search" placeholder="Cari tabel" autocomplete="off">
-          </label>
-          <button type="button" class="item-infografis" id="pilihInfografis">
-            <svg class="ikon" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 14v-3M12 14V9M16 14v-2"/></svg>
-            <span>Angka Infografis</span>
-            <span class="sub-infografis-kecil" id="subInfografis">Salin cepat</span>
+    <!-- Isi sidebar kontekstual sesuai layar aktif -->
+    <div class="sidebar-isi" id="sidebarIsi">
+      <!-- Konteks Beranda / Susun / Panduan -->
+      <div class="konteks-sidebar" id="sidebarBeranda">
+        <div class="kelompok-menu">
+          <span class="judul-kelompok">Alur kerja</span>
+          <button type="button" class="baris-nav" data-layar="data">
+            <span class="ikon-slot" data-ikon="data" data-ikon-sz="17"></span>
+            <span class="teks-nav">Data tabel</span>
+            <span class="meta-nav angka-tabular" id="navMetaData">0/62</span>
           </button>
-          <div class="pohon-bab" id="pohonBab"></div>
-        </aside>
+          <button type="button" class="baris-nav" id="navPintasanInfografis">
+            <span class="ikon-slot" data-ikon="infografis" data-ikon-sz="17"></span>
+            <span class="teks-nav">Infografis</span>
+            <span class="meta-nav angka-tabular" id="navMetaInfografis">11 bab</span>
+          </button>
+          <button type="button" class="baris-nav" data-layar="desain">
+            <span class="ikon-slot" data-ikon="desain" data-ikon-sz="17"></span>
+            <span class="teks-nav">Desain &amp; teks</span>
+            <span class="meta-nav angka-tabular" id="navMetaDesain">15 slot</span>
+          </button>
+          <button type="button" class="baris-nav" data-layar="susun">
+            <span class="ikon-slot" data-ikon="susun" data-ikon-sz="17"></span>
+            <span class="teks-nav">Susun buku</span>
+            <span class="meta-nav" id="navMetaSusun">Siapkan</span>
+          </button>
+        </div>
 
-        <section class="permukaan editor" id="panelDataKanan">
-          <div id="viewTabel">
-            <div class="kepala-editor">
-              <div class="judul-editor">
-                <div class="meta-judul-tabel">
-                  <span class="label-kecil" id="edBab">—</span>
-                  <span class="status-simpan" id="statusSimpan"><span class="led"></span><span>Tersimpan</span></span>
-                </div>
-                <h3 id="edJudul">Pilih tabel di sebelah kiri</h3>
-                <p class="subjudul-en" id="edJudulEn"></p>
-              </div>
-              <div class="aksi-editor-kanan">
-                <div class="segmen" id="segModeTabel">
-                  <button type="button" data-mode="isian" class="aktif">Isi</button>
-                  <button type="button" data-mode="hasil">Format BPS</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="bar-alat-data">
-              <div class="aksi-baris-data">
-                <label class="cek-sederhana"><input type="checkbox" id="cekAcuan"> Bandingkan tahun lalu</label>
-                <span class="pemisah-bar"></span>
-                <button type="button" class="tautan" id="btnEditTeksTabel">Edit judul &amp; catatan</button>
-              </div>
-              <div class="grup-ikon">
-                <button type="button" class="tombol-ikon" id="btnUndo" title="Urungkan (Ctrl+Z)" disabled>&#8630;</button>
-                <button type="button" class="tombol-ikon" id="btnRedo" title="Ulangi (Ctrl+Y)" disabled>&#8631;</button>
-                <span class="pemisah-bar"></span>
-                <button type="button" class="tombol-ikon" id="btnTabelPrev" title="Tabel sebelumnya">&#8249;</button>
-                <button type="button" class="tombol-ikon" id="btnTabelNext" title="Tabel berikutnya">&#8250;</button>
-              </div>
-            </div>
-
-            <div class="wadah-grid" id="wadahGrid">
-              <div class="kosong-tengah">Pilih tabel di sebelah kiri atau unggah berkas Excel / DBF.</div>
-            </div>
-
-            <footer class="kaki-editor">
-              <span class="angka-meta" id="infoTabelKaki">—</span>
-              <span class="catatan-kaki" id="catatanTabelKaki"></span>
-            </footer>
-          </div>
-
-          <div id="viewInfografis" hidden>
-            <div class="kepala-editor">
-              <div class="judul-editor">
-                <h3>Angka Infografis Bab 1–11</h3>
-                <p class="subjudul-en" id="ketSumberInfografis">Klik Salin Bab untuk menempel angka ke desain Canva.</p>
-              </div>
-              <button type="button" class="tombol kecil" id="salinSemuaInfografis">Salin semua</button>
-            </div>
-            <div class="grid-infografis" id="gridInfografis"></div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ======================= 2. DESAIN & TEKS ======================= -->
-    <section class="layar" id="layar-desain" hidden>
-      <div class="kepala-hal">
-        <div class="kepala-judul">
-          <h2 id="judulDesain">Desain &amp; Teks 2026</h2>
-          <p class="meta-baris">Pilih bagian di menu kiri — pratinjau halaman buku tampil langsung di kanan.</p>
+        <div class="kelompok-menu">
+          <span class="judul-kelompok">Ruang</span>
+          <button type="button" class="baris-nav" id="navToggleLatihan">
+            <span class="ikon-slot" data-ikon="latihan" data-ikon-sz="17"></span>
+            <span class="teks-nav">Mode latihan</span>
+            <span class="meta-nav" id="navMetaLatihan">Mati</span>
+          </button>
         </div>
       </div>
 
-      <div class="tata-desain">
-        <!-- Menu samping yang jelas dan dikelompokkan -->
-        <aside class="menu-desain" id="subtabDesain" aria-label="Menu desain dan teks">
+      <!-- Konteks Data (pohon Bab 1–11 + Lampiran 1) -->
+      <div class="konteks-sidebar" id="sidebarData" hidden>
+        <label class="input-cari">
+          <span class="ikon-slot" data-ikon="cari" data-ikon-sz="15"></span>
+          <input id="cariTabel" type="search" placeholder="Cari tabel" autocomplete="off">
+        </label>
+        <button type="button" class="baris-nav item-infografis" id="pilihInfografis">
+          <span class="ikon-slot" data-ikon="infografis" data-ikon-sz="17"></span>
+          <span class="teks-nav">Angka Infografis</span>
+          <span class="meta-nav" id="subInfografis">11 bab</span>
+        </button>
+        <div class="pohon-bab" id="pohonBab"></div>
+      </div>
+
+      <!-- Konteks Desain & Teks (grup <=4 item sesuai Cowan) -->
+      <div class="konteks-sidebar" id="sidebarDesain" hidden>
+        <div class="menu-desain" id="subtabDesain" aria-label="Menu desain dan teks">
           <div class="kelompok-menu">
             <span class="judul-kelompok">Tampilan</span>
-            <button type="button" data-tab="halaman" class="aktif">
-              <svg class="ikon" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h5"/></svg>
-              <span>Sampul &amp; Pembatas</span>
+            <button type="button" class="baris-nav aktif" data-tab="halaman">
+              <span class="ikon-slot" data-ikon="sampul" data-ikon-sz="17"></span>
+              <span class="teks-nav">Sampul &amp; Pembatas</span>
             </button>
-            <button type="button" data-tab="dekorasi">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M4 7c4-3 12 3 16 0M4 12c4-3 12 3 16 0M4 17c4-3 12 3 16 0"/></svg>
-              <span>Hiasan Halaman</span>
+            <button type="button" class="baris-nav" data-tab="dekorasi">
+              <span class="ikon-slot" data-ikon="dekorasi" data-ikon-sz="17"></span>
+              <span class="teks-nav">Hiasan Halaman</span>
             </button>
-            <button type="button" data-tab="warna">
-              <svg class="ikon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><circle cx="12" cy="14.5" r="1"/></svg>
-              <span>Warna Tema</span>
+            <button type="button" class="baris-nav" data-tab="warna">
+              <span class="ikon-slot" data-ikon="warna" data-ikon-sz="17"></span>
+              <span class="teks-nav">Warna Tema</span>
             </button>
-            <button type="button" data-tab="kuesioner">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
-              <span>Kuesioner PDF</span>
+            <button type="button" class="baris-nav" data-tab="kuesioner">
+              <span class="ikon-slot" data-ikon="kuesioner" data-ikon-sz="17"></span>
+              <span class="teks-nav">Kuesioner PDF</span>
             </button>
           </div>
 
           <div class="kelompok-menu">
-            <span class="judul-kelompok">Isi tulisan</span>
-            <button type="button" data-tab="ringkasan">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M5 6h14M5 10.5h14M5 15h9"/></svg>
-              <span>Ringkasan</span>
+            <span class="judul-kelompok">Tulisan</span>
+            <button type="button" class="baris-nav" data-tab="ringkasan">
+              <span class="ikon-slot" data-ikon="ringkasan" data-ikon-sz="17"></span>
+              <span class="teks-nav">Ringkasan</span>
             </button>
-            <button type="button" data-tab="pengantar">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M4 5.5h16v11H8l-4 3.5z"/></svg>
-              <span>Kata Pengantar</span>
+            <button type="button" class="baris-nav" data-tab="pengantar">
+              <span class="ikon-slot" data-ikon="pengantar" data-ikon-sz="17"></span>
+              <span class="teks-nav">Kata Pengantar</span>
             </button>
-            <button type="button" data-tab="naskah">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2 2 0 0 0-3-3L5 17v3z"/><path d="M14 6l3 3"/></svg>
-              <span>Naskah &amp; Tabel</span>
+            <button type="button" class="baris-nav" data-tab="naskah">
+              <span class="ikon-slot" data-ikon="naskah" data-ikon-sz="17"></span>
+              <span class="teks-nav">Naskah &amp; Tabel</span>
             </button>
-            <button type="button" data-tab="tim">
-              <svg class="ikon" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 11a2.5 2.5 0 1 0 0-5M17.5 18.5c0-2-1-3.5-2.5-4.3"/></svg>
-              <span>Tim &amp; Katalog</span>
+            <button type="button" class="baris-nav" data-tab="tim">
+              <span class="ikon-slot" data-ikon="tim" data-ikon-sz="17"></span>
+              <span class="teks-nav">Tim &amp; Katalog</span>
             </button>
           </div>
 
           <div class="kelompok-menu">
             <span class="judul-kelompok">Lanjutan</span>
-            <button type="button" data-tab="idml">
-              <svg class="ikon" viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="M9 10v4M12 10h2.5a2 2 0 0 1 0 4H12z"/></svg>
-              <span>File InDesign</span>
+            <button type="button" class="baris-nav" data-tab="idml">
+              <span class="ikon-slot" data-ikon="idml" data-ikon-sz="17"></span>
+              <span class="teks-nav">File InDesign</span>
             </button>
           </div>
-        </aside>
+        </div>
+      </div>
+    </div>
 
-        <!-- Ruang editor utama -->
+    <!-- Kaki sidebar: pita latihan, tick-bar progres ala Tessera, & utilitas -->
+    <div class="sidebar-kaki">
+      <div class="pita-latihan" id="pitaLatihan" hidden>
+        <div class="pita-latihan-atas">
+          <span class="ikon-slot" data-ikon="latihan" data-ikon-sz="15"></span>
+          <span>Ruang latihan</span>
+        </div>
+        <div class="pita-latihan-aksi">
+          <button type="button" class="btn-teks-kecil" id="ulangLatihan">Ulang contoh</button>
+          <button type="button" class="btn-teks-kecil kuat" id="keluarLatihan">Keluar</button>
+        </div>
+      </div>
+
+      <div class="meter-progres" id="meterProgres">
+        <div class="meter-baris">
+          <span>Tabel lengkap</span>
+          <span class="angka-tabular" id="specTerisi">0/62</span>
+        </div>
+        <div class="tick-bar" id="tickBarProgres" role="progressbar" aria-valuemin="0" aria-valuemax="62" aria-valuenow="0" aria-label="Kelengkapan tabel"></div>
+      </div>
+
+      <div class="kaki-util">
+        <button type="button" class="btn-util" id="tombolTema" title="Ganti tema tampilan" aria-label="Ganti tema tampilan">
+          <span class="ikon-slot" id="ikonTemaSlot" data-ikon="tema-sistem" data-ikon-sz="15"></span>
+          <span id="labelTema">Sistem</span>
+        </button>
+        <button type="button" class="btn-util" id="tombolPanduan" data-layar="panduan">Panduan</button>
+        <span class="versi-kecil angka-tabular" id="statBerandaVersi">v2026.12.4</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================= RUANG KERJA UTAMA ======================= -->
+  <main class="ruang-utama" id="ruangUtama">
+    <!-- ======================= BERANDA ======================= -->
+    <section class="layar" id="layar-beranda">
+      <div class="beranda">
+        <div class="beranda-kiri">
+          <h1>Podes <span id="berandaEdisi">2026</span></h1>
+          <p class="sub-wilayah" id="berandaWilayah">BPS Kabupaten Belitung</p>
+
+          <ul class="daftar-alur">
+            <li>
+              <button type="button" data-ke="data">
+                <span class="ikon-slot" data-ikon="data" data-ikon-sz="18"></span>
+                <span class="nama-alur">Data tabel</span>
+                <span class="meta-alur angka-tabular" id="statBerandaProgres">0/62</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-ke="desain">
+                <span class="ikon-slot" data-ikon="desain" data-ikon-sz="18"></span>
+                <span class="nama-alur">Desain &amp; teks</span>
+                <span class="meta-alur angka-tabular" id="statBerandaDesain">15 slot</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-ke="susun">
+                <span class="ikon-slot" data-ikon="susun" data-ikon-sz="18"></span>
+                <span class="nama-alur">Susun buku</span>
+                <span class="meta-alur" id="statBerandaSusun">PDF, IDML</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="aksi-beranda">
+            <button type="button" class="tombol utama" data-ke="data">Buka data</button>
+            <button type="button" class="tombol" id="cobaLatihan">Mode latihan</button>
+          </div>
+        </div>
+
+        <div class="beranda-kanan">
+          <div class="panggung-sampul">
+            <div class="bingkai-sampul-hero">
+              <img id="gambarSampulBeranda" src="/podes/api/desain/pratinjau/sampul_depan?lebar=560" alt="Sampul Depan Podes">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= DATA ======================= -->
+    <section class="layar" id="layar-data" hidden>
+      <div class="kepala-hal">
+        <div class="kepala-judul">
+          <h2 id="judulData">Data 2026</h2>
+        </div>
+        <div class="aksi-baris">
+          <button type="button" class="tombol" id="tombolEksporExcel">
+            <span class="ikon-slot" data-ikon="unduh" data-ikon-sz="16"></span>
+            <span>Unduh Excel</span>
+          </button>
+          <label class="tombol utama" for="fileData" tabindex="0" role="button">
+            <span class="ikon-slot" data-ikon="unggah" data-ikon-sz="16"></span>
+            <span>Unggah data</span>
+          </label>
+          <input type="file" id="fileData" accept=".xlsx,.xlsm,.dbf" multiple hidden>
+        </div>
+      </div>
+
+      <section class="permukaan editor" id="panelDataKanan">
+        <div id="viewTabel">
+          <div class="kepala-editor">
+            <div class="judul-editor">
+              <h3 class="judul-tabel-ringkas"><span class="no-tabel-inline angka-tabular" id="edBab">1.1</span><span id="edJudul">Pilih tabel di sidebar</span></h3>
+            </div>
+            <div class="aksi-editor-kanan">
+              <div class="segmen" id="segModeTabel" role="group" aria-label="Tampilan tabel">
+                <button type="button" data-mode="isian" class="aktif">Isi</button>
+                <button type="button" data-mode="hasil">Format BPS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-alat-data">
+            <div class="aksi-baris-data">
+              <label class="cek-sederhana"><input type="checkbox" id="cekAcuan"><span>Acuan tahun lalu</span></label>
+              <button type="button" class="btn-teks" id="btnEditTeksTabel">
+                <span class="ikon-slot" data-ikon="edit" data-ikon-sz="14"></span>
+                <span>Edit teks</span>
+              </button>
+            </div>
+            <div class="grup-ikon">
+              <span class="status-simpan" id="statusSimpan" role="status" aria-live="polite">Tersimpan</span>
+              <span class="pemisah-bar" aria-hidden="true"></span>
+              <button type="button" class="tombol-ikon" id="btnUndo" title="Urungkan (Ctrl+Z)" aria-label="Urungkan" disabled>
+                <span data-ikon="undo" data-ikon-sz="16"></span>
+              </button>
+              <button type="button" class="tombol-ikon" id="btnRedo" title="Ulangi (Ctrl+Y)" aria-label="Ulangi" disabled>
+                <span data-ikon="redo" data-ikon-sz="16"></span>
+              </button>
+              <span class="pemisah-bar" aria-hidden="true"></span>
+              <button type="button" class="tombol-ikon" id="btnTabelPrev" title="Tabel sebelumnya" aria-label="Tabel sebelumnya">
+                <span data-ikon="kiri" data-ikon-sz="16"></span>
+              </button>
+              <button type="button" class="tombol-ikon" id="btnTabelNext" title="Tabel berikutnya" aria-label="Tabel berikutnya">
+                <span data-ikon="kanan" data-ikon-sz="16"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wadah-grid" id="wadahGrid">
+            <div class="kosong-tengah">
+              <p>Belum ada tabel dipilih.</p>
+              <label class="tombol kecil" for="fileData" tabindex="0" role="button">Unggah Excel atau DBF</label>
+            </div>
+          </div>
+
+          <footer class="kaki-editor">
+            <span class="angka-tabular" id="infoTabelKaki">—</span>
+            <span class="catatan-kaki" id="catatanTabelKaki"></span>
+          </footer>
+        </div>
+
+        <div id="viewInfografis" hidden>
+          <div class="kepala-editor">
+            <div class="judul-editor">
+              <h3>Angka Infografis</h3>
+              <p class="subjudul-en" id="ketSumberInfografis">Bab 1–11 siap salin ke Canva</p>
+            </div>
+            <button type="button" class="tombol kecil" id="salinSemuaInfografis">
+              <span class="ikon-slot" data-ikon="salin" data-ikon-sz="15"></span>
+              <span>Salin semua</span>
+            </button>
+          </div>
+          <div class="grid-infografis" id="gridInfografis"></div>
+        </div>
+      </section>
+
+      <section class="permukaan panel-wawasan-tabel" id="panelWawasanTabel" hidden aria-label="Perubahan dan catatan tabel">
+        <div class="wawasan-kol" id="wawasanPerubahan"></div>
+        <div class="wawasan-kol" id="wawasanCatatan"></div>
+      </section>
+    </section>
+
+    <!-- ======================= DESAIN & TEKS ======================= -->
+    <section class="layar" id="layar-desain" hidden>
+      <div class="tata-desain">
         <div class="kolom-desain">
           <!-- Tab: Sampul & Pembatas -->
           <section class="permukaan tab-desain" data-tab="halaman">
             <div class="kepala-panel">
-              <div>
-                <h3>Sampul &amp; Pembatas Bab</h3>
-                <p class="ket-panel">Klik kartu untuk pratinjau, atau seret ke kartu lain untuk menukar posisi.</p>
-              </div>
-              <label class="tombol kecil utama" for="inputBanyakHalaman" tabindex="0">Unggah banyak / PDF</label>
+              <h3>Sampul &amp; Pembatas</h3>
+              <label class="tombol kecil utama" for="inputBanyakHalaman" tabindex="0" role="button">
+                <span class="ikon-slot" data-ikon="unggah" data-ikon-sz="15"></span>
+                <span>Unggah banyak</span>
+              </label>
               <input type="file" id="inputBanyakHalaman" accept=".png,.jpg,.jpeg,.pdf" multiple hidden>
             </div>
             <div class="grid-slot" id="gridSlot"></div>
@@ -300,20 +385,14 @@
           <!-- Tab: Hiasan Halaman -->
           <section class="permukaan tab-desain" data-tab="dekorasi" hidden>
             <div class="kepala-panel">
-              <div>
-                <h3>Hiasan Halaman</h3>
-                <p class="ket-panel">Warnanya otomatis mengikuti Warna Tema yang aktif.</p>
-              </div>
+              <h3>Hiasan Halaman</h3>
               <span class="label-status" id="chipTemaDekor">Resmi BPS 2026</span>
             </div>
             <div class="grid-tema-dekor" id="gridTemaDekor"></div>
 
             <hr class="pemisah">
             <div class="kepala-panel">
-              <div>
-                <h3>Ganti per bagian (opsional)</h3>
-                <p class="ket-panel">Unggah PNG transparan, JPG, atau PDF untuk salah satu posisi saja.</p>
-              </div>
+              <h4>Ganti per posisi</h4>
             </div>
             <div class="grid-dekor" id="gridDekor"></div>
           </section>
@@ -323,18 +402,19 @@
             <div class="kepala-panel">
               <div>
                 <h3>Kuesioner PDF</h3>
-                <p class="ket-panel" id="ketKuesioner">Seluruh halaman kuesioner otomatis disisipkan di akhir buku.</p>
+                <p class="ket-panel" id="ketKuesioner">—</p>
               </div>
               <div class="aksi-baris">
-                <label class="tombol kecil utama" for="inputKuesioner" tabindex="0">Unggah PDF</label>
+                <label class="tombol kecil utama" for="inputKuesioner" tabindex="0" role="button">Unggah PDF</label>
                 <input type="file" id="inputKuesioner" accept=".pdf" hidden>
-                <button type="button" class="tautan" id="hapusKuesioner" hidden>Reset bawaan</button>
+                <button type="button" class="btn-teks" id="hapusKuesioner" hidden>Reset</button>
               </div>
             </div>
 
             <div class="drop-kuesioner" id="dropKuesioner" tabindex="0" role="button" aria-label="Unggah PDF Kuesioner">
-              <b>Seret berkas PDF kuesioner ke sini</b>
-              <span>atau klik untuk memilih dari komputer</span>
+              <span class="ikon-slot" data-ikon="unggah" data-ikon-sz="18"></span>
+              <b>Seret berkas PDF ke sini</b>
+              <span>atau klik untuk memilih</span>
             </div>
 
             <div class="grid-kuesioner" id="gridKuesioner"></div>
@@ -345,63 +425,58 @@
             <div class="kepala-panel">
               <div>
                 <h3>Ringkasan Eksekutif</h3>
-                <p class="ket-panel" id="statusRingkasan">Tersusun otomatis dari data tabel Anda.</p>
+                <p class="ket-panel" id="statusRingkasan">Otomatis dari 62 tabel</p>
               </div>
-              <button type="button" class="tautan" id="btnResetRingkasan">Susun ulang otomatis</button>
+              <button type="button" class="btn-teks" id="btnResetRingkasan">Susun ulang</button>
             </div>
             <div class="bidang-form">
               <label>
-                <span class="label-field">Periode pencacahan (ID)</span>
+                <span class="label-field">Periode (ID)</span>
                 <input id="ringPeriodeId" type="text">
               </label>
               <label>
-                <span class="label-field">Enumeration period (EN)</span>
+                <span class="label-field">Period (EN)</span>
                 <input id="ringPeriodeEn" type="text">
               </label>
               <label class="penuh">
                 <span class="label-field">Bahasa Indonesia</span>
-                <textarea id="ringTeksId" class="auto-tinggi" rows="9"></textarea>
+                <textarea id="ringTeksId" class="auto-tinggi" rows="8"></textarea>
               </label>
               <label class="penuh">
                 <span class="label-field">English</span>
-                <textarea id="ringTeksEn" class="auto-tinggi" rows="9"></textarea>
+                <textarea id="ringTeksEn" class="auto-tinggi" rows="8"></textarea>
               </label>
             </div>
             <div class="kaki-panel">
-              <span class="petunjuk-halus">Pratinjau di kanan ikut berubah saat Anda mengetik</span>
-              <button type="button" class="tombol utama" id="btnSimpanRingkasan">Simpan Ringkasan</button>
+              <span></span>
+              <button type="button" class="tombol utama" id="btnSimpanRingkasan">Simpan ringkasan</button>
             </div>
           </section>
 
           <!-- Tab: Kata Pengantar -->
           <section class="permukaan tab-desain" data-tab="pengantar" hidden>
             <div class="kepala-panel">
-              <div>
-                <h3>Kata Pengantar</h3>
-                <p class="ket-panel">Isi teks, nama kepala BPS, serta foto atau tanda tangan opsional.</p>
-              </div>
-              <button type="button" class="tautan" id="btnResetPengantar">Reset bawaan</button>
+              <h3>Kata Pengantar</h3>
+              <button type="button" class="btn-teks" id="btnResetPengantar">Reset</button>
             </div>
             <div class="dua-aset">
               <div class="aset-kecil">
                 <div class="papan-aset" id="prevFotoKepala"><span>Kosong</span></div>
-                <div>
+                <div class="aset-info">
                   <b>Foto Kepala BPS</b>
-                  <small>PNG transparan</small>
                   <div class="aksi-baris">
-                    <label class="tautan">Unggah<input type="file" id="inputFotoKepala" accept=".png,.jpg,.jpeg" hidden></label>
-                    <button type="button" class="tautan" id="hapusFotoKepala" hidden>Hapus</button>
+                    <label class="btn-teks">Unggah<input type="file" id="inputFotoKepala" accept=".png,.jpg,.jpeg" hidden></label>
+                    <button type="button" class="btn-teks" id="hapusFotoKepala" hidden>Hapus</button>
                   </div>
                 </div>
               </div>
               <div class="aset-kecil">
                 <div class="papan-aset" id="prevTtd"><span>Kosong</span></div>
-                <div>
+                <div class="aset-info">
                   <b>Tanda Tangan</b>
-                  <small>PNG transparan</small>
                   <div class="aksi-baris">
-                    <label class="tautan">Unggah<input type="file" id="inputTtd" accept=".png,.jpg,.jpeg" hidden></label>
-                    <button type="button" class="tautan" id="hapusTtd" hidden>Hapus</button>
+                    <label class="btn-teks">Unggah<input type="file" id="inputTtd" accept=".png,.jpg,.jpeg" hidden></label>
+                    <button type="button" class="btn-teks" id="hapusTtd" hidden>Hapus</button>
                   </div>
                 </div>
               </div>
@@ -413,23 +488,23 @@
               <label><span class="label-field">Month (EN)</span><input id="pengBulanEn" type="text"></label>
               <label><span class="label-field">Jabatan (ID)</span><textarea id="pengJabId" rows="2"></textarea></label>
               <label class="penuh"><span class="label-field">Position (EN)</span><textarea id="pengJabEn" rows="2"></textarea></label>
-              <label class="penuh"><span class="label-field">Teks Kata Pengantar (ID)</span><textarea id="pengTeksId" class="auto-tinggi" rows="7"></textarea></label>
-              <label class="penuh"><span class="label-field">Preface Text (EN)</span><textarea id="pengTeksEn" class="auto-tinggi" rows="7"></textarea></label>
+              <label class="penuh"><span class="label-field">Teks (ID)</span><textarea id="pengTeksId" class="auto-tinggi" rows="7"></textarea></label>
+              <label class="penuh"><span class="label-field">Text (EN)</span><textarea id="pengTeksEn" class="auto-tinggi" rows="7"></textarea></label>
             </div>
             <div class="kaki-panel">
-              <span class="petunjuk-halus">Token: <code>{kabupaten}</code> · <code>{kabupaten_en}</code> · <code>{tahun}</code></span>
-              <button type="button" class="tombol utama" id="btnSimpanPengantar">Simpan Pengantar</button>
+              <span class="petunjuk-halus"><code>{kabupaten}</code> <code>{kabupaten_en}</code> <code>{tahun}</code></span>
+              <button type="button" class="tombol utama" id="btnSimpanPengantar">Simpan pengantar</button>
             </div>
           </section>
 
           <!-- Tab: Naskah & Tabel -->
           <section class="permukaan panel-naskah-utama tab-desain" data-tab="naskah" hidden>
-            <div class="subtab-garis" id="subtabNaskah">
-              <button type="button" data-ntab="penjelasan" class="aktif">Penjelasan</button>
-              <button type="button" data-ntab="pustaka">Daftar Pustaka</button>
-              <button type="button" data-ntab="judul">Judul Tabel</button>
-              <button type="button" data-ntab="label">Label Baku</button>
-              <button type="button" data-ntab="cari_ganti">Cari &amp; Ganti</button>
+            <div class="subtab-garis" id="subtabNaskah" role="tablist">
+              <button type="button" data-ntab="penjelasan" class="aktif" role="tab" aria-selected="true">Penjelasan</button>
+              <button type="button" data-ntab="pustaka" role="tab" aria-selected="false">Daftar Pustaka</button>
+              <button type="button" data-ntab="judul" role="tab" aria-selected="false">Judul Tabel</button>
+              <button type="button" data-ntab="label" role="tab" aria-selected="false">Label Baku</button>
+              <button type="button" data-ntab="cari_ganti" role="tab" aria-selected="false">Cari &amp; Ganti</button>
             </div>
 
             <!-- Sub: Penjelasan Teknis -->
@@ -440,10 +515,10 @@
                   <span class="badge-ubah" id="badgePtStatus" hidden>Diubah</span>
                 </div>
                 <div class="aksi-baris">
-                  <button type="button" class="tautan" id="btnResetPtBagian" hidden>Reset</button>
-                  <button type="button" class="tombol kecil btn-fokus-pt" id="btnFokusPt" aria-pressed="false" title="Besarkan editor dan fokus penuh pada naskah">
-                    <svg class="ikon" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg>
-                    <span>Perluas editor</span>
+                  <button type="button" class="btn-teks" id="btnResetPtBagian" hidden>Reset</button>
+                  <button type="button" class="tombol kecil btn-fokus-pt" id="btnFokusPt" aria-pressed="false" title="Perluas editor naskah">
+                    <span class="ikon-slot" data-ikon="fokus" data-ikon-sz="15"></span>
+                    <span>Perluas</span>
                   </button>
                 </div>
               </div>
@@ -456,15 +531,15 @@
                   </div>
                   <div class="daftar-pt-pasangan" id="daftarPtPasangan"></div>
                   <div class="tambah-pasangan-pt">
-                    <button type="button" class="btn-tambah-halus" id="btnTambahPtIdPair">+ Tambah butir</button>
-                    <button type="button" class="btn-tambah-halus" id="btnTambahPtEnPair">+ Add item</button>
+                    <button type="button" class="btn-tambah-halus" id="btnTambahPtIdPair">Tambah butir</button>
+                    <button type="button" class="btn-tambah-halus" id="btnTambahPtEnPair">Add item</button>
                   </div>
                 </div>
               </div>
 
               <div class="kaki-panel lengket">
-                <span class="petunjuk-halus">Token: <code>{tahun}</code> · <code>{kabupaten}</code> · <code>{kabupaten_en}</code></span>
-                <button type="button" class="tombol utama kecil" id="btnSimpanPt">Simpan</button>
+                <span class="petunjuk-halus"><code>{tahun}</code> <code>{kabupaten}</code> <code>{kabupaten_en}</code></span>
+                <button type="button" class="tombol utama kecil" id="btnSimpanPt">Simpan penjelasan</button>
               </div>
             </div>
 
@@ -472,27 +547,30 @@
             <div class="panel-naskah" data-ntab="pustaka" hidden>
               <div class="bar-alat-bersih">
                 <div class="aksi-baris">
-                  <span class="ket-panel" style="margin:0">Satu rujukan per baris</span>
+                  <span class="label-kecil">Satu rujukan per baris</span>
                   <span class="badge-ubah" id="badgeDpStatus" hidden>Diubah</span>
                 </div>
-                <button type="button" class="tautan" id="btnResetDp" hidden>Reset bawaan</button>
+                <button type="button" class="btn-teks" id="btnResetDp" hidden>Reset</button>
               </div>
               <div class="daftar-dp" id="daftarDp"></div>
-              <button type="button" class="btn-tambah-halus" id="btnTambahDp">+ Tambah rujukan</button>
+              <button type="button" class="btn-tambah-halus" id="btnTambahDp">Tambah rujukan</button>
               <div class="kaki-panel lengket">
-                <span class="petunjuk-halus">Token: <code>{tahun}</code></span>
-                <button type="button" class="tombol utama kecil" id="btnSimpanDp">Simpan</button>
+                <span class="petunjuk-halus"><code>{tahun}</code></span>
+                <button type="button" class="tombol utama kecil" id="btnSimpanDp">Simpan pustaka</button>
               </div>
             </div>
 
             <!-- Sub: Judul Bab & Tabel -->
             <div class="panel-naskah" data-ntab="judul" hidden>
               <details class="lipat-bab">
-                <summary><b>Judul Bab 1–11</b><span class="petunjuk-halus">Buka untuk ubah</span></summary>
+                <summary>
+                  <b>Judul Bab 1–11</b>
+                  <span class="ikon-slot panah-lipat" data-ikon="chevron" data-ikon-sz="14"></span>
+                </summary>
                 <div class="daftar-bab-edit" id="daftarBabEdit"></div>
               </details>
               <div class="bar-alat-bersih" style="margin-top:16px">
-                <b>Judul, catatan &amp; kolom tabel</b>
+                <h4>Tabel &amp; catatan</h4>
                 <input id="cariTabelNaskah" class="input-kecil-cari" type="search" placeholder="Cari tabel">
               </div>
               <div class="daftar-tabel-naskah" id="daftarTabelNaskah"></div>
@@ -501,13 +579,13 @@
             <!-- Sub: Label Baku -->
             <div class="panel-naskah" data-ntab="label" hidden>
               <div class="bar-alat-bersih">
-                <span class="ket-panel" style="margin:0">Kalimat tetap di Katalog, Lampiran 2, dan catatan kaki</span>
-                <button type="button" class="tautan" id="btnResetLabel" hidden>Reset semua</button>
+                <span class="label-kecil">Katalog, Lampiran 2 &amp; catatan kaki</span>
+                <button type="button" class="btn-teks" id="btnResetLabel" hidden>Reset semua</button>
               </div>
               <div class="bidang-form" id="formLabelBaku"></div>
               <div class="kaki-panel lengket">
-                <span class="petunjuk-halus">Kosongkan header/footer agar mengikuti judul otomatis</span>
-                <button type="button" class="tombol utama kecil" id="btnSimpanLabel">Simpan</button>
+                <span></span>
+                <button type="button" class="tombol utama kecil" id="btnSimpanLabel">Simpan label</button>
               </div>
             </div>
 
@@ -515,12 +593,12 @@
             <div class="panel-naskah" data-ntab="cari_ganti" hidden>
               <div class="bidang-form">
                 <label>
-                  <span class="label-field">Cari kata atau kalimat</span>
-                  <input id="cgCari" type="text" placeholder="Contoh: 15 April – 14 Mei">
+                  <span class="label-field">Cari teks</span>
+                  <input id="cgCari" type="text" placeholder="15 April – 14 Mei">
                 </label>
                 <label>
                   <span class="label-field">Ganti dengan</span>
-                  <input id="cgGanti" type="text" placeholder="Teks pengganti">
+                  <input id="cgGanti" type="text" placeholder="Teks baru">
                 </label>
                 <label>
                   <span class="label-field">Bagian</span>
@@ -532,12 +610,12 @@
                 </label>
               </div>
               <div class="aksi-baris" style="margin-top:12px">
-                <button type="button" class="tombol utama kecil" id="btnCgCari">Cari</button>
+                <button type="button" class="tombol utama kecil" id="btnCgCari">Cari teks</button>
                 <button type="button" class="tombol kecil" id="btnCgGanti" disabled>Ganti terpilih</button>
-                <button type="button" class="tautan" id="btnCgPilihSemua" hidden>Pilih semua</button>
-                <button type="button" class="tautan" id="btnCgUrung" hidden>Urungkan terakhir</button>
+                <button type="button" class="btn-teks" id="btnCgPilihSemua" hidden>Pilih semua</button>
+                <button type="button" class="btn-teks" id="btnCgUrung" hidden>Urungkan</button>
               </div>
-              <div class="ringkas-cg" id="ringkasCg" hidden></div>
+              <div class="ringkas-cg" id="ringkasCg" hidden role="status" aria-live="polite"></div>
               <div class="daftar-hasil-cg" id="daftarHasilCg"></div>
             </div>
           </section>
@@ -545,30 +623,24 @@
           <!-- Tab: Tim & Katalog -->
           <section class="permukaan tab-desain" data-tab="tim" hidden>
             <div class="kepala-panel">
-              <div>
-                <h3>Tim Penyusun</h3>
-                <p class="ket-panel">Pisahkan beberapa nama dengan titik koma (;).</p>
-              </div>
+              <h3>Tim Penyusun</h3>
               <div class="aksi-baris">
-                <button type="button" class="tombol kecil" id="btnTambahPeranTim">+ Peran</button>
-                <button type="button" class="tautan" id="btnResetTim">Reset</button>
+                <button type="button" class="tombol kecil" id="btnTambahPeranTim">Tambah peran</button>
+                <button type="button" class="btn-teks" id="btnResetTim">Reset</button>
               </div>
             </div>
             <div class="daftar-peran-tim" id="daftarPeranTim"></div>
             <div class="kaki-panel">
               <span class="petunjuk-halus">Halaman iii</span>
-              <button type="button" class="tombol utama kecil" id="btnSimpanTim">Simpan Tim</button>
+              <button type="button" class="tombol utama kecil" id="btnSimpanTim">Simpan tim</button>
             </div>
 
             <hr class="pemisah">
             <div class="kepala-panel">
-              <div>
-                <h3>Katalog Edisi <span id="katEdisiLabel">2026</span></h3>
-                <p class="ket-panel">Volume dan nomor publikasi otomatis maju tiap tahun.</p>
-              </div>
+              <h3>Katalog <span id="katEdisiLabel">2026</span></h3>
               <div class="aksi-baris">
-                <button type="button" class="tautan" id="btnSamakanPeranKat">Samakan peran</button>
-                <button type="button" class="tautan" id="btnResetKatalog">Reset</button>
+                <button type="button" class="btn-teks" id="btnSamakanPeranKat">Samakan peran</button>
+                <button type="button" class="btn-teks" id="btnResetKatalog">Reset</button>
               </div>
             </div>
             <div class="bidang-form">
@@ -576,7 +648,7 @@
               <label><span class="label-field">Nomor publikasi</span><input id="katNomor" type="text"></label>
               <label><span class="label-field">Kode katalog</span><input id="katKode" type="text"></label>
               <label><span class="label-field">ISSN</span><input id="katIssn" type="text"></label>
-              <label><span class="label-field">ISBN (opsional)</span><input id="katIsbn" type="text"></label>
+              <label><span class="label-field">ISBN</span><input id="katIsbn" type="text"></label>
               <label><span class="label-field">Ukuran buku</span><input id="katUkuran" type="text"></label>
               <label><span class="label-field">Tanggal terbit (ID)</span><input id="katTglId" type="text" placeholder="Opsional"></label>
               <label><span class="label-field">Release date (EN)</span><input id="katTglEn" type="text" placeholder="Opsional"></label>
@@ -587,29 +659,26 @@
               <label><span class="label-field">Editor (EN)</span><input id="katPenyuntingEn" type="text"></label>
               <label><span class="label-field">Pembuat kover (ID)</span><input id="katKoverId" type="text"></label>
               <label><span class="label-field">Cover designer (EN)</span><input id="katKoverEn" type="text"></label>
-              <label><span class="label-field">Diterbitkan oleh (ID)</span><input id="katPenerbitId" type="text" placeholder="Otomatis BPS Kabupaten"></label>
-              <label><span class="label-field">Published by (EN)</span><input id="katPenerbitEn" type="text" placeholder="Otomatis BPS Regency"></label>
+              <label><span class="label-field">Diterbitkan oleh (ID)</span><input id="katPenerbitId" type="text" placeholder="Otomatis"></label>
+              <label><span class="label-field">Published by (EN)</span><input id="katPenerbitEn" type="text" placeholder="Otomatis"></label>
             </div>
             <div class="kaki-panel">
               <span class="petunjuk-halus">Halaman ii</span>
-              <button type="button" class="tombol utama kecil" id="btnSimpanKatalog">Simpan Katalog</button>
+              <button type="button" class="tombol utama kecil" id="btnSimpanKatalog">Simpan katalog</button>
             </div>
           </section>
 
           <!-- Tab: Warna Tema -->
           <section class="permukaan tab-desain" data-tab="warna" hidden>
             <div class="kepala-panel">
-              <div>
-                <h3>Warna Tema</h3>
-                <p class="ket-panel">Diterapkan pada PDF B5, hiasan halaman, dan paket InDesign.</p>
-              </div>
-              <button type="button" class="tautan" id="btnResetWarna">Reset bawaan</button>
+              <h3>Warna Tema</h3>
+              <button type="button" class="btn-teks" id="btnResetWarna">Reset</button>
             </div>
             <div class="grid-preset" id="gridPresetWarna"></div>
 
             <div class="pratinjau-tabel-warna" id="pratinjauTabelWarna">
               <div class="kepala-pratinjau-warna">
-                <span class="label-kecil">Contoh tabel BPS</span>
+                <span class="label-kecil">Pratinjau tabel BPS</span>
                 <span class="label-kecil" id="labelTemaDiWarna">Resmi BPS 2026</span>
               </div>
               <div class="kertas-pratinjau-tabel" id="kertasPratinjauTabel">
@@ -676,30 +745,28 @@
             <div class="daftar-peran-warna" id="daftarPeranWarna"></div>
             <div class="kaki-panel">
               <span></span>
-              <button type="button" class="tombol utama" id="btnSimpanWarna">Terapkan Warna</button>
+              <button type="button" class="tombol utama" id="btnSimpanWarna">Terapkan warna</button>
             </div>
           </section>
 
           <!-- Tab: File InDesign -->
           <section class="permukaan tab-desain" data-tab="idml" hidden>
             <div class="kepala-panel">
-              <div>
-                <h3>Template Adobe InDesign</h3>
-                <p class="ket-panel" id="ketTemplateIdml">Template acuan tata letak untuk ekspor ke Adobe InDesign.</p>
-              </div>
+              <h3>Template InDesign</h3>
             </div>
             <div class="kotak-info-idml">
               <div>
-                <span class="label-kecil">Template aktif</span>
+                <span class="label-kecil">Berkas aktif</span>
                 <b id="namaTemplateIdml">Publikasi Podes 2026 - Kabko.idml</b>
                 <small id="statusTemplateIdml">Template bawaan</small>
               </div>
               <div class="aksi-baris">
-                <label class="tombol utama kecil" for="inputIdmlKustom" tabindex="0">Unggah .idml</label>
+                <label class="tombol utama kecil" for="inputIdmlKustom" tabindex="0" role="button">Unggah .idml</label>
                 <input type="file" id="inputIdmlKustom" accept=".idml" hidden>
-                <button type="button" class="tautan" id="hapusIdmlKustom" hidden>Pakai bawaan</button>
+                <button type="button" class="btn-teks" id="hapusIdmlKustom" hidden>Pakai bawaan</button>
               </div>
             </div>
+            <p class="ket-panel" id="ketTemplateIdml" style="margin-top:12px"></p>
           </section>
         </div>
 
@@ -707,17 +774,21 @@
         <aside class="kolom-pratinjau-desain">
           <div class="kartu-pratinjau-mini">
             <div class="kepala-pratinjau-mini">
-              <span class="label-pratinjau" id="labelPratinjauDesain">Pratinjau sampul depan</span>
+              <span class="label-pratinjau" id="labelPratinjauDesain">Sampul depan</span>
               <span class="titik-muat-prev" id="statusMuatPrev" hidden>Memuat…</span>
             </div>
             <div class="pil-pratinjau-mini" id="pilPratinjauMini" hidden></div>
-            <div class="bingkai-b5" id="bingkaiPratinjauMini" title="Klik untuk memperbesar">
+            <div class="bingkai-b5" id="bingkaiPratinjauMini" title="Perbesar pratinjau">
               <img id="imgPratinjauDesain" src="/podes/api/desain/pratinjau/sampul_depan?lebar=480" alt="Pratinjau halaman">
             </div>
             <div class="kontrol-pratinjau-mini" id="kontrolPratinjauMini" hidden>
-              <button type="button" class="btn-mini" id="prevHalPrev" title="Sebelumnya">&#8249;</button>
-              <span class="angka-meta" id="infoPratinjauHal">1 / 1</span>
-              <button type="button" class="btn-mini" id="prevHalNext" title="Berikutnya">&#8250;</button>
+              <button type="button" class="tombol-ikon mini" id="prevHalPrev" title="Sebelumnya" aria-label="Halaman sebelumnya">
+                <span data-ikon="kiri" data-ikon-sz="15"></span>
+              </button>
+              <span class="angka-tabular" id="infoPratinjauHal">1 / 1</span>
+              <button type="button" class="tombol-ikon mini" id="prevHalNext" title="Berikutnya" aria-label="Halaman berikutnya">
+                <span data-ikon="kanan" data-ikon-sz="15"></span>
+              </button>
               <button type="button" class="btn-mini" id="btnZoomPratinjauMini">Perbesar</button>
             </div>
             <div class="pratinjau-palet" id="pratinjauPaletMini" hidden></div>
@@ -726,62 +797,81 @@
       </div>
     </section>
 
-    <!-- ======================= 3. SUSUN BUKU ======================= -->
+    <!-- ======================= SUSUN BUKU ======================= -->
     <section class="layar" id="layar-susun" hidden>
       <div class="kepala-hal">
         <div class="kepala-judul">
           <h2 id="judulSusun">Susun Buku 2026</h2>
-          <p class="meta-baris">Hasil disimpan otomatis ke folder dokumen lokal Anda.</p>
         </div>
-        <button type="button" class="tombol" id="btnBukaFolder">Buka folder hasil</button>
+        <button type="button" class="tombol" id="btnBukaFolder">
+          <span class="ikon-slot" data-ikon="folder" data-ikon-sz="16"></span>
+          <span>Buka folder</span>
+        </button>
       </div>
 
       <div class="tata-susun">
-        <div class="kolom-susun-kiri">
-          <section class="permukaan">
-            <h3>Daftar periksa</h3>
+        <section class="permukaan panel-susun-kiri">
+          <div class="bagian-susun">
+            <h3>Kesiapan</h3>
             <ul class="daftar-periksa" id="daftarPeriksa"></ul>
-          </section>
+          </div>
 
-          <section class="permukaan">
-            <h3>Buat publikasi</h3>
-            <label class="cek-sederhana" style="margin-top:10px"><input type="checkbox" id="cekTandaiKosong"> Tandai sel kosong di PDF</label>
+          <div class="bagian-susun bagian-terbitkan">
+            <h3>Terbitkan</h3>
+            <label class="cek-sederhana" style="margin-top:8px"><input type="checkbox" id="cekTandaiKosong"><span>Tandai sel kosong di PDF</span></label>
             <div class="tombol-susun-grup">
               <button type="button" class="tombol utama" id="btnSusunKeduanya">Susun PDF + IDML</button>
               <div class="baris-dua-tombol">
                 <button type="button" class="tombol kecil" id="btnSusunPdf">PDF saja</button>
                 <button type="button" class="tombol kecil" id="btnSusunIdml">IDML saja</button>
               </div>
-              <button type="button" class="tombol kecil" id="btnEksporInDesign" hidden>Ekspor lewat Adobe InDesign</button>
+              <button type="button" class="tombol kecil" id="btnEksporInDesign" hidden>Ekspor InDesign</button>
             </div>
-            <div class="status-susun" id="statusSusun" hidden></div>
-            <div class="peringatan-susun" id="peringatanSusun" hidden></div>
-
-            <div class="kartu-unduh" id="kotakUnduh" hidden>
-              <span class="label-kecil">Siap diunduh</span>
-              <div class="daftar-unduh" id="daftarUnduh"></div>
-            </div>
-          </section>
-        </div>
-
-        <section class="permukaan panel-buku">
-          <div class="kepala-buku">
-            <div>
-              <h3 id="judulBukuPratinjau">Belum ada PDF disusun</h3>
-              <span class="label-kecil" id="infoBukuHal">Pratinjau buku B5</span>
-            </div>
-            <div class="kontrol-buku" id="kontrolBuku" hidden>
-              <select id="lompatBab" aria-label="Lompat ke bagian"></select>
-              <button type="button" class="tombol-ikon" id="halPrev" title="Sebelumnya">&#8249;</button>
-              <span class="angka-meta" id="nomorSpread">1 / 1</span>
-              <button type="button" class="tombol-ikon" id="halNext" title="Berikutnya">&#8250;</button>
-              <button type="button" class="tombol kecil" id="btnPerbesar">Perbesar</button>
-            </div>
-          </div>
-          <div class="panggung-spread" id="panggungSpread">
-            <div class="kosong-tengah">Klik <b>Susun PDF + IDML</b> atau <b>PDF saja</b> untuk melihat halaman berhadapan.</div>
+            <div class="status-susun" id="statusSusun" hidden role="status" aria-live="polite"></div>
+            <div class="peringatan-susun" id="peringatanSusun" hidden role="alert"></div>
           </div>
         </section>
+
+        <div class="kolom-susun-kanan">
+          <section class="permukaan panel-buku">
+            <div class="kepala-buku">
+              <div class="judul-buku-wrap">
+                <h3 id="judulBukuPratinjau">Belum ada PDF disusun</h3>
+                <span class="label-kecil" id="infoBukuHal">Pratinjau buku B5</span>
+              </div>
+              <div class="kontrol-buku" id="kontrolBuku" hidden>
+                <select id="lompatBab" aria-label="Lompat ke bagian"></select>
+                <button type="button" class="tombol-ikon" id="halPrev" title="Halaman sebelumnya (←)" aria-label="Halaman sebelumnya">
+                  <span data-ikon="kiri" data-ikon-sz="16"></span>
+                </button>
+                <span class="angka-tabular" id="nomorSpread">1 / 1</span>
+                <button type="button" class="tombol-ikon" id="halNext" title="Halaman berikutnya (→)" aria-label="Halaman berikutnya">
+                  <span data-ikon="kanan" data-ikon-sz="16"></span>
+                </button>
+                <button type="button" class="tombol kecil" id="btnPerbesar">
+                  <span class="ikon-slot" data-ikon="perbesar" data-ikon-sz="15"></span>
+                  <span>Perbesar</span>
+                </button>
+              </div>
+            </div>
+            <div class="wadah-panggung">
+              <button type="button" class="btn-panggung-nav kiri" id="panggungPrev" title="Halaman sebelumnya (←)" aria-label="Halaman sebelumnya" hidden>
+                <span data-ikon="kiri" data-ikon-sz="18"></span>
+              </button>
+              <div class="panggung-spread" id="panggungSpread">
+                <div class="kosong-tengah">Susun PDF terlebih dahulu untuk melihat pratinjau halaman berhadapan.</div>
+              </div>
+              <button type="button" class="btn-panggung-nav kanan" id="panggungNext" title="Halaman berikutnya (→)" aria-label="Halaman berikutnya" hidden>
+                <span data-ikon="kanan" data-ikon-sz="18"></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="permukaan panel-unduh-bawah" id="kotakUnduh" hidden>
+            <span class="label-kecil">Berkas siap diunduh</span>
+            <div class="daftar-unduh" id="daftarUnduh"></div>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -789,76 +879,134 @@
     <section class="layar" id="layar-panduan" hidden>
       <div class="kepala-hal">
         <div class="kepala-judul">
-          <h2>Panduan singkat</h2>
-          <p class="meta-baris">Tiga langkah menyusun Statistik Potensi Desa hingga siap terbit.</p>
+          <h2>Panduan</h2>
         </div>
       </div>
       <div class="permukaan isi-panduan">
-        <h3>1. Siapkan data</h3>
-        <p>Di menu <b>Data</b>, unggah data mikro mentah (Excel <code>part-1</code> &amp; <code>part-2</code> atau pasangan <code>.dbf</code>) maupun Excel olahan SPSS. Angka dapat disunting langsung seperti Excel, lengkap dengan tempel blok (Ctrl+V) dan urungkan (Ctrl+Z).</p>
-
-        <h3>2. Atur desain &amp; edit teks</h3>
-        <p>Di menu <b>Desain &amp; Teks</b>, ganti sampul, hiasan halaman, warna tema, kuesioner, kata pengantar, tim, katalog, hingga setiap kalimat pada <b>Penjelasan Teknis</b>, <b>Daftar Pustaka</b>, dan <b>Judul/Catatan Tabel</b>. Gunakan <b>Cari &amp; Ganti</b> untuk mengubah istilah di seluruh buku sekaligus. Pratinjau halaman asli muncul otomatis di sisi kanan.</p>
-
-        <h3>3. Susun buku</h3>
-        <p>Di menu <b>Susun Buku</b>, cek daftar periksa lalu klik <b>Susun PDF + IDML</b>. PDF B5 siap rilis langsung jadi tanpa Adobe InDesign, dan paket <code>.idml</code> tetap tersedia untuk penyuntingan lanjutan.</p>
+        <div class="langkah-panduan">
+          <span class="ikon-slot" data-ikon="data" data-ikon-sz="18"></span>
+          <div>
+            <h3>Siapkan data</h3>
+            <p>Unggah Excel mentah (<code>part-1</code> &amp; <code>part-2</code>), pasangan <code>.dbf</code>, atau olahan SPSS. Edit sel langsung dengan tempel blok (<code>Ctrl+V</code>) dan urungkan (<code>Ctrl+Z</code>).</p>
+          </div>
+        </div>
+        <div class="langkah-panduan">
+          <span class="ikon-slot" data-ikon="desain" data-ikon-sz="18"></span>
+          <div>
+            <h3>Atur desain &amp; naskah</h3>
+            <p>Ganti sampul, hiasan, warna, kuesioner, kata pengantar, tim, katalog, hingga Penjelasan Teknis dan Daftar Pustaka dengan pratinjau B5 langsung.</p>
+          </div>
+        </div>
+        <div class="langkah-panduan">
+          <span class="ikon-slot" data-ikon="susun" data-ikon-sz="18"></span>
+          <div>
+            <h3>Susun buku</h3>
+            <p>Tinjau daftar kesiapan lalu jalankan <b>Susun PDF + IDML</b> untuk menghasilkan buku B5 siap cetak beserta paket <code>.idml</code>.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- Navigasi tahap cepat di kanan bawah (mudah dijangkau + Ctrl+← / Ctrl+→) -->
+  <nav class="nav-tahap-cepat" id="navTahapCepat" aria-label="Pindah tahap" hidden>
+    <button type="button" class="btn-tahap-cepat" id="btnTahapPrev" title="Tahap sebelumnya (Ctrl+←)">
+      <span class="ikon-slot" data-ikon="kiri" data-ikon-sz="14"></span>
+      <span id="labelTahapPrev">Beranda</span>
+    </button>
+    <span class="pemisah-tahap" id="pemisahTahapCepat" aria-hidden="true"></span>
+    <button type="button" class="btn-tahap-cepat lanjut" id="btnTahapNext" title="Tahap berikutnya (Ctrl+→)">
+      <span id="labelTahapNext">Desain</span>
+      <span class="ikon-slot" data-ikon="kanan" data-ikon-sz="14"></span>
+    </button>
+  </nav>
 </div>
 
-<!-- Modal Cari Cepat (Ctrl+K) -->
-<div class="modal-latar" id="modalCari" hidden>
+<!-- Modal Cari Cepat (Ctrl+K — 0ms tanpa animasi) -->
+<div class="modal-latar instan" id="modalCari" hidden role="dialog" aria-modal="true" aria-label="Cari cepat tabel">
   <div class="modal-kotak">
-    <input id="inputCariGlobal" type="search" placeholder="Cari nomor atau nama tabel" autocomplete="off">
-    <div class="hasil-cari-global" id="hasilCariGlobal"></div>
+    <label class="input-cari modal-cari-bar">
+      <span class="ikon-slot" data-ikon="cari" data-ikon-sz="16"></span>
+      <input id="inputCariGlobal" type="search" placeholder="Cari nomor atau judul tabel" autocomplete="off">
+      <kbd class="keycap">Esc</kbd>
+    </label>
+    <div class="hasil-cari-global" id="hasilCariGlobal" role="listbox"></div>
   </div>
 </div>
 
 <!-- Modal Ganti Edisi -->
-<div class="modal-latar" id="modalEdisi" hidden>
+<div class="modal-latar" id="modalEdisi" hidden role="dialog" aria-modal="true" aria-label="Pilih tahun edisi">
   <div class="modal-kotak kecil-modal">
-    <h3>Pilih tahun edisi</h3>
+    <div class="kepala-modal">
+      <h3>Tahun edisi</h3>
+      <button type="button" class="tombol-ikon" id="tutupModalEdisi" aria-label="Tutup">
+        <span data-ikon="tutup" data-ikon-sz="16"></span>
+      </button>
+    </div>
     <div class="daftar-edisi" id="daftarEdisiModal"></div>
     <div class="baris-tambah-edisi">
-      <input id="inputTahunBaru" type="number" min="2020" max="2099" placeholder="Tahun baru (mis. 2027)">
-      <button type="button" class="tombol utama kecil" id="btnTambahEdisi">Pakai</button>
+      <input id="inputTahunBaru" type="number" min="2020" max="2099" placeholder="Tahun baru (2027)">
+      <button type="button" class="tombol utama kecil" id="btnTambahEdisi">Pakai tahun</button>
     </div>
-    <div class="kaki-panel"><button type="button" class="tautan" id="tutupModalEdisi">Tutup</button></div>
   </div>
 </div>
 
 <!-- Modal Perbesar Halaman PDF -->
-<div class="modal-latar" id="modalZoom" hidden>
+<div class="modal-latar" id="modalZoom" hidden role="dialog" aria-modal="true" aria-label="Pratinjau halaman diperbesar">
   <div class="modal-zoom">
     <div class="toolbar-zoom">
-      <span class="angka-meta" id="labelZoom">Halaman 1</span>
+      <span class="angka-tabular" id="labelZoom">Halaman 1</span>
       <div class="aksi-baris">
         <div class="grup-zoom" role="group" aria-label="Ukuran pratinjau">
-          <button type="button" class="btn-zoom" id="zoomKurang" title="Perkecil (-)" aria-label="Perkecil">&minus;</button>
-          <button type="button" class="btn-zoom-persen" id="zoomReset" title="Pas layar (0)">100%</button>
-          <button type="button" class="btn-zoom" id="zoomTambah" title="Perbesar (+)" aria-label="Perbesar">+</button>
+          <button type="button" class="btn-zoom" id="zoomKurang" title="Perkecil (-)" aria-label="Perkecil">
+            <span data-ikon="kurang" data-ikon-sz="14"></span>
+          </button>
+          <button type="button" class="btn-zoom-persen angka-tabular" id="zoomReset" title="Pas layar (0)">100%</button>
+          <button type="button" class="btn-zoom" id="zoomTambah" title="Perbesar (+)" aria-label="Perbesar">
+            <span data-ikon="tambah" data-ikon-sz="14"></span>
+          </button>
         </div>
-        <button type="button" class="tombol kecil" id="zoomPrev">&#8249; Sebelumnya</button>
-        <button type="button" class="tombol kecil" id="zoomNext">Berikutnya &#8250;</button>
+        <button type="button" class="tombol kecil" id="zoomPrev">
+          <span class="ikon-slot" data-ikon="kiri" data-ikon-sz="15"></span>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" class="tombol kecil" id="zoomNext">
+          <span>Berikutnya</span>
+          <span class="ikon-slot" data-ikon="kanan" data-ikon-sz="15"></span>
+        </button>
         <button type="button" class="tombol utama kecil" id="tutupZoom">Tutup</button>
       </div>
     </div>
-    <div class="isi-zoom"><img id="imgZoom" alt="Halaman diperbesar"></div>
+    <div class="wadah-isi-zoom">
+      <button type="button" class="btn-panggung-nav kiri" id="zoomStagePrev" title="Halaman sebelumnya (←)" aria-label="Halaman sebelumnya" hidden>
+        <span data-ikon="kiri" data-ikon-sz="18"></span>
+      </button>
+      <div class="isi-zoom" id="isiZoom">
+        <div class="wadah-zoom-hal" id="wadahZoomHal">
+          <img id="imgZoom" alt="Halaman diperbesar">
+          <img id="imgZoom2" alt="Halaman kanan diperbesar" hidden>
+        </div>
+      </div>
+      <button type="button" class="btn-panggung-nav kanan" id="zoomStageNext" title="Halaman berikutnya (→)" aria-label="Halaman berikutnya" hidden>
+        <span data-ikon="kanan" data-ikon-sz="18"></span>
+      </button>
+    </div>
   </div>
 </div>
 
 <!-- Modal Edit Judul, Catatan & Header Kolom Tabel -->
-<div class="modal-latar" id="modalEditTabel" hidden>
+<div class="modal-latar" id="modalEditTabel" hidden role="dialog" aria-modal="true" aria-label="Edit teks tabel">
   <div class="modal-kotak lebar-modal">
-    <div class="kepala-panel" style="margin-bottom:12px">
+    <div class="kepala-modal" style="margin-bottom:12px">
       <div>
         <span class="label-kecil" id="editTabelKode">Tabel</span>
-        <h3 id="editTabelHeading">Edit judul &amp; catatan</h3>
+        <h3 id="editTabelHeading">Edit teks tabel</h3>
       </div>
       <div class="aksi-baris">
-        <button type="button" class="tautan" id="btnResetEditTabel" hidden>Reset bawaan</button>
-        <button type="button" class="tombol-ikon" id="tutupEditTabel" aria-label="Tutup">&times;</button>
+        <button type="button" class="btn-teks" id="btnResetEditTabel" hidden>Reset</button>
+        <button type="button" class="tombol-ikon" id="tutupEditTabel" aria-label="Tutup">
+          <span data-ikon="tutup" data-ikon-sz="16"></span>
+        </button>
       </div>
     </div>
     <div class="isi-modal-scroll">
@@ -868,18 +1016,19 @@
         <label class="penuh"><span class="label-field">Catatan kaki (ID)</span><textarea id="etCatId" rows="2"></textarea></label>
         <label class="penuh"><span class="label-field">Footnote (EN)</span><textarea id="etCatEn" rows="2"></textarea></label>
       </div>
-      <h4 class="subjudul-modal">Label header &amp; grup kolom</h4>
+      <h4 class="subjudul-modal">Header &amp; grup kolom</h4>
       <div class="daftar-kolom-edit" id="daftarKolomEdit"></div>
     </div>
     <div class="kaki-panel">
       <button type="button" class="tombol kecil" id="batalEditTabel">Batal</button>
-      <button type="button" class="tombol utama kecil" id="simpanEditTabel">Simpan</button>
+      <button type="button" class="tombol utama kecil" id="simpanEditTabel">Simpan teks</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
+<script src="/podes/static/js/ikon.js?v=__V__"></script>
 <script src="/podes/static/js/podes.js?v=__V__"></script>
 <script src="/podes/static/js/naskah.js?v=__V__"></script>
 </body>

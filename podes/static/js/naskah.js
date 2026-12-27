@@ -161,6 +161,7 @@
     const isSub = item.level === "sub";
     const card = document.createElement("div");
     card.className = "kartu-butir-pt" + (lang === "en" ? " lang-en" : " lang-id") + (isSub ? " sub-poin" : "") + (extraClass ? " " + extraClass : "");
+    const ik = (n) => (window.PodesIkon ? window.PodesIkon(n, 13) : "");
     card.innerHTML = `
       <span class="no-butir-gutter">${lblNo}</span>
       <div class="isi-butir-wrap">
@@ -170,10 +171,10 @@
             <option value="item" ${!isSub ? "selected" : ""}>Poin utama</option>
             <option value="sub" ${isSub ? "selected" : ""}>Sub-poin</option>
           </select>
-          <button type="button" class="btn-mini" data-aksi="naik" title="Naik" ${idx === 0 ? "disabled" : ""}>&#8593;</button>
-          <button type="button" class="btn-mini" data-aksi="turun" title="Turun" ${idx === arr.length - 1 ? "disabled" : ""}>&#8595;</button>
-          <button type="button" class="btn-mini" data-aksi="sisip" title="Sisip di bawah">+</button>
-          <button type="button" class="btn-mini bahaya" data-aksi="hapus" title="Hapus">&times;</button>
+          <button type="button" class="btn-mini" data-aksi="naik" title="Naik" aria-label="Geser naik" ${idx === 0 ? "disabled" : ""}>${ik("naik")}</button>
+          <button type="button" class="btn-mini" data-aksi="turun" title="Turun" aria-label="Geser turun" ${idx === arr.length - 1 ? "disabled" : ""}>${ik("turun")}</button>
+          <button type="button" class="btn-mini" data-aksi="sisip" title="Sisip di bawah" aria-label="Sisip di bawah">${ik("tambah")}</button>
+          <button type="button" class="btn-mini bahaya" data-aksi="hapus" title="Hapus" aria-label="Hapus butir">${ik("tutup")}</button>
         </div>
       </div>
     `;
@@ -218,15 +219,18 @@
 
   function aturModeFokusPt(aktif) {
     ns.fokusPt = !!aktif;
+    const bingkai = $("#bingkaiApp");
+    if (bingkai) bingkai.classList.toggle("fokus-naskah", ns.fokusPt);
     const layar = $("#layar-desain");
     if (layar) layar.classList.toggle("fokus-naskah", ns.fokusPt);
     const btn = $("#btnFokusPt");
     if (btn) {
+      const ik = (n) => (window.PodesIkon ? window.PodesIkon(n, 15) : "");
       btn.setAttribute("aria-pressed", ns.fokusPt ? "true" : "false");
       btn.innerHTML = ns.fokusPt
-        ? '<svg class="ikon" viewBox="0 0 24 24"><path d="M9 4v5H4M15 20v-5h5M4 9l5-5M20 15l-5 5"/></svg><span>Tutup fokus</span>'
-        : '<svg class="ikon" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg><span>Perluas editor</span>';
-      btn.title = ns.fokusPt ? "Kembali ke tampilan normal (Esc)" : "Besarkan editor dan fokus penuh pada naskah";
+        ? `<span class="ikon-slot">${ik("tutup-fokus")}</span><span>Tutup fokus</span>`
+        : `<span class="ikon-slot">${ik("fokus")}</span><span>Perluas</span>`;
+      btn.title = ns.fokusPt ? "Kembali ke tampilan normal (Esc)" : "Perluas editor naskah";
     }
     const sesuaikan = () => $$("#daftarPtPasangan textarea").forEach(app().autoTinggi);
     requestAnimationFrame(() => {
@@ -295,13 +299,14 @@
     ns.dpEntri.forEach((teks, idx) => {
       const card = document.createElement("div");
       card.className = "kartu-dp";
+      const ik = (n) => (window.PodesIkon ? window.PodesIkon(n, 13) : "");
       card.innerHTML = `
         <span class="no-butir-gutter">${idx + 1}.</span>
         <div class="isi-butir-wrap">
           <textarea class="auto-tinggi" rows="1" placeholder="Tulis entri daftar pustaka…">${esc(teks)}</textarea>
           <div class="aksi-butir-melayang">
-            <button type="button" class="btn-mini" data-aksi="naik" ${idx === 0 ? "disabled" : ""}>&#8593;</button>
-            <button type="button" class="btn-mini" data-aksi="turun" ${idx === ns.dpEntri.length - 1 ? "disabled" : ""}>&#8595;</button>
+            <button type="button" class="btn-mini" data-aksi="naik" aria-label="Geser naik" ${idx === 0 ? "disabled" : ""}>${ik("naik")}</button>
+            <button type="button" class="btn-mini" data-aksi="turun" aria-label="Geser turun" ${idx === ns.dpEntri.length - 1 ? "disabled" : ""}>${ik("turun")}</button>
             <button type="button" class="btn-mini bahaya" data-aksi="hapus">Hapus</button>
           </div>
         </div>
@@ -354,7 +359,7 @@
       const row = document.createElement("div");
       row.className = "baris-bab-edit";
       row.innerHTML = `
-        <span class="mono" style="font-weight:700">Bab ${b.nomor}${b.disunting ? " *" : ""}</span>
+        <span class="angka-tabular" style="font-weight:600">Bab ${b.nomor}${b.disunting ? " *" : ""}</span>
         <input type="text" data-f="id" value="${esc(b.judul_id)}" placeholder="Judul Bab (ID)">
         <input type="text" data-f="en" value="${esc(b.judul_en)}" placeholder="Chapter Title (EN)">
         <div class="aksi-butir">
@@ -438,8 +443,8 @@
       const data = await api(`/podes/api/naskah/tabel/${encodeURIComponent(tabelId)}`);
       ns.tabelEditId = tabelId;
       ns.tabelEditData = data;
-      $("#editTabelKode").textContent = tabelId === "lampiran_1" ? "LAMPIRAN 1" : `TABEL ${tabelId}`;
-      $("#editTabelHeading").textContent = `Edit Teks ${tabelId === "lampiran_1" ? "Lampiran 1" : "Tabel " + tabelId}`;
+      $("#editTabelKode").textContent = tabelId === "lampiran_1" ? "Lampiran 1" : `Tabel ${tabelId}`;
+      $("#editTabelHeading").textContent = `Edit teks ${tabelId === "lampiran_1" ? "Lampiran 1" : "Tabel " + tabelId}`;
       $("#etJudulId").value = data.judul_id || "";
       $("#etJudulEn").value = data.judul_en || "";
       $("#etCatId").value = data.catatan_id || "";
@@ -461,7 +466,8 @@
         `;
         boxKol.appendChild(row);
       });
-      $("#modalEditTabel").hidden = false;
+      if (app().bukaModal) app().bukaModal("#modalEditTabel", $("#etJudulId"));
+      else $("#modalEditTabel").hidden = false;
     } catch (e) {
       toast(e.message, true);
     }
@@ -491,7 +497,8 @@
           kolom,
         }),
       });
-      $("#modalEditTabel").hidden = true;
+      if (app().tutupModal) app().tutupModal("#modalEditTabel");
+      else $("#modalEditTabel").hidden = true;
       toast(`Teks ${ns.tabelEditId === "lampiran_1" ? "Lampiran 1" : "Tabel " + ns.tabelEditId} disimpan.`);
       await muatKatalogUlang();
       if (app().state.layar === "desain") await muatNaskah();
@@ -519,7 +526,7 @@
           : `<input type="text" data-lk="${esc(m.kunci)}" value="${esc(val)}">`;
         return `
           <label class="penuh">
-            <span class="mono">${esc(m.judul)}${ubah ? " *" : ""}</span>
+            <span class="label-field">${esc(m.judul)}${ubah ? " *" : ""}</span>
             ${kontrol}
             <small style="color:var(--redup);font-size:12px">${esc(m.ket)}</small>
           </label>
@@ -624,7 +631,11 @@
     $$("#subtabNaskah button").forEach((b) => {
       b.onclick = () => {
         ns.ntab = b.dataset.ntab;
-        $$("#subtabNaskah button").forEach((x) => x.classList.toggle("aktif", x === b));
+        $$("#subtabNaskah button").forEach((x) => {
+          const aktif = x === b;
+          x.classList.toggle("aktif", aktif);
+          x.setAttribute("aria-selected", aktif ? "true" : "false");
+        });
         $$(".panel-naskah").forEach((p) => { p.hidden = p.dataset.ntab !== b.dataset.ntab; });
         if (b.dataset.ntab !== "penjelasan" && ns.fokusPt) aturModeFokusPt(false);
         if (b.dataset.ntab === "judul") renderTabelNaskah();
@@ -685,16 +696,17 @@
     };
 
     // Tabel filter + modal
+    const tutupEt = () => (app().tutupModal ? app().tutupModal("#modalEditTabel") : ($("#modalEditTabel").hidden = true));
     $("#cariTabelNaskah").oninput = renderTabelNaskah;
     $("#simpanEditTabel").onclick = simpanEditTabel;
-    $("#tutupEditTabel").onclick = () => { $("#modalEditTabel").hidden = true; };
-    $("#batalEditTabel").onclick = () => { $("#modalEditTabel").hidden = true; };
-    $("#modalEditTabel").onclick = (ev) => { if (ev.target.id === "modalEditTabel") $("#modalEditTabel").hidden = true; };
+    $("#tutupEditTabel").onclick = tutupEt;
+    $("#batalEditTabel").onclick = tutupEt;
+    $("#modalEditTabel").onclick = (ev) => { if (ev.target.id === "modalEditTabel") tutupEt(); };
     $("#btnResetEditTabel").onclick = async () => {
       if (!ns.tabelEditId) return;
       try {
         await app().api(`/podes/api/naskah/tabel/${encodeURIComponent(ns.tabelEditId)}/kembalikan`, { method: "POST" });
-        $("#modalEditTabel").hidden = true;
+        tutupEt();
         app().toast("Judul, catatan & kolom dikembalikan ke bawaan.");
         await app().muatKatalogUlang();
         if (app().state.layar === "desain") await muatNaskah();
@@ -747,7 +759,7 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
         const m = $("#modalEditTabel");
-        if (m && !m.hidden) { m.hidden = true; return; }
+        if (m && !m.hidden) { tutupEt(); return; }
         if (ns.fokusPt) aturModeFokusPt(false);
       }
     });

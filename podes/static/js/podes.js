@@ -32,11 +32,71 @@
     spreadHal: 1, // 1-based page index
     zoomHal: 1,
     tema: localStorage.getItem("podes-tema") || "sistem",
+    sibukTimer: null,
+    modalPemicu: null,
+    cariSorotIdx: 0,
   };
 
   // ------------------------------------------------------------------ UTILITAS
+  function ik(nama, ukuran = 16, opsi = {}) {
+    return window.PodesIkon ? window.PodesIkon(nama, ukuran, opsi) : "";
+  }
+
+  function potongTengah(teks, maks = 26) {
+    const s = String(teks || "");
+    if (s.length <= maks) return s;
+    const depan = Math.ceil((maks - 1) * 0.55);
+    const belakang = maks - 1 - depan;
+    return `${s.slice(0, depan)}…${s.slice(s.length - belakang)}`;
+  }
+
   function sibuk(on) {
-    document.body.classList.toggle("sibuk", !!on);
+    clearTimeout(state.sibukTimer);
+    if (on) {
+      state.sibukTimer = setTimeout(() => { document.body.classList.add("sibuk"); }, 300);
+    } else {
+      document.body.classList.remove("sibuk");
+    }
+  }
+
+  function aturDrawer(terbuka) {
+    const appEl = $("#bingkaiApp");
+    const tirai = $("#tiraiDrawer");
+    const btn = $("#btnToggleDrawer");
+    if (appEl) appEl.classList.toggle("drawer-terbuka", !!terbuka);
+    if (tirai) tirai.hidden = !terbuka;
+    if (btn) btn.setAttribute("aria-expanded", terbuka ? "true" : "false");
+  }
+
+  function bukaModal(sel, fokusEl) {
+    const modal = typeof sel === "string" ? $(sel) : sel;
+    if (!modal) return;
+    if (!state.modalPemicu || !document.contains(state.modalPemicu)) {
+      state.modalPemicu = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    const appEl = $("#bingkaiApp");
+    if (appEl) appEl.inert = true;
+    modal.hidden = false;
+    if (fokusEl && typeof fokusEl.focus === "function") {
+      fokusEl.focus();
+    } else {
+      const first = modal.querySelector("input, button, select, textarea, [tabindex]:not([tabindex='-1'])");
+      if (first) first.focus();
+    }
+  }
+
+  function tutupModal(sel) {
+    const modal = typeof sel === "string" ? $(sel) : sel;
+    if (modal) modal.hidden = true;
+    const masihAda = $$(".modal-latar").some((m) => !m.hidden);
+    if (!masihAda) {
+      const appEl = $("#bingkaiApp");
+      if (appEl) appEl.inert = false;
+      if (state.modalPemicu && typeof state.modalPemicu.focus === "function" && document.contains(state.modalPemicu)) {
+        state.modalPemicu.focus();
+      }
+      state.modalPemicu = null;
+    }
   }
 
   let toastTimer = null;
@@ -74,25 +134,24 @@
   }
 
   // ------------------------------------------------------------------ TEMA (SISTEM / TERANG / GELAP)
-  const IKON_TEMA = {
-    sistem: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>',
-    light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"/></svg>',
-    dark: '<svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z"/></svg>',
-  };
+  const LABEL_TEMA = { sistem: "Sistem", light: "Terang", dark: "Gelap" };
+  const IKON_TEMA_NAMA = { sistem: "tema-sistem", light: "tema-terang", dark: "tema-gelap" };
 
   function terapkanTema(mode, simpan = false) {
     state.tema = mode;
+    document.documentElement.style.backgroundColor = "";
     if (mode === "sistem") {
       document.documentElement.removeAttribute("data-tema");
     } else {
       document.documentElement.setAttribute("data-tema", mode);
     }
     const gelap = mode === "dark" || (mode === "sistem" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const slotIkon = $("#ikonTemaSlot");
+    if (slotIkon) slotIkon.innerHTML = ik(IKON_TEMA_NAMA[mode] || "tema-sistem", 15);
+    const lbl = $("#labelTema");
+    if (lbl) lbl.textContent = LABEL_TEMA[mode] || "Sistem";
     const btn = $("#tombolTema");
-    if (btn) {
-      btn.innerHTML = IKON_TEMA[mode] || IKON_TEMA.sistem;
-      btn.title = `Tema: ${mode === "sistem" ? "ikuti sistem" : mode === "dark" ? "gelap" : "terang"}`;
-    }
+    if (btn) btn.title = `Tema: ${LABEL_TEMA[mode] || "Sistem"}`;
     if (simpan) {
       try { localStorage.setItem("podes-tema", mode); } catch (e) {}
       fetch("/podes/api/tema", {
@@ -103,14 +162,83 @@
     }
   }
 
-  // ------------------------------------------------------------------ NAVIGASI LAYAR
+  // ------------------------------------------------------------------ NAVIGASI LAYAR & SIDEBAR KONTEKSTUAL
+  function sinkronSidebarKonteks(nama) {
+    const pBeranda = $("#sidebarBeranda");
+    const pData = $("#sidebarData");
+    const pDesain = $("#sidebarDesain");
+    if (pBeranda) pBeranda.hidden = nama === "data" || nama === "desain";
+    if (pData) pData.hidden = nama !== "data";
+    if (pDesain) pDesain.hidden = nama !== "desain";
+
+    $$("#segMode button").forEach((b) => {
+      const aktif = b.dataset.layar === nama;
+      b.classList.toggle("aktif", aktif);
+      if (aktif) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+
+    $$("#sidebarBeranda .baris-nav[data-layar]").forEach((b) => {
+      b.classList.toggle("aktif", b.dataset.layar === nama);
+    });
+    const btnPand = $("#tombolPanduan");
+    if (btnPand) btnPand.classList.toggle("aktif", nama === "panduan");
+  }
+
+  const URUTAN_TAHAP = [
+    { id: "beranda", label: "Beranda" },
+    { id: "data", label: "Data" },
+    { id: "desain", label: "Desain" },
+    { id: "susun", label: "Susun" },
+  ];
+
+  function perbaruiNavTahapCepat(nama) {
+    const nav = $("#navTahapCepat");
+    if (!nav) return;
+    const idx = URUTAN_TAHAP.findIndex((x) => x.id === nama);
+    if (idx <= 0) {
+      nav.hidden = true;
+      return;
+    }
+    nav.hidden = false;
+    const prev = URUTAN_TAHAP[idx - 1];
+    const next = URUTAN_TAHAP[idx + 1] || null;
+    const bPrev = $("#btnTahapPrev");
+    const bNext = $("#btnTahapNext");
+    const sep = $("#pemisahTahapCepat");
+    if (bPrev) {
+      bPrev.hidden = !prev;
+      if (prev) {
+        bPrev.dataset.target = prev.id;
+        $("#labelTahapPrev").textContent = prev.label;
+      }
+    }
+    if (bNext) {
+      bNext.hidden = !next;
+      if (next) {
+        bNext.dataset.target = next.id;
+        $("#labelTahapNext").textContent = next.label;
+      }
+    }
+    if (sep) sep.hidden = !(prev && next);
+  }
+
+  function geserTahap(delta) {
+    const idx = URUTAN_TAHAP.findIndex((x) => x.id === state.layar);
+    const cur = idx === -1 ? 0 : idx;
+    const baru = URUTAN_TAHAP[cur + delta];
+    if (baru) keLayar(baru.id);
+  }
+
   function keLayar(nama) {
     if (nama !== "desain" && window.PodesNaskah && window.PodesNaskah.keluarFokus) {
       window.PodesNaskah.keluarFokus();
     }
     state.layar = nama;
+    aturDrawer(false);
     $$(".layar").forEach((el) => { el.hidden = el.id !== `layar-${nama}`; });
-    $$("#tahap button").forEach((b) => b.classList.toggle("aktif", b.dataset.layar === nama));
+    sinkronSidebarKonteks(nama);
+    perbaruiNavTahapCepat(nama);
     if (nama === "data") {
       if (!state.tabelAktif && state.modeDataKanan === "tabel" && state.katalog && state.katalog.tabel.length) {
         muatTabel(state.katalog.tabel[0].id);
@@ -122,7 +250,34 @@
     } else if (nama === "susun") {
       muatPeriksaDanHasil();
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function pilihTabDesain(tab) {
+    if (tab !== "naskah" && window.PodesNaskah && window.PodesNaskah.keluarFokus) {
+      window.PodesNaskah.keluarFokus();
+    }
+    state.tabDesainAktif = tab;
+    $$("#subtabDesain button").forEach((x) => x.classList.toggle("aktif", x.dataset.tab === tab));
+    $$(".tab-desain").forEach((sec) => { sec.hidden = sec.dataset.tab !== tab; });
+    pasangAutoTinggi();
+    requestAnimationFrame(() => pasangAutoTinggi());
+    tampilPratinjauTabDesain(tab);
+  }
+
+  function gambarTickBar(terisi, total = 62) {
+    const bar = $("#tickBarProgres");
+    if (!bar) return;
+    const jumlahRuas = 31;
+    const aktif = Math.max(0, Math.min(jumlahRuas, Math.round((Number(terisi || 0) / total) * jumlahRuas)));
+    if (bar.children.length !== jumlahRuas) {
+      bar.innerHTML = Array.from({ length: jumlahRuas }, () => '<span class="tick-ruas"></span>').join("");
+    }
+    Array.from(bar.children).forEach((el, idx) => {
+      el.classList.toggle("terisi", idx < aktif);
+    });
+    bar.setAttribute("aria-valuenow", String(terisi || 0));
+    bar.setAttribute("aria-valuemax", String(total));
   }
 
   // ------------------------------------------------------------------ MUAT KEADAAN & KATALOG
@@ -150,41 +305,58 @@
     const k = state.keadaan;
     if (!k) return;
     const ed = k.edisi;
-    $("#navEdisi").textContent = String(ed);
-    $("#berandaEdisi").textContent = String(ed);
-    $("#berandaWilayah").textContent = `BPS ${k.wilayah.nama_kab_lengkap || "Kabupaten Belitung"}`;
-    $("#judulData").textContent = `Data Podes ${ed}`;
-    $("#judulDesain").textContent = `Desain & Teks ${ed}`;
-    $("#judulSusun").textContent = `Susun Buku ${ed}`;
-    $("#katEdisiLabel").textContent = String(ed);
+    const setTxt = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
 
-    const nKec = (k.wilayah.kecamatan || []).length;
-    $("#metaData").textContent = `62 tabel utama + Lampiran 1 · ${nKec} kecamatan`;
-    $("#specTerisi").textContent = `${k.progres.tabel_lengkap}/62 lengkap`;
-    const statBer = $("#statBerandaProgres");
-    if (statBer) statBer.textContent = `${k.progres.tabel_lengkap} / 62 tabel lengkap`;
+    setTxt("#navEdisi", String(ed));
+    setTxt("#navEdisiKecil", String(ed));
+    setTxt("#berandaEdisi", String(ed));
+    setTxt("#berandaWilayah", `BPS ${k.wilayah.nama_kab_lengkap || "Kabupaten Belitung"}`);
+    setTxt("#judulData", `Data ${ed}`);
+    setTxt("#judulSusun", `Susun Buku ${ed}`);
+    setTxt("#katEdisiLabel", String(ed));
+
+    const lengkap = k.progres.tabel_lengkap || 0;
+    const ringkasProg = `${lengkap}/62`;
+    setTxt("#specTerisi", ringkasProg);
+    setTxt("#statBerandaProgres", ringkasProg);
+    setTxt("#navMetaData", ringkasProg);
+    gambarTickBar(lengkap, 62);
+
+    const hasilAda = k.hasil && k.hasil.pdf && k.hasil.pdf.ada;
+    setTxt("#navMetaSusun", hasilAda ? `${k.hasil.pdf.jumlah_halaman} hal.` : "Siapkan");
+    setTxt("#statBerandaSusun", hasilAda ? `${k.hasil.pdf.jumlah_halaman} hal. siap` : "PDF, IDML");
 
     // Pita mode latihan
-    $("#pitaLatihan").hidden = !k.latihan;
-    if (!k.latihan) $("#panelLatihan").hidden = true;
+    const pita = $("#pitaLatihan");
+    if (pita) pita.hidden = !k.latihan;
+    setTxt("#navMetaLatihan", k.latihan ? "Aktif" : "Mati");
+    const btnCoba = $("#cobaLatihan");
+    if (btnCoba) btnCoba.textContent = k.latihan ? "Keluar latihan" : "Mode latihan";
 
-    // Banner impor terakhir
+    // Chip impor terakhir (ringkas + middle-truncate nama berkas)
     const imp = k.progres.impor_terakhir;
     const banner = $("#bannerImpor");
-    if (imp) {
-      const labelJenis = imp.jenis === "mentah"
-        ? `Data Mentah (${imp.format}, skema ${imp.skema}, ${imp.jumlah_desa} desa/kelurahan)`
-        : imp.jenis === "latihan"
-        ? "Data Contoh Ruang Latihan (aman untuk uji coba)"
-        : `Excel Olahan SPSS (${imp.mode}, ${imp.tabel_terbaca} tabel terbaca)`;
-      banner.innerHTML = `<span><i class="titik-impor"></i><b>Sumber edisi ${ed}:</b> ${esc(labelJenis)}</span><span class="mono">${esc((imp.berkas || []).join(", "))}</span>`;
-      banner.hidden = false;
-    } else {
-      banner.hidden = true;
+    if (banner) {
+      if (imp) {
+        const berkasAsli = (imp.berkas || []).join(", ");
+        const labelJenis = imp.jenis === "mentah"
+          ? `Data mentah (${imp.jumlah_desa} desa)`
+          : imp.jenis === "latihan"
+          ? "Data latihan"
+          : `Olahan SPSS (${imp.tabel_terbaca} tabel)`;
+        const berkasHtml = berkasAsli
+          ? `<span class="berkas-impor" title="${esc(berkasAsli)}">${esc(potongTengah(berkasAsli, 28))}</span>`
+          : "";
+        banner.innerHTML = `<i class="titik-impor" aria-hidden="true"></i><b>${esc(labelJenis)}</b>${berkasHtml}`;
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
     }
 
     // Refresh sampul beranda
-    $("#gambarSampulBeranda").src = `/podes/api/desain/pratinjau/sampul_depan?lebar=480&t=${Date.now()}`;
+    const imgBer = $("#gambarSampulBeranda");
+    if (imgBer) imgBer.src = `/podes/api/desain/pratinjau/sampul_depan?lebar=480&t=${Date.now()}`;
   }
 
   // ------------------------------------------------------------------ 01 DATA: POHON BAB & EDITOR TABEL
@@ -224,9 +396,10 @@
       const head = document.createElement("button");
       head.type = "button";
       head.className = "kepala-bab" + (terbuka ? " terbuka" : "");
+      head.setAttribute("aria-expanded", terbuka ? "true" : "false");
       head.title = g.judul;
-      const judulPendek = g.nomor === 0 ? "Lampiran 1 · Cakupan" : `Bab ${g.nomor} · ${g.judul.replace(/^Bab \d+\.\s*/, "")}`;
-      head.innerHTML = `<svg class="panah-bab" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span class="judul-bab-pendek">${esc(judulPendek)}</span><span class="prog-bab ${pb.tabel_lengkap === pb.jumlah_tabel && pb.jumlah_tabel > 0 ? "penuh" : ""}">${pb.tabel_lengkap}/${pb.jumlah_tabel}</span>`;
+      const judulPendek = g.nomor === 0 ? "Lampiran 1 — Cakupan" : `Bab ${g.nomor} ${g.judul.replace(/^Bab \d+\.\s*/, "")}`;
+      head.innerHTML = `${ik("chevron", 12, { kelas: "panah-bab" })}<span class="judul-bab-pendek">${esc(judulPendek)}</span><span class="prog-bab ${pb.tabel_lengkap === pb.jumlah_tabel && pb.jumlah_tabel > 0 ? "penuh" : ""}">${pb.tabel_lengkap}/${pb.jumlah_tabel}</span>`;
       head.onclick = () => {
         if (state.babTerbuka.has(g.nomor)) state.babTerbuka.delete(g.nomor);
         else state.babTerbuka.add(g.nomor);
@@ -249,6 +422,7 @@
           btn.onclick = () => {
             state.modeDataKanan = "tabel";
             $("#pilihInfografis").classList.remove("aktif");
+            aturDrawer(false);
             muatTabel(t.id);
           };
           list.appendChild(btn);
@@ -288,13 +462,13 @@
     const m = d.meta;
     const ed = d.edisi;
     const babObj = state.katalog.bab.find((b) => b.nomor === m.bab);
-    $("#edBab").textContent = babObj ? `Bab ${babObj.nomor} · Tabel ${m.id}` : "Lampiran 1";
-    $("#edJudul").textContent = subTahun(m.judul_id, ed, m.tahun_offset);
+    $("#edBab").textContent = m.id === "lampiran_1" ? "L.1" : m.id;
+    const judulId = subTahun(m.judul_id, ed, m.tahun_offset);
     const judulEn = subTahun(m.judul_en, ed, m.tahun_offset);
-    $("#edJudulEn").textContent = judulEn;
-    $("#edJudulEn").title = judulEn;
-    $("#infoTabelKaki").textContent = `${d.terisi} / ${d.total_sel} sel terisi · sumber: ${d.sumber || "belum diisi"}`;
-    $("#catatanTabelKaki").textContent = m.catatan_id || "";
+    $("#edJudul").textContent = judulId;
+    $("#edJudul").title = babObj ? `Bab ${babObj.nomor}: ${judulId} — ${judulEn}` : judulId;
+    $("#infoTabelKaki").textContent = `${d.terisi}/${d.total_sel} sel terisi`;
+    $("#catatanTabelKaki").textContent = "";
 
     const cols = m.kolom;
     const adaGrup = cols.some((c) => c.grup_id);
@@ -360,7 +534,7 @@
     const wadah = $("#wadahGrid");
     wadah.innerHTML = html;
 
-    // Pasang handler fokus (snapshot pra-ubah untuk Undo), input & paste blok Excel (Ctrl+V)
+      // Pasang handler fokus (snapshot pra-ubah untuk Undo), input & paste blok Excel (Ctrl+V)
     if (!isHasil) {
       $$("input[data-kec]", wadah).forEach((inp) => {
         inp.addEventListener("focus", () => { state.sebelumEdit = snapshotIsian(); });
@@ -375,6 +549,251 @@
         });
       });
     }
+    renderWawasanTabel();
+  }
+
+  function fmtAngkaRingkas(v) {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+    const n = Number(v);
+    if (Math.abs(n - Math.round(n)) < 1e-6) return Math.round(n).toLocaleString("id-ID");
+    return n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  }
+
+  function labelAsalIsian(kode) {
+    const peta = {
+      spss: "Olahan SPSS",
+      mentah: "Data mentah Podes",
+      excel: "Impor Excel",
+      manual: "Isian manual",
+      latihan: "Data latihan",
+    };
+    return peta[kode] || (kode ? String(kode) : "Belum diisi");
+  }
+
+  function fokusSelTabel(kodeKec, kunciKol) {
+    const cariDanFokus = () => {
+      const inp = $(`#wadahGrid input[data-kec="${CSS.escape(kodeKec)}"][data-kol="${CSS.escape(kunciKol)}"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    };
+    if (state.modeTabel !== "isi") {
+      state.modeTabel = "isi";
+      $$(".seg-mode").forEach((b) => b.classList.toggle("aktif", b.dataset.mode === "isi"));
+      renderGridTabel();
+      requestAnimationFrame(cariDanFokus);
+    } else {
+      cariDanFokus();
+    }
+  }
+
+  function renderWawasanTabel() {
+    const panel = $("#panelWawasanTabel");
+    const boxUbah = $("#wawasanPerubahan");
+    const boxCat = $("#wawasanCatatan");
+    if (!panel || !boxUbah || !boxCat) return;
+    const d = state.dataTabel;
+    if (!d || state.modeDataKanan !== "tabel") {
+      panel.hidden = true;
+      return;
+    }
+
+    const m = d.meta;
+    const ed = d.edisi;
+    const cols = m.kolom || [];
+    const kolIsi = cols.filter((c) => !c.hitung);
+    const kolHitung = cols.find((c) => c.hitung);
+    const acNilai = d.acuan && d.acuan.nilai ? d.acuan.nilai : {};
+    const acTotal = d.acuan && d.acuan.total ? d.acuan.total : {};
+    const thnAcuan = d.acuan ? d.acuan.tahun : ed - 1;
+
+    let adaAcuan = false;
+    const perubahan = [];
+
+    (d.kecamatan || []).forEach((kec) => {
+      kolIsi.forEach((col) => {
+        const rawCur = d.nilai && d.nilai[kec.kode] ? d.nilai[kec.kode][col.kunci] : null;
+        const rawPrev = acNilai[kec.kode] ? acNilai[kec.kode][col.kunci] : null;
+        const prevKosong = rawPrev === null || rawPrev === undefined || rawPrev === "" || Number.isNaN(Number(rawPrev));
+        const curKosong = rawCur === null || rawCur === undefined || rawCur === "" || Number.isNaN(Number(rawCur));
+        if (!prevKosong) adaAcuan = true;
+        if (prevKosong) return;
+
+        const prev = Number(rawPrev);
+        const labelKol = col.grup_id ? `${col.label_id} (${col.grup_id})` : col.label_id;
+
+        if (curKosong) {
+          perubahan.push({
+            kodeKec: kec.kode,
+            kunciKol: col.kunci,
+            kec: kec.nama,
+            kol: labelKol,
+            prev,
+            cur: null,
+            diff: -prev,
+            prioritas: 1,
+            tag: "Kosong",
+            tagBahaya: true,
+          });
+          return;
+        }
+
+        const cur = Number(rawCur);
+        if (Math.abs(cur - prev) < 1e-6) return;
+
+        const diff = cur - prev;
+        let prioritas = 4;
+        let tag = "";
+        let tagBahaya = false;
+
+        if (prev > 0 && cur === 0) {
+          prioritas = 2;
+          tag = "Jadi 0";
+          tagBahaya = true;
+        } else if (prev === 0 && cur > 0) {
+          prioritas = 2;
+          tag = "Baru";
+        } else if (prev > 0 && cur / prev >= 1.5 && diff >= 2) {
+          prioritas = 3;
+          tag = "Lonjakan";
+        } else if (prev > 0 && cur / prev <= 0.5 && Math.abs(diff) >= 2) {
+          prioritas = 3;
+          tag = "Turun tajam";
+          tagBahaya = true;
+        }
+
+        perubahan.push({
+          kodeKec: kec.kode,
+          kunciKol: col.kunci,
+          kec: kec.nama,
+          kol: labelKol,
+          prev,
+          cur,
+          diff,
+          prioritas,
+          tag,
+          tagBahaya,
+        });
+      });
+    });
+
+    perubahan.sort((a, b) => a.prioritas - b.prioritas || Math.abs(b.diff) - Math.abs(a.diff));
+    const anomali = perubahan.filter((x) => x.tag);
+    const subUbah = !adaAcuan
+      ? `Acuan ${thnAcuan} belum tersedia`
+      : anomali.length > 0
+        ? `vs ${thnAcuan} (${anomali.length} perlu cek)`
+        : `vs ${thnAcuan}`;
+
+    let isiUbahHtml = "";
+    if (!adaAcuan) {
+      isiUbahHtml = `<p class="wawasan-kosong">Belum ada data acuan tahun ${thnAcuan} untuk tabel ini.</p>`;
+    } else if (anomali.length === 0) {
+      isiUbahHtml = `<p class="wawasan-kosong">Tidak ada anomali dibanding tahun ${thnAcuan}.</p>`;
+    } else {
+      const tampil = anomali.slice(0, 4);
+      isiUbahHtml = `<ul class="daftar-anomali">${tampil
+        .map((x) => {
+          const curTxt = x.cur === null ? "–" : fmtAngkaRingkas(x.cur);
+          const deltaTxt = x.cur === null ? "–" : x.diff > 0 ? `+${fmtAngkaRingkas(x.diff)}` : `−${fmtAngkaRingkas(Math.abs(x.diff))}`;
+          const deltaCls = x.cur === null ? "" : x.diff > 0 ? " naik" : " turun";
+          const tandaHtml = `<span class="anomali-tanda">${esc(x.tag)}</span>`;
+          return `<li>
+            <button type="button" class="item-anomali" data-jump-kec="${esc(x.kodeKec)}" data-jump-kol="${esc(x.kunciKol)}" title="Klik untuk lompat ke sel ini">
+              <span class="anomali-kiri">
+                <span class="anomali-baris-atas">
+                  <span class="anomali-kec">${esc(x.kec)}</span>
+                  ${tandaHtml}
+                </span>
+                <span class="anomali-kol">${esc(x.kol)}</span>
+              </span>
+              <span class="anomali-transisi">${fmtAngkaRingkas(x.prev)} → <b>${curTxt}</b></span>
+              <span class="anomali-delta${deltaCls}">${deltaTxt}</span>
+            </button>
+          </li>`;
+        })
+        .join("")}</ul>`;
+    }
+
+    const kunciUtama = (kolHitung || (kolIsi.length === 1 ? kolIsi[0] : null) || {}).kunci;
+    let kakiUbahHtml = "";
+    if (adaAcuan) {
+      const kiriKaki = anomali.length > 4
+        ? `4 teratas dari ${anomali.length} anomali`
+        : anomali.length > 0
+          ? `${anomali.length} anomali terdeteksi`
+          : perubahan.length > 0
+            ? `${perubahan.length} perubahan wajar`
+            : `Sama dengan ${thnAcuan}`;
+      let kananKaki = "";
+      if (kunciUtama && d.total && acTotal[kunciUtama] !== undefined && acTotal[kunciUtama] !== null) {
+        const tCur = Number(d.total[kunciUtama]);
+        const tPrev = Number(acTotal[kunciUtama]);
+        if (!Number.isNaN(tCur) && !Number.isNaN(tPrev)) {
+          const dTot = tCur - tPrev;
+          const dStr = Math.abs(dTot) < 1e-6 ? "tetap" : dTot > 0 ? `+${fmtAngkaRingkas(dTot)}` : `−${fmtAngkaRingkas(Math.abs(dTot))}`;
+          kananKaki = `<span>Total ${esc(d.wilayah.nama_kab || "Belitung")}: <b>${fmtAngkaRingkas(tPrev)} → ${fmtAngkaRingkas(tCur)}</b> (${dStr})</span>`;
+        }
+      }
+      kakiUbahHtml = `<div class="wawasan-ringkas-kaki"><span>${kiriKaki}</span>${kananKaki}</div>`;
+    }
+
+    boxUbah.innerHTML = `
+      <div class="wawasan-kepala">
+        <h4>Cek anomali</h4>
+        <span>${esc(subUbah)}</span>
+      </div>
+      ${isiUbahHtml}
+      ${kakiUbahHtml}
+    `;
+
+    $$("button[data-jump-kec]", boxUbah).forEach((btn) => {
+      btn.onclick = () => fokusSelTabel(btn.dataset.jumpKec, btn.dataset.jumpKol);
+    });
+
+    // Kolom Kanan: Sumber & Catatan Tabel
+    const thTabel = ed + (m.tahun_offset || 0);
+    const judulEn = subTahun(m.judul_en, ed, m.tahun_offset);
+    const sumberPub = `Pemutakhiran Data Perkembangan Desa ${thTabel} (Potensi Desa ${thTabel})`;
+    const catId = (m.catatan_id || "").replace(/^(?:Catatan|Note):\s*/i, "").trim();
+    const catEn = (m.catatan_en || "").replace(/^(?:Catatan|Note):\s*/i, "").trim();
+
+    const catatanHtml = catId || catEn
+      ? `${catId ? esc(catId) : ""}${catEn ? `<span class="meta-cat-en">${esc(catEn)}</span>` : ""}`
+      : '<span class="meta-sub">Belum ada catatan</span>';
+
+    boxCat.innerHTML = `
+      <div class="wawasan-kepala">
+        <h4>Sumber &amp; catatan</h4>
+        <button type="button" class="tombol-teks-kecil" id="btnUbahTeksWawasan">Ubah teks</button>
+      </div>
+      <dl class="daftar-meta-tabel">
+        <div class="meta-baris">
+          <dt>Judul Inggris</dt>
+          <dd class="meta-en">${esc(judulEn || "—")}</dd>
+        </div>
+        <div class="meta-baris">
+          <dt>Sumber</dt>
+          <dd>${esc(sumberPub)}</dd>
+        </div>
+        <div class="meta-baris">
+          <dt>Catatan</dt>
+          <dd>${catatanHtml}</dd>
+        </div>
+      </dl>
+    `;
+
+    const btnUbah = $("#btnUbahTeksWawasan");
+    if (btnUbah) {
+      btnUbah.onclick = () => {
+        if (state.tabelAktif && window.PodesNaskah) {
+          window.PodesNaskah.bukaEditTabel(state.tabelAktif);
+        }
+      };
+    }
+
+    panel.hidden = false;
   }
 
   function snapshotIsian() {
@@ -407,7 +826,7 @@
       state.redoStack = [];
       perbaruiTombolUndo();
     }
-    setStatusSimpan("menyimpan", "Menyimpan...");
+    setStatusSimpan("menyimpan", "Menyimpan…");
     clearTimeout(state.timerSimpan);
     state.timerSimpan = setTimeout(simpanTabelSekarang, 420);
   }
@@ -415,7 +834,7 @@
   function perbaruiGridDiTempat() {
     const d = state.dataTabel;
     if (!d) return;
-    $("#infoTabelKaki").textContent = `${d.terisi} / ${d.total_sel} sel terisi · sumber: ${d.sumber || "belum diisi"}`;
+    $("#infoTabelKaki").textContent = `${d.terisi}/${d.total_sel} sel terisi`;
     const wadah = $("#wadahGrid");
     $$("td[data-calc]", wadah).forEach((td) => {
       const [kc, kk] = td.dataset.calc.split(":");
@@ -429,6 +848,7 @@
       const tf = d.terformat && d.terformat.total ? d.terformat.total[kk] : "";
       td.textContent = tf || "–";
     });
+    renderWawasanTabel();
   }
 
   function tanganiTempelExcel(ev, inpAwal) {
@@ -459,8 +879,9 @@
 
   function setStatusSimpan(cls, teks) {
     const el = $("#statusSimpan");
-    el.className = "status-simpan mono" + (cls ? ` ${cls}` : "");
-    el.lastElementChild.textContent = teks;
+    if (!el) return;
+    el.className = "status-simpan" + (cls ? ` ${cls}` : "");
+    el.textContent = teks;
   }
 
   async function simpanTabelSekarang() {
@@ -502,16 +923,20 @@
     state.modeDataKanan = "infografis";
     $("#viewTabel").hidden = true;
     $("#viewInfografis").hidden = false;
+    const pw = $("#panelWawasanTabel");
+    if (pw) pw.hidden = true;
     $("#pilihInfografis").classList.add("aktif");
     gambarPohonBab();
     try {
       const data = await api("/podes/api/infografis");
       state.infografis = data;
       const sumberTxt = data.sumber === "mentah"
-        ? "100% indikator terhitung lengkap dari data mikro mentah Podes. Klik 'Salin Bab' untuk menempel ke Canva."
-        : "Indikator utama terhitung otomatis dari 62 tabel. Unggah data mentah (.xlsx/.dbf) untuk melengkapi indikator bertanda khusus.";
+        ? "Lengkap 100% dari data mentah"
+        : "Dari 62 tabel — unggah data mentah untuk melengkapi indikator khusus";
       $("#ketSumberInfografis").textContent = sumberTxt;
-      $("#subInfografis").textContent = data.sumber === "mentah" ? "Lengkap 100% (data mentah)" : "Dari 62 tabel";
+      $("#subInfografis").textContent = data.sumber === "mentah" ? "100%" : "62 tabel";
+      const navInf = $("#navMetaInfografis");
+      if (navInf) navInf.textContent = data.sumber === "mentah" ? "100%" : "11 bab";
 
       const grid = $("#gridInfografis");
       grid.innerHTML = "";
@@ -531,16 +956,19 @@
         card.innerHTML = `
           <div class="kartu-info-head">
             <b>Bab ${b.nomor}. ${esc(judulBab)}</b>
-            <button type="button" class="tombol kecil">Salin Bab</button>
+            <button type="button" class="tombol kecil" style="min-width:74px">Salin</button>
           </div>
           <ul class="daftar-metrik">${itemsHtml}</ul>
         `;
-        card.querySelector("button").onclick = async () => {
+        const btnSalin = card.querySelector("button");
+        btnSalin.onclick = async () => {
           try {
             await navigator.clipboard.writeText(b.teks_salin);
-            toast(`Angka Infografis Bab ${b.nomor} disalin ke papan klip.`);
+            btnSalin.textContent = "Tersalin";
+            setTimeout(() => { btnSalin.textContent = "Salin"; }, 1400);
+            toast(`Infografis Bab ${b.nomor} tersalin`);
           } catch (e) {
-            toast("Gagal menyalin ke papan klip.", true);
+            toast("Gagal menyalin ke papan klip", true);
           }
         };
         grid.appendChild(card);
@@ -660,12 +1088,17 @@
   }
 
   function bersihkanKontrolPrev() {
+    clearTimeout(prevState.timer);
     const pal = $("#pratinjauPaletMini");
     if (pal) pal.hidden = state.tabDesainAktif !== "warna";
     const pil = $("#pilPratinjauMini");
     if (pil) { pil.hidden = true; pil.innerHTML = ""; }
     const ktr = $("#kontrolPratinjauMini");
     if (ktr) ktr.hidden = true;
+    const bingkai = $("#bingkaiPratinjauMini");
+    if (bingkai) bingkai.classList.remove("memuat");
+    const st = $("#statusMuatPrev");
+    if (st) st.hidden = true;
   }
 
   function renderPilPratinjau() {
@@ -706,7 +1139,7 @@
     prevState.labelJudul = label;
     prevState.pilOpsi = [];
     bersihkanKontrolPrev();
-    $("#labelPratinjauDesain").textContent = `Pratinjau · ${label}`;
+    $("#labelPratinjauDesain").textContent = label;
     const qHal = halaman > 1 ? `&halaman=${encodeURIComponent(halaman)}` : "";
     const isDekor = slot.startsWith("dekor_");
     const bingkai = $("#bingkaiPratinjauMini");
@@ -744,7 +1177,7 @@
       klik: () => setPratinjauTemaDekor(temaId, palet, item.id),
     }));
     renderPilPratinjau();
-    $("#labelPratinjauDesain").textContent = `Pratinjau · ${prevState.labelJudul}`;
+    $("#labelPratinjauDesain").textContent = prevState.labelJudul;
     const bingkai = $("#bingkaiPratinjauMini");
     if (bingkai) bingkai.classList.remove("mode-dekor");
     $("#imgPratinjauDesain").src =
@@ -799,7 +1232,7 @@
     } catch (_) {
       // Abaikan kegagalan pratinjau sementara saat mengetik cepat
     } finally {
-      if (mySeq === prevState.seq) {
+      if (mySeq >= prevState.seq) {
         if (bingkai) bingkai.classList.remove("memuat");
         $("#statusMuatPrev").hidden = true;
       }
@@ -914,23 +1347,29 @@
   function terapkanZoom(skalaBaru) {
     const s = Math.max(1, Math.min(3, Number(skalaBaru) || 1));
     zoomSkala = s;
-    const img = $("#imgZoom");
-    const isi = img ? img.parentElement : null;
-    if (img && isi) {
+    const wadah = $("#wadahZoomHal");
+    const isi = $("#isiZoom");
+    const imgs = wadah ? $$("img:not([hidden])", wadah) : [];
+    if (wadah && isi && imgs.length) {
       if (s <= 1) {
-        img.style.width = "";
-        img.style.height = "";
-        img.style.maxWidth = "";
-        img.style.maxHeight = "";
-        img.style.margin = "auto";
+        wadah.style.height = "100%";
+        imgs.forEach((im) => {
+          im.style.width = "";
+          im.style.height = "";
+          im.style.maxWidth = "";
+          im.style.maxHeight = "";
+        });
         isi.classList.remove("bisa-geser", "menggeser");
       } else {
         const dasarH = Math.max(240, isi.clientHeight - 28);
-        img.style.maxWidth = "none";
-        img.style.maxHeight = "none";
-        img.style.height = `${Math.round(dasarH * s)}px`;
-        img.style.width = "auto";
-        img.style.margin = "0 auto";
+        const targetH = Math.round(dasarH * s);
+        wadah.style.height = `${targetH}px`;
+        imgs.forEach((im) => {
+          im.style.maxWidth = "none";
+          im.style.maxHeight = "none";
+          im.style.height = `${targetH}px`;
+          im.style.width = "auto";
+        });
         isi.classList.add("bisa-geser");
       }
     }
@@ -949,15 +1388,29 @@
     terapkanZoom(LANGKAH_ZOOM[next]);
   }
 
+  function aturNavZoom(tampil, bisaPrev, bisaNext) {
+    const p1 = $("#zoomPrev");
+    const n1 = $("#zoomNext");
+    const p2 = $("#zoomStagePrev");
+    const n2 = $("#zoomStageNext");
+    if (p1) { p1.hidden = !tampil; p1.disabled = !bisaPrev; }
+    if (n1) { n1.hidden = !tampil; n1.disabled = !bisaNext; }
+    if (p2) { p2.hidden = !tampil; p2.disabled = !bisaPrev; }
+    if (n2) { n2.hidden = !tampil; n2.disabled = !bisaNext; }
+  }
+
   async function bukaZoomPratinjauMini(halOverride) {
     prevState.zoomMode = "mini";
     const modal = $("#modalZoom");
+    const img2 = $("#imgZoom2");
+    const wadah = $("#wadahZoomHal");
+    if (img2) { img2.hidden = true; img2.removeAttribute("src"); }
+    if (wadah) wadah.classList.remove("dua-hal");
     terapkanZoom(1);
     if (prevState.mode === "naskah") {
       const h = halOverride || prevState.halaman || 1;
       $("#labelZoom").textContent = `${prevState.labelJudul} — Hal. ${h} / ${prevState.totalHal}`;
-      $("#zoomPrev").hidden = prevState.totalHal <= 1;
-      $("#zoomNext").hidden = prevState.totalHal <= 1;
+      aturNavZoom(prevState.totalHal > 1, h > 1, h < prevState.totalHal);
       const draf = typeof prevState.drafFn === "function" ? prevState.drafFn() : null;
       const res = await fetch("/podes/api/desain/pratinjau-naskah", {
         method: "POST",
@@ -970,14 +1423,14 @@
         prevState.halaman = Number(res.headers.get("X-Halaman-Aktif") || h);
         prevState.totalHal = Number(res.headers.get("X-Total-Halaman") || prevState.totalHal);
         $("#labelZoom").textContent = `${prevState.labelJudul} — Hal. ${prevState.halaman} / ${prevState.totalHal}`;
-        modal.hidden = false;
+        aturNavZoom(prevState.totalHal > 1, prevState.halaman > 1, prevState.halaman < prevState.totalHal);
+        bukaModal(modal, $("#tutupZoom"));
       }
     } else {
       $("#labelZoom").textContent = prevState.labelJudul || "Pratinjau";
-      $("#zoomPrev").hidden = true;
-      $("#zoomNext").hidden = true;
+      aturNavZoom(false, false, false);
       $("#imgZoom").src = $("#imgPratinjauDesain").src.replace(/lebar=\d+/, "lebar=860");
-      modal.hidden = false;
+      bukaModal(modal, $("#tutupZoom"));
     }
   }
 
@@ -988,21 +1441,28 @@
     grid.innerHTML = "";
     const ts = Date.now();
 
-    d.daftar_slot.forEach((s) => {
+    const daftar = d.daftar_slot || [];
+    daftar.forEach((s, idx) => {
       const info = d.halaman[s.kode];
       const card = document.createElement("div");
       card.className = "kartu-slot" + (state.slotAktif === s.kode ? " aktif" : "");
       card.dataset.slot = s.kode;
       card.draggable = true;
-      card.title = "Klik untuk pratinjau · Seret ke kartu lain untuk menukar posisi";
+      card.title = "Klik untuk pratinjau, atau seret / pakai tombol panah untuk menukar posisi";
       card.innerHTML = `
         <div class="slot-kertas" data-tujuan="Tukar posisi">
           <img src="/podes/api/desain/pratinjau/${s.kode}?lebar=260&t=${ts}" alt="${esc(s.label)}" draggable="false">
         </div>
-        <b>${esc(s.label)}</b>
+        <div class="slot-kepala">
+          <b title="${esc(s.label)}">${esc(s.label)}</b>
+          <div class="slot-geser">
+            <button type="button" class="btn-geser-slot" data-arah="-1" title="Tukar ke kiri" aria-label="Tukar ${esc(s.label)} ke kiri" ${idx === 0 ? "disabled" : ""}>${ik("kiri", 12)}</button>
+            <button type="button" class="btn-geser-slot" data-arah="1" title="Tukar ke kanan" aria-label="Tukar ${esc(s.label)} ke kanan" ${idx === daftar.length - 1 ? "disabled" : ""}>${ik("kanan", 12)}</button>
+          </div>
+        </div>
         <div class="slot-aksi">
-          <label class="tautan">Ganti<input type="file" accept=".png,.jpg,.jpeg,.pdf" hidden></label>
-          ${info && info.kustom ? '<button type="button" class="tautan hapus-slot">Reset</button>' : '<span class="mono" style="color:var(--redup)">bawaan</span>'}
+          <label class="btn-teks">Ganti<input type="file" accept=".png,.jpg,.jpeg,.pdf" hidden></label>
+          ${info && info.kustom ? '<button type="button" class="btn-teks hapus-slot">Reset</button>' : '<span class="slot-status-kecil">Bawaan</span>'}
         </div>
       `;
       card.addEventListener("click", (ev) => {
@@ -1011,6 +1471,14 @@
         $$(".kartu-slot.aktif", grid).forEach((el) => el.classList.remove("aktif"));
         card.classList.add("aktif");
         setPratinjauDesain(s.kode, s.label);
+      });
+
+      $$(".btn-geser-slot", card).forEach((b) => {
+        b.onclick = (ev) => {
+          ev.stopPropagation();
+          const target = daftar[idx + Number(b.dataset.arah)];
+          if (target) tukarSlot(s.kode, target.kode);
+        };
       });
 
       card.querySelector('input[type="file"]').onchange = (ev) => {
@@ -1328,17 +1796,17 @@
       card.className = "baris-peran-tim";
       card.innerHTML = `
         <div class="bar-butir-pt">
-          <span class="mono kecil">PERAN #${idx + 1}</span>
+          <span class="label-kecil">Peran ${idx + 1}</span>
           <div class="aksi-butir">
-            <button type="button" class="btn-mini" data-aksi="naik" title="Geser naik" ${idx === 0 ? "disabled" : ""}>&#8593;</button>
-            <button type="button" class="btn-mini" data-aksi="turun" title="Geser turun" ${idx === peranTimEdit.length - 1 ? "disabled" : ""}>&#8595;</button>
+            <button type="button" class="btn-mini" data-aksi="naik" title="Geser naik" aria-label="Geser naik" ${idx === 0 ? "disabled" : ""}>${ik("naik", 13)}</button>
+            <button type="button" class="btn-mini" data-aksi="turun" title="Geser turun" aria-label="Geser turun" ${idx === peranTimEdit.length - 1 ? "disabled" : ""}>${ik("turun", 13)}</button>
             <button type="button" class="btn-mini bahaya" data-aksi="hapus" title="Hapus peran">Hapus</button>
           </div>
         </div>
         <div class="grid-peran-tim">
-          <label><span class="mono">Peran (ID)</span><input type="text" data-f="judul_id" value="${esc(pr.judul_id || "")}" placeholder="Mis. Kontributor"></label>
-          <label><span class="mono">Role (EN)</span><input type="text" data-f="judul_en" value="${esc(pr.judul_en || "")}" placeholder="e.g. Contributors"></label>
-          <label class="penuh"><span class="mono">Nama (pisahkan dengan ; )</span><input type="text" data-f="nama" value="${esc(pr.nama || "")}" placeholder="Nama 1; Nama 2"></label>
+          <label><span class="label-field">Peran (ID)</span><input type="text" data-f="judul_id" value="${esc(pr.judul_id || "")}" placeholder="Kontributor"></label>
+          <label><span class="label-field">Role (EN)</span><input type="text" data-f="judul_en" value="${esc(pr.judul_en || "")}" placeholder="Contributors"></label>
+          <label class="penuh"><span class="label-field">Nama (pisahkan dengan ;)</span><input type="text" data-f="nama" value="${esc(pr.nama || "")}" placeholder="Nama 1; Nama 2"></label>
         </div>
       `;
       $$("input[data-f]", card).forEach((inp) => {
@@ -1583,12 +2051,25 @@
       perbaruiHeaderKeadaan();
 
       const ul = $("#daftarPeriksa");
-      ul.innerHTML = cek.daftar
-        .map(
-          (c) =>
-            `<li class="st-${esc(c.status)}"><span class="ikon-st"></span><div><b>${esc(c.judul)}</b><small>${esc(c.ket)}</small></div></li>`
-        )
-        .join("");
+      ul.innerHTML = "";
+      cek.daftar.forEach((c) => {
+        const li = document.createElement("li");
+        li.className = `st-${c.status}`;
+        const ikonNama = c.status === "ok" ? "cek" : "peringatan";
+        const teksGab = `${c.judul || ""} ${c.ket || ""}`.toLowerCase();
+        let aksi = null;
+        if (c.status !== "ok") {
+          if (teksGab.includes("tabel") || teksGab.includes("data")) aksi = { label: "Buka data", fn: () => keLayar("data") };
+          else if (teksGab.includes("kuesioner")) aksi = { label: "Buka kuesioner", fn: () => { keLayar("desain"); pilihTabDesain("kuesioner"); } };
+          else if (teksGab.includes("sampul") || teksGab.includes("pembatas") || teksGab.includes("gambar")) aksi = { label: "Buka sampul", fn: () => { keLayar("desain"); pilihTabDesain("halaman"); } };
+          else if (teksGab.includes("pengantar") || teksGab.includes("kepala")) aksi = { label: "Buka pengantar", fn: () => { keLayar("desain"); pilihTabDesain("pengantar"); } };
+          else if (teksGab.includes("ringkasan")) aksi = { label: "Buka ringkasan", fn: () => { keLayar("desain"); pilihTabDesain("ringkasan"); } };
+          else if (teksGab.includes("idml") || teksGab.includes("template")) aksi = { label: "Buka template", fn: () => { keLayar("desain"); pilihTabDesain("idml"); } };
+        }
+        li.innerHTML = `<span class="ikon-st">${ik(ikonNama, 15)}</span><div style="min-width:0"><b>${esc(c.judul)}</b><small title="${esc(c.ket)}">${esc(c.ket)}</small></div>${aksi ? `<button type="button" class="btn-lompat-periksa">${esc(aksi.label)}</button>` : "<span></span>"}`;
+        if (aksi) li.querySelector(".btn-lompat-periksa").onclick = aksi.fn;
+        ul.appendChild(li);
+      });
 
       $("#btnEksporInDesign").hidden = !cek.indesign;
       renderHasilSusun(keadaan.hasil);
@@ -1618,7 +2099,7 @@
 
     const per = $("#peringatanSusun");
     if (hasil.idml.peringatan && hasil.idml.peringatan.length) {
-      per.innerHTML = hasil.idml.peringatan.map((w) => `<div>&#9888; ${esc(w)}</div>`).join("");
+      per.innerHTML = hasil.idml.peringatan.map((w) => `<div class="baris-peringatan"><span class="ikon-slot">${ik("peringatan", 15)}</span><span>${esc(w)}</span></div>`).join("");
       per.hidden = false;
     } else {
       per.hidden = true;
@@ -1627,7 +2108,7 @@
     // Pratinjau Buku PDF
     if (hasil.pdf.ada && hasil.pdf.jumlah_halaman > 0) {
       $("#judulBukuPratinjau").textContent = `${hasil.pdf.nama} (${hasil.pdf.romawi_akhir}+${hasil.pdf.arab_akhir} hal.)`;
-      $("#infoBukuHal").textContent = `TOTAL ${hasil.pdf.jumlah_halaman} HALAMAN B5`;
+      $("#infoBukuHal").textContent = `${hasil.pdf.jumlah_halaman} halaman B5`;
       $("#kontrolBuku").hidden = false;
 
       // Isi dropdown lompat bagian/bab
@@ -1640,8 +2121,16 @@
     } else {
       $("#kontrolBuku").hidden = true;
       $("#judulBukuPratinjau").textContent = "Belum ada PDF disusun";
-      $("#panggungSpread").innerHTML = '<div class="kosong-tengah">Klik <b>Susun PDF + IDML Sekaligus</b> atau <b>Susun PDF B5 Saja</b> untuk melihat pratinjau buku.</div>';
+      $("#panggungSpread").innerHTML = '<div class="kosong-tengah">Susun PDF terlebih dahulu untuk melihat pratinjau halaman berhadapan.</div>';
     }
+  }
+
+  function pasanganHalaman(hal, total) {
+    const h = Math.max(1, Math.min(total, hal));
+    if (h === 1) return [1];
+    if (h === total) return [total];
+    const kiri = h % 2 === 0 ? h : h - 1;
+    return kiri + 1 <= total ? [kiri, kiri + 1] : [kiri];
   }
 
   function tampilkanSpread(hal) {
@@ -1651,45 +2140,76 @@
     const h = Math.max(1, Math.min(total, hal));
     state.spreadHal = h;
 
-    // Halaman 1 (sampul depan) dan halaman terakhir (sampul belakang) tampil tunggal; lainnya berhadapan [genap, ganjil]
-    let pasangan;
-    if (h === 1) {
-      pasangan = [1];
-    } else if (h === total) {
-      pasangan = [total];
-    } else {
-      const kiri = h % 2 === 0 ? h : h - 1;
-      pasangan = kiri + 1 <= total ? [kiri, kiri + 1] : [kiri];
+    const pasangan = pasanganHalaman(h, total);
+    $("#nomorSpread").textContent = pasangan.length === 2 ? `${pasangan[0]}–${pasangan[1]} / ${total}` : `${pasangan[0]} / ${total}`;
+
+    const sel = $("#lompatBab");
+    if (sel && sel.options.length) {
+      let cocok = sel.options[0].value;
+      for (const opt of sel.options) {
+        if (Number(opt.value) <= pasangan[0]) cocok = opt.value;
+      }
+      sel.value = cocok;
     }
 
-    $("#nomorSpread").textContent = pasangan.length === 2 ? `${pasangan[0]}–${pasangan[1]} / ${total}` : `${pasangan[0]} / ${total}`;
+    const bisaPrev = pasangan[0] > 1;
+    const bisaNext = pasangan[pasangan.length - 1] < total;
+    ["#halPrev", "#panggungPrev"].forEach((s) => {
+      const b = $(s);
+      if (b) { b.hidden = false; b.disabled = !bisaPrev; }
+    });
+    ["#halNext", "#panggungNext"].forEach((s) => {
+      const b = $(s);
+      if (b) { b.hidden = false; b.disabled = !bisaNext; }
+    });
+
     const ts = Math.round(pdf.waktu || Date.now());
     const panggung = $("#panggungSpread");
     panggung.innerHTML = pasangan
       .map(
         (n) =>
-          `<div class="halaman-spread" data-hal="${n}" title="Klik untuk memperbesar halaman ${n}"><img src="/podes/api/pratinjau-pdf/${n}?dpi=110&t=${ts}" alt="Halaman ${n}"></div>`
+          `<div class="halaman-spread" data-hal="${n}" title="Klik untuk memperbesar"><img src="/podes/api/pratinjau-pdf/${n}?dpi=110&t=${ts}" alt="Halaman ${n}"></div>`
       )
       .join("");
     $$(".halaman-spread", panggung).forEach((el) => {
-      el.onclick = () => bukaZoom(Number(el.dataset.hal));
+      el.onclick = () => {
+        prevState.zoomMode = "buku";
+        bukaZoom(Number(el.dataset.hal));
+      };
     });
   }
 
   function bukaZoom(hal) {
     const pdf = state.keadaan && state.keadaan.hasil && state.keadaan.hasil.pdf;
     if (!pdf || !pdf.jumlah_halaman) return;
-    state.zoomHal = Math.max(1, Math.min(pdf.jumlah_halaman, hal));
+    const total = pdf.jumlah_halaman;
+    const pasangan = pasanganHalaman(hal, total);
+    state.zoomHal = pasangan[0];
     const ts = Math.round(pdf.waktu || Date.now());
-    $("#labelZoom").textContent = `Halaman ${state.zoomHal} dari ${pdf.jumlah_halaman}`;
-    $("#imgZoom").src = `/podes/api/pratinjau-pdf/${state.zoomHal}?dpi=180&t=${ts}`;
+    const wadah = $("#wadahZoomHal");
+    const img1 = $("#imgZoom");
+    const img2 = $("#imgZoom2");
+    if (pasangan.length === 2) {
+      $("#labelZoom").textContent = `Halaman ${pasangan[0]}–${pasangan[1]} dari ${total}`;
+      img1.src = `/podes/api/pratinjau-pdf/${pasangan[0]}?dpi=170&t=${ts}`;
+      img2.src = `/podes/api/pratinjau-pdf/${pasangan[1]}?dpi=170&t=${ts}`;
+      img2.hidden = false;
+      if (wadah) wadah.classList.add("dua-hal");
+    } else {
+      $("#labelZoom").textContent = `Halaman ${pasangan[0]} dari ${total}`;
+      img1.src = `/podes/api/pratinjau-pdf/${pasangan[0]}?dpi=180&t=${ts}`;
+      img2.hidden = true;
+      img2.removeAttribute("src");
+      if (wadah) wadah.classList.remove("dua-hal");
+    }
+    aturNavZoom(true, pasangan[0] > 1, pasangan[pasangan.length - 1] < total);
     terapkanZoom(1);
-    $("#modalZoom").hidden = false;
+    bukaModal("#modalZoom", $("#tutupZoom"));
   }
 
   async function jalankanSusun(mode) {
     const st = $("#statusSusun");
-    st.textContent = mode === "pdf" ? "Menyusun buku PDF B5..." : mode === "idml" ? "Menyusun paket Adobe InDesign (.idml + Links)..." : "Menyusun buku PDF B5 sekaligus paket IDML...";
+    st.textContent = mode === "pdf" ? "Menyusun buku PDF B5…" : mode === "idml" ? "Menyusun paket InDesign…" : "Menyusun PDF B5 dan paket IDML…";
     st.hidden = false;
     sibuk(true);
     ["#btnSusunKeduanya", "#btnSusunPdf", "#btnSusunIdml", "#btnEksporInDesign"].forEach((s) => ($(s).disabled = true));
@@ -1712,12 +2232,12 @@
     }
   }
 
-  // ------------------------------------------------------------------ CARI CEPAT (CTRL+K) & EDISI
+  // ------------------------------------------------------------------ CARI CEPAT (CTRL+K — 0ms) & EDISI
   function bukaCariGlobal() {
-    $("#modalCari").hidden = false;
     const inp = $("#inputCariGlobal");
     inp.value = "";
-    inp.focus();
+    state.cariSorotIdx = 0;
+    bukaModal("#modalCari", inp);
     renderHasilCariGlobal("");
   }
 
@@ -1725,7 +2245,7 @@
     const low = q.trim().toLowerCase();
     const hasil = [];
     if (!low || "infografis canva pembatas bab".includes(low)) {
-      hasil.push({ label: "Angka Infografis Bab 1–11 (Canva)", sub: "01 Data", aksi: () => { keLayar("data"); muatInfografis(); } });
+      hasil.push({ label: "Angka Infografis Bab 1–11", sub: "Data", aksi: () => { keLayar("data"); muatInfografis(); } });
     }
     if (state.katalog) {
       state.katalog.tabel.forEach((t) => {
@@ -1741,13 +2261,25 @@
     }
     const box = $("#hasilCariGlobal");
     box.innerHTML = "";
-    hasil.slice(0, 20).forEach((item) => {
+    const daftar = hasil.slice(0, 20);
+    state.cariSorotIdx = Math.min(state.cariSorotIdx, Math.max(0, daftar.length - 1));
+    daftar.forEach((item, idx) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = `<span>${esc(item.label)}</span><span class="mono" style="color:var(--redup)">${esc(item.sub)}</span>`;
-      b.onclick = () => { $("#modalCari").hidden = true; item.aksi(); };
+      b.setAttribute("role", "option");
+      if (idx === state.cariSorotIdx) b.className = "sorot";
+      b.innerHTML = `<span>${esc(item.label)}</span><span class="angka-tabular" style="color:var(--redup);font-size:12px">${esc(item.sub)}</span>`;
+      b.onclick = () => { tutupModal("#modalCari"); item.aksi(); };
       box.appendChild(b);
     });
+  }
+
+  function geserSorotCari(delta) {
+    const btns = $$("#hasilCariGlobal button");
+    if (!btns.length) return;
+    state.cariSorotIdx = (state.cariSorotIdx + delta + btns.length) % btns.length;
+    btns.forEach((b, i) => b.classList.toggle("sorot", i === state.cariSorotIdx));
+    btns[state.cariSorotIdx].scrollIntoView({ block: "nearest" });
   }
 
   function bukaModalEdisi() {
@@ -1761,15 +2293,15 @@
       b.onclick = () => gantiEdisi(Number(b.dataset.th));
     });
     $("#inputTahunBaru").value = "";
-    $("#modalEdisi").hidden = false;
+    bukaModal("#modalEdisi", $("#inputTahunBaru"));
   }
 
   async function gantiEdisi(tahun) {
     if (!tahun || tahun < 2020 || tahun > 2099) {
-      toast("Masukkan tahun yang valid (2020–2099).", true);
+      toast("Masukkan tahun antara 2020 hingga 2099", true);
       return;
     }
-    $("#modalEdisi").hidden = true;
+    tutupModal("#modalEdisi");
     sibuk(true);
     try {
       await api("/podes/api/edisi", {
@@ -1792,8 +2324,28 @@
   // ------------------------------------------------------------------ EVENT BINDING AWAL
   function pasangEvent() {
     $("#merek").onclick = () => keLayar("beranda");
-    $$("#tahap button, #tombolPanduan").forEach((b) => { b.onclick = () => keLayar(b.dataset.layar); });
+    $$("#segMode button, #sidebarBeranda [data-layar], #tombolPanduan").forEach((b) => {
+      b.onclick = () => keLayar(b.dataset.layar);
+    });
     $$("[data-ke]").forEach((b) => { b.onclick = () => keLayar(b.dataset.ke); });
+
+    const btnPintasanInf = $("#navPintasanInfografis");
+    if (btnPintasanInf) {
+      btnPintasanInf.onclick = () => {
+        keLayar("data");
+        muatInfografis();
+      };
+    }
+
+    const btnDrawer = $("#btnToggleDrawer");
+    if (btnDrawer) {
+      btnDrawer.onclick = () => {
+        const terbuka = $("#bingkaiApp").classList.contains("drawer-terbuka");
+        aturDrawer(!terbuka);
+      };
+    }
+    const tiraiDrawer = $("#tiraiDrawer");
+    if (tiraiDrawer) tiraiDrawer.onclick = () => aturDrawer(false);
 
     // Tema
     terapkanTema(state.tema, false);
@@ -1804,10 +2356,6 @@
     };
 
     // Mode Latihan
-    $("#tombolLatihan").onclick = () => {
-      const p = $("#panelLatihan");
-      p.hidden = !p.hidden;
-    };
     async function segarkanLayarAktif() {
       if (state.layar === "data") {
         if (state.modeDataKanan === "infografis") await muatInfografis();
@@ -1819,44 +2367,57 @@
       }
     }
 
-    $("#cobaLatihan").onclick = async () => {
+    async function toggleModeLatihan(aktifTarget) {
+      const aktif = typeof aktifTarget === "boolean" ? aktifTarget : !(state.keadaan && state.keadaan.latihan);
       try {
-        await api("/podes/api/latihan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktif: true }) });
+        await api("/podes/api/latihan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktif }) });
         await muatAwal();
-        keLayar("data");
-        toast("Masuk ke ruang latihan dengan data contoh.");
+        if (aktif) {
+          keLayar("data");
+          toast("Masuk ke ruang latihan dengan data contoh");
+        } else {
+          await segarkanLayarAktif();
+          toast("Kembali ke ruang data asli");
+        }
       } catch (e) { toast(e.message, true); }
-    };
+    }
+
+    $("#cobaLatihan").onclick = () => toggleModeLatihan();
+    const btnNavLat = $("#navToggleLatihan");
+    if (btnNavLat) btnNavLat.onclick = () => toggleModeLatihan();
     $("#ulangLatihan").onclick = async () => {
       try {
         await api("/podes/api/latihan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktif: true, reset: true }) });
-        $("#panelLatihan").hidden = true;
         await muatAwal();
         await segarkanLayarAktif();
-        toast("Data contoh latihan dikembalikan ke awal.");
+        toast("Data contoh latihan dikembalikan ke awal");
       } catch (e) { toast(e.message, true); }
     };
-    $("#keluarLatihan").onclick = async () => {
-      try {
-        await api("/podes/api/latihan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktif: false }) });
-        $("#panelLatihan").hidden = true;
-        await muatAwal();
-        await segarkanLayarAktif();
-        toast("Kembali ke ruang data asli.");
-      } catch (e) { toast(e.message, true); }
-    };
+    $("#keluarLatihan").onclick = () => toggleModeLatihan(false);
 
     // Edisi & Cari Global
     $("#navEdisi").onclick = bukaModalEdisi;
-    $("#gantiEdisiBtn").onclick = bukaModalEdisi;
-    $("#tutupModalEdisi").onclick = () => { $("#modalEdisi").hidden = true; };
+    const navEdK = $("#navEdisiKecil");
+    if (navEdK) navEdK.onclick = bukaModalEdisi;
+    $("#tutupModalEdisi").onclick = () => tutupModal("#modalEdisi");
     $("#btnTambahEdisi").onclick = () => gantiEdisi(Number($("#inputTahunBaru").value));
 
     $("#tombolCariGlobal").onclick = bukaCariGlobal;
-    $("#inputCariGlobal").oninput = (ev) => renderHasilCariGlobal(ev.target.value);
-    $("#modalCari").onclick = (ev) => { if (ev.target.id === "modalCari") $("#modalCari").hidden = true; };
-    $("#modalEdisi").onclick = (ev) => { if (ev.target.id === "modalEdisi") $("#modalEdisi").hidden = true; };
-    $("#modalZoom").onclick = (ev) => { if (ev.target.id === "modalZoom") $("#modalZoom").hidden = true; };
+    const cariK = $("#tombolCariKecil");
+    if (cariK) cariK.onclick = bukaCariGlobal;
+    $("#inputCariGlobal").oninput = (ev) => { state.cariSorotIdx = 0; renderHasilCariGlobal(ev.target.value); };
+    $("#inputCariGlobal").onkeydown = (ev) => {
+      if (ev.isComposing || ev.keyCode === 229) return;
+      if (ev.key === "ArrowDown") { ev.preventDefault(); geserSorotCari(1); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); geserSorotCari(-1); }
+      else if (ev.key === "Enter") {
+        const aktif = $("#hasilCariGlobal button.sorot") || $("#hasilCariGlobal button");
+        if (aktif) { ev.preventDefault(); aktif.click(); }
+      }
+    };
+    $("#modalCari").onclick = (ev) => { if (ev.target.id === "modalCari") tutupModal("#modalCari"); };
+    $("#modalEdisi").onclick = (ev) => { if (ev.target.id === "modalEdisi") tutupModal("#modalEdisi"); };
+    $("#modalZoom").onclick = (ev) => { if (ev.target.id === "modalZoom") tutupModal("#modalZoom"); };
 
     // 01 Data
     $("#cariTabel").oninput = gambarPohonBab;
@@ -1909,15 +2470,8 @@
     // 02 Desain sub-tabs
     $$("#subtabDesain button").forEach((b) => {
       b.onclick = () => {
-        if (b.dataset.tab !== "naskah" && window.PodesNaskah && window.PodesNaskah.keluarFokus) {
-          window.PodesNaskah.keluarFokus();
-        }
-        state.tabDesainAktif = b.dataset.tab;
-        $$("#subtabDesain button").forEach((x) => x.classList.toggle("aktif", x === b));
-        $$(".tab-desain").forEach((sec) => { sec.hidden = sec.dataset.tab !== b.dataset.tab; });
-        pasangAutoTinggi();
-        requestAnimationFrame(() => pasangAutoTinggi());
-        tampilPratinjauTabDesain(b.dataset.tab);
+        aturDrawer(false);
+        pilihTabDesain(b.dataset.tab);
       };
     });
 
@@ -2198,24 +2752,46 @@
       } catch (e) { toast(e.message, true); }
     };
 
+    const bPrevT = $("#btnTahapPrev");
+    const bNextT = $("#btnTahapNext");
+    if (bPrevT) bPrevT.onclick = () => { if (bPrevT.dataset.target) keLayar(bPrevT.dataset.target); };
+    if (bNextT) bNextT.onclick = () => { if (bNextT.dataset.target) keLayar(bNextT.dataset.target); };
+
     $("#lompatBab").onchange = (ev) => tampilkanSpread(Number(ev.target.value));
-    $("#halPrev").onclick = () => tampilkanSpread(state.spreadHal <= 2 ? 1 : state.spreadHal - 2);
-    $("#halNext").onclick = () => tampilkanSpread(state.spreadHal === 1 ? 2 : state.spreadHal + 2);
-    $("#btnPerbesar").onclick = () => { prevState.zoomMode = "buku"; $("#zoomPrev").hidden = false; $("#zoomNext").hidden = false; bukaZoom(state.spreadHal); };
-    $("#zoomPrev").onclick = () => {
+    const spreadMundur = () => tampilkanSpread(state.spreadHal <= 2 ? 1 : state.spreadHal - 2);
+    const spreadMaju = () => tampilkanSpread(state.spreadHal === 1 ? 2 : state.spreadHal + 2);
+    $("#halPrev").onclick = spreadMundur;
+    $("#halNext").onclick = spreadMaju;
+    const pPrev = $("#panggungPrev");
+    const pNext = $("#panggungNext");
+    if (pPrev) pPrev.onclick = spreadMundur;
+    if (pNext) pNext.onclick = spreadMaju;
+    $("#btnPerbesar").onclick = () => { prevState.zoomMode = "buku"; bukaZoom(state.spreadHal); };
+
+    const zoomMundur = () => {
       if (prevState.zoomMode === "mini" && prevState.mode === "naskah") {
         if (prevState.halaman > 1) bukaZoomPratinjauMini(prevState.halaman - 1);
-      } else bukaZoom(state.zoomHal - 1);
+      } else {
+        bukaZoom(state.zoomHal <= 2 ? 1 : state.zoomHal - 2);
+      }
     };
-    $("#zoomNext").onclick = () => {
+    const zoomMaju = () => {
       if (prevState.zoomMode === "mini" && prevState.mode === "naskah") {
         if (prevState.halaman < prevState.totalHal) bukaZoomPratinjauMini(prevState.halaman + 1);
-      } else bukaZoom(state.zoomHal + 1);
+      } else {
+        bukaZoom(state.zoomHal === 1 ? 2 : state.zoomHal + 2);
+      }
     };
+    $("#zoomPrev").onclick = zoomMundur;
+    $("#zoomNext").onclick = zoomMaju;
+    const zsPrev = $("#zoomStagePrev");
+    const zsNext = $("#zoomStageNext");
+    if (zsPrev) zsPrev.onclick = zoomMundur;
+    if (zsNext) zsNext.onclick = zoomMaju;
     $("#zoomKurang").onclick = () => geserZoom(-1);
     $("#zoomTambah").onclick = () => geserZoom(1);
     $("#zoomReset").onclick = () => terapkanZoom(1);
-    $("#tutupZoom").onclick = () => { $("#modalZoom").hidden = true; };
+    $("#tutupZoom").onclick = () => tutupModal("#modalZoom");
 
     // Interaksi pratinjau seperti Otomasi BRS: gulir untuk zoom, klik 2x, seret untuk menggeser
     const areaZoom = $("#modalZoom .isi-zoom");
@@ -2248,9 +2824,24 @@
 
     // Pintasan keyboard global
     document.addEventListener("keydown", (ev) => {
+      const sedangKetik = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement && document.activeElement.tagName) || "");
+      const adaModal = $$(".modal-latar").some((m) => !m.hidden);
+
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
         ev.preventDefault();
         bukaCariGlobal();
+      } else if (!adaModal && (ev.altKey || ((ev.ctrlKey || ev.metaKey) && !sedangKetik)) && ev.key === "ArrowRight") {
+        ev.preventDefault();
+        geserTahap(1);
+      } else if (!adaModal && (ev.altKey || ((ev.ctrlKey || ev.metaKey) && !sedangKetik)) && ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        geserTahap(-1);
+      } else if (!adaModal && !sedangKetik && state.layar === "susun" && ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        spreadMundur();
+      } else if (!adaModal && !sedangKetik && state.layar === "susun" && ev.key === "ArrowRight") {
+        ev.preventDefault();
+        spreadMaju();
       } else if ((ev.ctrlKey || ev.metaKey) && state.layar === "data" && state.modeDataKanan === "tabel" && state.modeTabel === "isian") {
         const k = ev.key.toLowerCase();
         if (k === "z" && !ev.shiftKey && state.undoStack.length) {
@@ -2261,10 +2852,10 @@
           $("#btnRedo").click();
         }
       } else if (ev.key === "Escape") {
-        $("#modalCari").hidden = true;
-        $("#modalEdisi").hidden = true;
-        $("#modalZoom").hidden = true;
-        $("#panelLatihan").hidden = true;
+        if (!$("#modalCari").hidden) tutupModal("#modalCari");
+        if (!$("#modalEdisi").hidden) tutupModal("#modalEdisi");
+        if (!$("#modalZoom").hidden) tutupModal("#modalZoom");
+        aturDrawer(false);
       } else if (!$("#modalZoom").hidden && ev.key === "ArrowLeft") {
         $("#zoomPrev").click();
       } else if (!$("#modalZoom").hidden && ev.key === "ArrowRight") {
@@ -2392,6 +2983,8 @@
     sibuk,
     subTahun,
     autoTinggi,
+    bukaModal,
+    tutupModal,
     muatPratinjauNaskah,
     jadwalkanPratinjauNaskah,
     muatKatalogUlang: async () => {

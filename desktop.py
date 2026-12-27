@@ -159,7 +159,7 @@ def main() -> None:
             height=800,
             min_size=(1000, 660),
             maximized=True,
-            background_color="#101010" if gelap else "#EFEEEA",
+            background_color="#121210" if gelap else "#EFEFED",
             text_select=True,
             zoomable=True,
         )
