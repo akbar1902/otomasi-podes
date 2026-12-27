@@ -16,7 +16,7 @@ from flask import Flask, jsonify, redirect, request
 from podes import bp
 from server import buat_server
 
-VERSI = "2026.12.4"
+VERSI = "2026.12.5"
 PORT = int(os.environ.get("PODES_PORT", "5195"))
 TUTUP_APLIKASI = None
 ATUR_TEMA_UI = None

@@ -14,7 +14,7 @@ from pasang import NAMA, folder_pasang, pasang, pintasan_desktop, tunggu_tertutu
 SUMBER = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 VERSI = (SUMBER / "versi.txt").read_text(encoding="utf-8").strip() if (SUMBER / "versi.txt").exists() else "dev"
 
-KERTAS, KARTU, TINTA, REDUP, GARIS, AKSEN = "#EFEEEA", "#FFFFFF", "#141311", "#54524C", "#E3DFD7", "#C95B12"
+KERTAS, KARTU, TINTA, REDUP, GARIS, AKSEN = "#EFEEEA", "#FFFFFF", "#181816", "#52504B", "#E3DFD7", "#C24610"
 
 
 class Pemasang(tk.Tk):
@@ -103,7 +103,7 @@ class Pemasang(tk.Tk):
             command=self.mulai,
             bg=AKSEN,
             fg="#FFFFFF",
-            activebackground="#A6480B",
+            activebackground="#A93B0C",
             activeforeground="#FFFFFF",
             relief="flat",
             font=("Segoe UI Semibold", 11),

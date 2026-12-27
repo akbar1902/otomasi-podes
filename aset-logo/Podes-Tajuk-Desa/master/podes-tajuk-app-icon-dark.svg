@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Otomasi Podes</title>
+  <defs>
+    <radialGradient id="tileDark" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="132" fx="108" fy="92">
+      <stop offset="0%" stop-color="#F6844E"/>
+      <stop offset="56%" stop-color="#EC6B2F"/>
+      <stop offset="84%" stop-color="#C04712"/>
+      <stop offset="100%" stop-color="#802A06"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#181816" stroke="#2E2E2A" stroke-width="3"/>
+  <g transform="translate(128 128) scale(0.74) translate(-128 -128)" fill="url(#tileDark)">
+    <rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/>
+  </g>
+</svg>

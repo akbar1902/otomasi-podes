@@ -31,7 +31,7 @@
     timerSimpan: null,
     spreadHal: 1, // 1-based page index
     zoomHal: 1,
-    tema: localStorage.getItem("podes-tema") || "sistem",
+    tema: localStorage.getItem("podes-tema") || "light",
     sibukTimer: null,
     modalPemicu: null,
     cariSorotIdx: 0,

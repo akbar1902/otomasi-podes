@@ -61,6 +61,7 @@ def _pesan(judul: str, teks: str) -> None:
 
 
 def _tema_gelap_awal() -> bool:
+    tema = None
     try:
         pref = json.loads((DATA / "preferensi.json").read_text(encoding="utf-8"))
         tema = pref.get("tema")
@@ -70,7 +71,7 @@ def _tema_gelap_awal() -> bool:
             return False
     except Exception:
         pass
-    if sys.platform == "win32":
+    if tema in ("auto", "sistem") and sys.platform == "win32":
         try:
             import winreg
 

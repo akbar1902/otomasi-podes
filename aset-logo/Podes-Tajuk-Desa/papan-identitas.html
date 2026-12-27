@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 760px; background: #F4F3EE;
+    font-family: "DM Sans", "Segoe UI", system-ui, sans-serif; color: #181816;
+    padding: 40px 44px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #D9551A; font-family: "IBM Plex Mono", "Consolas", monospace; }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px; }
+  .sub { font-size: 14px; color: #696760; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; }
+  .card {
+    background: #FFFFFF; border-radius: 18px; border: 1px solid rgba(24,24,22,0.08);
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card.dark { background: #181816; color: #F2F1EC; border-color: rgba(255,255,255,0.08); }
+  .card-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #696760; font-family: "IBM Plex Mono", "Consolas", monospace; }
+  .card.dark .card-lbl { color: #96948C; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid rgba(24,24,22,0.08); }
+  .sw .box { height: 52px; }
+  .sw .hex { font-size: 11px; font-weight: 600; padding: 6px 8px; font-family: "IBM Plex Mono", "Consolas", monospace; background: #fff; color: #181816; }
+  .ladder { display: flex; align-items: flex-end; justify-content: center; gap: 22px; padding: 18px 0 8px; }
+  .ladder div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #696760; font-family: "IBM Plex Mono", "Consolas", monospace; }
+  .row2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="eyebrow">Kit Identitas · BPS Kabupaten Belitung</div>
+      <h1>Otomasi Podes — Tajuk Desa</h1>
+      <div class="sub">Abstraksi pohon desa yang disederhanakan menjadi dua tajuk elips lembut dan satu batang bulat yang menyatu — tenang, seimbang, dan tanpa sudut tajam.</div>
+    </div>
+    <div style="font-size:12px;color:#696760;font-family:'IBM Plex Mono','Consolas',monospace;">2026 · Palet Terakota BRS</div>
+  </div>
+
+  <div class="grid" style="height:290px;">
+    <div class="card" style="align-items:center;justify-content:center;gap:14px;">
+      <svg width="160" height="160" viewBox="0 0 256 256">  <defs>
+    <radialGradient id="bL" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+      <stop offset="0%" stop-color="#E6662B"/>
+      <stop offset="60%" stop-color="#D9551A"/>
+      <stop offset="86%" stop-color="#C24610"/>
+      <stop offset="100%" stop-color="#A63A0B"/>
+    </radialGradient>
+  </defs><g fill="url(#bL)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg>
+      <div class="card-lbl">Master Gradasi · Mode Terang</div>
+    </div>
+    <div class="card dark" style="align-items:center;justify-content:center;gap:14px;">
+      <svg width="160" height="160" viewBox="0 0 256 256">  <defs>
+    <radialGradient id="bD" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="132" fx="108" fy="92">
+      <stop offset="0%" stop-color="#F6844E"/>
+      <stop offset="56%" stop-color="#EC6B2F"/>
+      <stop offset="84%" stop-color="#C04712"/>
+      <stop offset="100%" stop-color="#802A06"/>
+    </radialGradient>
+  </defs><g fill="url(#bD)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg>
+      <div class="card-lbl">Master Gradasi · Mode Gelap</div>
+    </div>
+    <div class="card" style="align-items:center;justify-content:center;gap:18px;">
+      <div style="display:flex;gap:18px;align-items:center;">
+        <svg width="108" height="108" viewBox="0 0 256 256">
+            <defs>
+    <radialGradient id="tL" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+      <stop offset="0%" stop-color="#E6662B"/>
+      <stop offset="60%" stop-color="#D9551A"/>
+      <stop offset="86%" stop-color="#C24610"/>
+      <stop offset="100%" stop-color="#A63A0B"/>
+    </radialGradient>
+  </defs>
+          <rect x="4" y="4" width="248" height="248" rx="56" fill="#F7F6F2" stroke="#DEDBD2" stroke-width="3"/>
+          <g transform="translate(128 128) scale(0.74) translate(-128 -128)" fill="url(#tL)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g>
+        </svg>
+        <svg width="108" height="108" viewBox="0 0 256 256">
+            <defs>
+    <radialGradient id="tD" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="132" fx="108" fy="92">
+      <stop offset="0%" stop-color="#F6844E"/>
+      <stop offset="56%" stop-color="#EC6B2F"/>
+      <stop offset="84%" stop-color="#C04712"/>
+      <stop offset="100%" stop-color="#802A06"/>
+    </radialGradient>
+  </defs>
+          <rect x="4" y="4" width="248" height="248" rx="56" fill="#181816" stroke="#2E2E2A" stroke-width="3"/>
+          <g transform="translate(128 128) scale(0.74) translate(-128 -128)" fill="url(#tD)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g>
+        </svg>
+      </div>
+      <div class="card-lbl">Ikon Desktop · Terang &amp; Gelap</div>
+    </div>
+  </div>
+
+  <div class="row2" style="height:260px;">
+    <div class="card">
+      <div class="card-lbl">Palet Warna Resmi</div>
+      <div class="swatches">
+        <div class="sw"><div class="box" style="background:#E6662B;"></div><div class="hex">#E6662B</div></div>
+        <div class="sw"><div class="box" style="background:#D9551A;"></div><div class="hex">#D9551A</div></div>
+        <div class="sw"><div class="box" style="background:#C24610;"></div><div class="hex">#C24610</div></div>
+        <div class="sw"><div class="box" style="background:#A63A0B;"></div><div class="hex">#A63A0B</div></div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><div class="box" style="background:#F6844E;"></div><div class="hex">#F6844E</div></div>
+        <div class="sw"><div class="box" style="background:#EC6B2F;"></div><div class="hex">#EC6B2F</div></div>
+        <div class="sw"><div class="box" style="background:#F7F6F2;"></div><div class="hex">#F7F6F2</div></div>
+        <div class="sw"><div class="box" style="background:#181816;"></div><div class="hex">#181816</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Uji Skala &amp; Satu Warna</div>
+      <div class="ladder">
+        <div><svg width="64" height="64" viewBox="0 0 256 256">  <defs>
+    <radialGradient id="s64" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+      <stop offset="0%" stop-color="#E6662B"/>
+      <stop offset="60%" stop-color="#D9551A"/>
+      <stop offset="86%" stop-color="#C24610"/>
+      <stop offset="100%" stop-color="#A63A0B"/>
+    </radialGradient>
+  </defs><g fill="url(#s64)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg><span>64px</span></div>
+        <div><svg width="32" height="32" viewBox="0 0 256 256">  <defs>
+    <radialGradient id="s32" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+      <stop offset="0%" stop-color="#E6662B"/>
+      <stop offset="60%" stop-color="#D9551A"/>
+      <stop offset="86%" stop-color="#C24610"/>
+      <stop offset="100%" stop-color="#A63A0B"/>
+    </radialGradient>
+  </defs><g fill="url(#s32)"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg><span>32px</span></div>
+        <div><svg width="16" height="16" viewBox="0 0 256 256"><g fill="#D9551A"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg><span>16px</span></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:28px;padding-top:12px;border-top:1px solid rgba(24,24,22,0.08);">
+        <svg width="44" height="44" viewBox="0 0 256 256"><g fill="#181816"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg>
+        <div style="width:68px;height:68px;border-radius:14px;background:#181816;display:grid;place-items:center;">
+          <svg width="44" height="44" viewBox="0 0 256 256"><g fill="#FCFCFB"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg>
+        </div>
+        <div style="width:68px;height:68px;border-radius:14px;background:#D9551A;display:grid;place-items:center;">
+          <svg width="44" height="44" viewBox="0 0 256 256"><g fill="#FFFFFF"><rect x="108" y="56" width="40" height="164" rx="20"/><ellipse cx="128" cy="64" rx="54" ry="26"/><ellipse cx="128" cy="130" rx="92" ry="30"/></g></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

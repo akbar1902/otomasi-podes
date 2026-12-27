@@ -30,33 +30,27 @@ KATA_TERLARANG = ("podes2026_desa", "gabungan")
 
 
 def buat_ikon(tujuan: Path) -> Path:
-    """Bangun kemasan/ikon.ico multi-resolusi (16..256 px) — P1 Klaster Desa."""
+    """Bangun kemasan/ikon.ico multi-resolusi (16..256 px) — Tajuk Desa (terakota BRS)."""
     tujuan.parent.mkdir(parents=True, exist_ok=True)
-    skala = 4  # supersampling 1024 -> 256 agar tepi mulus
+    sumber_png = AKAR / "aset-logo" / "Podes-Tajuk-Desa" / "ikon-1024.png"
+    sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
+    if sumber_png.exists():
+        Image.open(sumber_png).convert("RGBA").save(tujuan, format="ICO", sizes=sizes)
+        return tujuan
+    skala = 4
     sz = 256 * skala
     im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    # Latar squircle obsidian (#141413) selaras Otomasi KCDA
-    dr.rounded_rectangle((0, 0, sz - 1, sz - 1), radius=int(57.6 * skala), fill=(20, 20, 19, 255))
-    # Transformasi simbol 0.72x terpusat (128, 128)
+    dr.rounded_rectangle((4 * skala, 4 * skala, 252 * skala, 252 * skala), radius=56 * skala, fill=(247, 246, 242, 255), outline=(222, 219, 210, 255), width=3 * skala)
     def t(x: float, y: float) -> tuple[float, float]:
-        return ((128 + (x - 128) * 0.72) * skala, (128 + (y - 128) * 0.72) * skala)
-
-    def kotak(x: float, y: float, w: float, h: float, r: float, warna: tuple[int, int, int, int]) -> None:
-        x0, y0 = t(x, y)
-        x1, y1 = t(x + w, y + h)
-        dr.rounded_rectangle((x0, y0, x1, y1), radius=int(r * 0.72 * skala), fill=warna)
-
-    kertas = (252, 252, 251, 255)
-    terakota = (224, 114, 36, 255)
-    kotak(34, 34, 84, 84, 22, kertas)
-    kotak(34, 138, 84, 84, 22, kertas)
-    kotak(138, 138, 84, 84, 22, kertas)
-    cx0, cy0 = t(180 - 43, 76 - 43)
-    cx1, cy1 = t(180 + 43, 76 + 43)
-    dr.ellipse((cx0, cy0, cx1, cy1), fill=terakota)
-    im256 = im.resize((256, 256), Image.Resampling.LANCZOS)
-    im256.save(tujuan, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+        return ((128 + (x - 128) * 0.74) * skala, (128 + (y - 128) * 0.74) * skala)
+    terakota = (217, 85, 26, 255)
+    bx0, by0 = t(108, 56); bx1, by1 = t(148, 220)
+    dr.rounded_rectangle((bx0, by0, bx1, by1), radius=int(20 * 0.74 * skala), fill=terakota)
+    for cy, rx, ry in ((64, 54, 26), (130, 92, 30)):
+        x0, y0 = t(128 - rx, cy - ry); x1, y1 = t(128 + rx, cy + ry)
+        dr.ellipse((x0, y0, x1, y1), fill=terakota)
+    im.resize((256, 256), Image.Resampling.LANCZOS).save(tujuan, format="ICO", sizes=sizes)
     return tujuan
 
 

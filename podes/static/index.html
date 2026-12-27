@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otomasi Podes — BPS Kabupaten Belitung</title>
 <link rel="icon" type="image/svg+xml" href="/podes/static/favicon.svg?v=__V__">
-<script>try{var t=localStorage.getItem('podes-tema');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-tema',t);}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.style.backgroundColor='#121210';}}catch(e){}</script>
+<link rel="icon" type="image/png" href="/podes/static/ikon.png?v=__V__">
+<script>try{var t=localStorage.getItem('podes-tema');if(t!=='sistem'){document.documentElement.setAttribute('data-tema',t==='dark'?'dark':'light');}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.style.backgroundColor='#121210';}}catch(e){document.documentElement.setAttribute('data-tema','light');}</script>
 <link rel="stylesheet" href="/podes/static/fonts/fonts.css">
 <link rel="stylesheet" href="/podes/static/css/podes.css?v=__V__">
 </head>
@@ -27,10 +28,19 @@
     </button>
     <button type="button" class="merek merek-kecil" data-ke="beranda" aria-label="Beranda Otomasi Podes">
       <svg viewBox="0 0 256 256" aria-hidden="true">
-        <rect x="32" y="32" width="82" height="82" rx="20" class="tinta-bg"/>
-        <rect x="32" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
-        <rect x="142" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
-        <circle cx="183" cy="73" r="42" class="aksen-bg"/>
+        <defs>
+          <radialGradient id="podesLogoGradSm" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+            <stop class="logo-s0" offset="0%" stop-color="#E6662B"/>
+            <stop class="logo-s1" offset="60%" stop-color="#D9551A"/>
+            <stop class="logo-s2" offset="86%" stop-color="#C24610"/>
+            <stop class="logo-s3" offset="100%" stop-color="#A63A0B"/>
+          </radialGradient>
+        </defs>
+        <g fill="url(#podesLogoGradSm)">
+          <rect x="108" y="56" width="40" height="164" rx="20"/>
+          <ellipse cx="128" cy="64" rx="54" ry="26"/>
+          <ellipse cx="128" cy="130" rx="92" ry="30"/>
+        </g>
       </svg>
       <span>Otomasi Podes</span>
     </button>
@@ -48,10 +58,19 @@
     <div class="sidebar-kepala">
       <button class="merek" id="merek" type="button" aria-label="Beranda Otomasi Podes">
         <svg viewBox="0 0 256 256" aria-hidden="true">
-          <rect x="32" y="32" width="82" height="82" rx="20" class="tinta-bg"/>
-          <rect x="32" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
-          <rect x="142" y="142" width="82" height="82" rx="20" class="tinta-bg"/>
-          <circle cx="183" cy="73" r="42" class="aksen-bg"/>
+          <defs>
+            <radialGradient id="podesLogoGrad" gradientUnits="userSpaceOnUse" cx="118" cy="108" r="134" fx="108" fy="92">
+              <stop class="logo-s0" offset="0%" stop-color="#E6662B"/>
+              <stop class="logo-s1" offset="60%" stop-color="#D9551A"/>
+              <stop class="logo-s2" offset="86%" stop-color="#C24610"/>
+              <stop class="logo-s3" offset="100%" stop-color="#A63A0B"/>
+            </radialGradient>
+          </defs>
+          <g fill="url(#podesLogoGrad)">
+            <rect x="108" y="56" width="40" height="164" rx="20"/>
+            <ellipse cx="128" cy="64" rx="54" ry="26"/>
+            <ellipse cx="128" cy="130" rx="92" ry="30"/>
+          </g>
         </svg>
         <span>Podes</span>
       </button>
@@ -212,9 +231,9 @@
       </div>
 
       <div class="kaki-util">
-        <button type="button" class="btn-util" id="tombolTema" title="Ganti tema tampilan" aria-label="Ganti tema tampilan">
-          <span class="ikon-slot" id="ikonTemaSlot" data-ikon="tema-sistem" data-ikon-sz="15"></span>
-          <span id="labelTema">Sistem</span>
+        <button type="button" class="btn-util" id="tombolTema" title="Tema: Terang" aria-label="Ganti tema tampilan">
+          <span class="ikon-slot" id="ikonTemaSlot" data-ikon="tema-terang" data-ikon-sz="15"></span>
+          <span id="labelTema">Terang</span>
         </button>
         <button type="button" class="btn-util" id="tombolPanduan" data-layar="panduan">Panduan</button>
         <span class="versi-kecil angka-tabular" id="statBerandaVersi">v2026.12.4</span>
